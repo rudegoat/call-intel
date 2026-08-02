@@ -1,0 +1,97 @@
+{
+  "company": "Quartzlane",
+  "call_stage": "negotiation",
+  "sentiment": "positive",
+  "summary": "Second call with Quartzlane exploring commercial terms and deal progression. Champion Jide and CFO Marcus confirmed 11 hours/week time savings (35K annual labor reallocation). Legal/procurement process underway with 2-3 week signing timeline. Primary objection: pricing. Prospect requested 18% annual prepay discount; AE counter-offered 15% with exploration of creative structures (3-year blended rate, staggered payments). PulseStack mentioned as lower-cost alternative but lacking exception handling features. Next steps: AE to present pricing options by EOD Wednesday; prospect to send security questionnaire this week.",
+  "meddpicc": {
+    "metrics": {
+      "value": "11 hours per week in time savings; 35K annual labor reallocation cost",
+      "quote": "Yeah, actually that's pretty solid. We ran it by a couple more people internally, and honestly, some of them said it might be even higher, but we're being conservative with the 11. We know where those hours are getting burned right now. It's very real... that's roughly... that's about 35K a year in labor reallocation.",
+      "confidence": 0.95
+    },
+    "economic_buyer": {
+      "value": "Marcus Webb, CFO",
+      "quote": "Marcus just got pulled into this last minute because we're, uh, we're actually moving faster than we thought on the commercial side. So I wanted him in the loop.",
+      "confidence": 0.9
+    },
+    "decision_criteria": {
+      "value": "Budget threshold for fiscal year; pricing must align with internal financial constraints; need for full automation including exception handling",
+      "quote": "Marcus and I ran scenarios yesterday, and we were hoping we could do annual prepay at 18 percent off the monthly number. That would bring it more in line with our budget threshold for this fiscal year... when I looked at their feature set, they're missing the exception handling piece that you guys have. So it's not quite apples to apples.",
+      "confidence": 0.85
+    },
+    "decision_process": {
+      "value": "Legal review (1 week), security questionnaire (30 days), procurement portal onboarding (few days). Expected full signature in 2-3 weeks if no delays",
+      "quote": "Our MSA is pretty boilerplate, so it's just some redlines on insurance limits, indemnification, and then standard stuff... we've got a 30-day questionnaire that you'll need to fill out. And then there's procurement portal onboarding... Our counsel will probably have notes in the next week or so... Yeah. If there's no weird hiccup, that's the timeline.",
+      "confidence": 0.9
+    },
+    "paper_process": {
+      "value": "MSA with redlines on insurance limits and indemnification; 30-day security questionnaire; procurement portal onboarding",
+      "quote": "It's going to legal. Our counsel will probably have notes in the next week or so... we've got a 30-day questionnaire that you'll need to fill out. And then there's procurement portal onboarding, which — I mean, it's not complicated, but it takes a few days.",
+      "confidence": 0.85
+    },
+    "identify_pain": {
+      "value": "Manual handoffs in reconciliation workflow; manual exception handling; team burning time on routine tasks",
+      "quote": "last call we walked through the platform, showed how the reconciliation workflow actually eliminates those manual handoffs... We know where those hours are getting burned right now. It's very real.",
+      "confidence": 0.8
+    },
+    "champion": {
+      "value": "Jide Okafor",
+      "quote": "Jide, thanks so much for making time... Jide's been keeping me in the loop on what you folks do... Jide, you had mentioned there was maybe some pushback on the pricing.",
+      "confidence": 0.95
+    },
+    "competition": {
+      "value": "PulseStack - lower monthly cost (20% cheaper) but missing exception handling automation",
+      "quote": "There's also PulseStack. They came back with a quote that's lower... It's about 20 percent cheaper than your monthly rate. But when I looked at their feature set, they're missing the exception handling piece that you guys have.",
+      "confidence": 0.85
+    }
+  },
+  "competitors_mentioned": [
+    "PulseStack"
+  ],
+  "objections": [
+    {
+      "objection": "Pricing - requested 18% discount on annual prepay to align with budget threshold",
+      "handled": false,
+      "response_summary": "AE offered 15% annual prepay discount as standard, committed to exploring creative structures (3-year blended rate, staggered payments, lower first-year with scheduled increases) by EOD Wednesday. Positioned differentiation on exception handling features vs. competitor."
+    },
+    {
+      "objection": "PulseStack offering lower-cost alternative",
+      "handled": true,
+      "response_summary": "AE acknowledged but differentiated on feature set - PulseStack lacks exception handling automation that drives ROI, emphasizing downstream workflow value where teams typically get stuck."
+    }
+  ],
+  "next_steps": [
+    {
+      "step": "Send security questionnaire template",
+      "owner": "Jide Okafor",
+      "due": "This week"
+    },
+    {
+      "step": "Present redlined MSA with notes on insurance limits and indemnification",
+      "owner": "Quartzlane Legal",
+      "due": "Next week"
+    },
+    {
+      "step": "Present pricing options with creative commercial structures (3-year blended rate, staggered payments)",
+      "owner": "Alex Chen",
+      "due": "EOD Wednesday"
+    },
+    {
+      "step": "Recap call notes",
+      "owner": "Alex Chen",
+      "due": "Tomorrow"
+    },
+    {
+      "step": "Connect with Marcus on final commercial framework",
+      "owner": "Alex Chen",
+      "due": "Post-Wednesday pricing proposal"
+    }
+  ],
+  "risks": [
+    "Price sensitivity - prospect willing to evaluate lower-cost competitor (PulseStack) if deal structure not resolved",
+    "18% discount request may be aspirational; flexibility dependent on creative terms (3-year commitment, payment staggering)",
+    "30-day security questionnaire could extend timeline if not prioritized",
+    "Procurement portal onboarding adds timeline risk if not managed in parallel",
+    "Budget constraint for fiscal year may be hard deadline affecting deal closure timeline"
+  ]
+}

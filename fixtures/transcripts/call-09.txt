@@ -1,0 +1,59 @@
+Alex Chen (AE, Vantage): Hey Marcus, how are you doing today?
+
+Marcus Webb (Operations Director, Saffron Analytics): Hey Alex, good, good. Just got back from lunch, so I'm caffeinated and ready to go. How are things with you?
+
+Alex Chen: Doing well, doing well. So I'm excited to chat because I know you ran the POC over the past few weeks, and I've been, you know, kind of eagerly awaiting to hear how things went. I remember in our last call you were pretty focused on whether we could actually hit that 90-minute latency target on your reporting jobs.
+
+Marcus Webb: Right, yeah. So that was, uh, the thing that kept me up at night a little bit, honestly. But yeah, we got the numbers back and, I have to say, I'm impressed. We're sitting at 92 minutes average, so we basically nailed it. We're actually better than the 2-day turnaround we had before.
+
+Alex Chen: That's fantastic. 92 minutes is, that's really strong. So you're beating the target you set, which is awesome. And I imagine that's going to change the conversation internally, right?
+
+Marcus Webb: Yeah, for sure. I mean, the ops team is happy. They can actually respond to queries faster now. It's not a huge operational shift yet, but it's definitely, it's definitely a win. Um, and actually that's kind of why I wanted to loop in my VP of Engineering. He's been a little bit skeptical about vendor solutions in general, so I figured showing him the data would help move things forward.
+
+Alex Chen: Oh, that's great. Is he on the call?
+
+Marcus Webb: He is, yeah. David, you there?
+
+David Park (VP Engineering, Saffron Analytics): Hey, I'm here. Sorry, I was on mute.
+
+Alex Chen: Hey David, great to meet you. Thanks for joining. I know you guys have been looking at this from the kind of technical architecture perspective, so I'd love to hear your thoughts on the POC results.
+
+David Park: Yeah, thanks. So Marcus shared the numbers with me this morning, and they're, they're solid. I was honestly expecting a little more variability in the latency, but the consistency is there. That's good. My main question though has been around whether this fits into our infrastructure without a lot of headache, and I've had some of my engineers poke around your architecture docs. I think we can make it work.
+
+Alex Chen: That's really helpful to hear. So when you say you think you can make it work, are there any remaining technical concerns, or are we kind of in a good spot there?
+
+David Park: No, I think we're good. I mean, there's always integration work, but nothing that's a blocker for us.
+
+Alex Chen: Got it. And Marcus, I also want to circle back on something that came up in our first demo call. You had asked about whether our SSO tier came with the Identity Management module, and at the time I had to go check on that. I know there was some confusion about whether that was an add-on. Just to confirm, that's bundled into our Enterprise plan, so you're all set there.
+
+Marcus Webb: Oh, that's great. I was, I was actually going to ask about that again because it was a sticking point for our security team. So that's one less thing to worry about.
+
+David Park: Yeah, that matters to us. We need the full suite out of the gate.
+
+Alex Chen: Totally makes sense. So it sounds like, you know, the POC validated performance, David's team is comfortable with the technical implementation, the bundling resolves the security requirements. I'm curious where you guys are in the decision-making process at this point. Like, are we looking at moving forward, or is there anything else that needs to happen?
+
+Marcus Webb: So, um, we want to. I mean, I want to. David and I have talked about it. The honest truth is our fiscal year flips in eight weeks, and leadership prefers to start new vendor relationships at the top of the fiscal year. So we're kind of, we're trying to figure out if we sign now and implement post-flip, or if we just wait until then.
+
+David Park: And frankly, the budget piece was a little uncertain until today. But I've been authorized to sign off on the spend in our new fiscal year, so that's not actually a blocker anymore.
+
+Alex Chen: Okay, so David, just to make sure I understand, you're saying from a budget and approval perspective, you've got the green light on your end?
+
+David Park: Yeah, for the new fiscal year. So we can absolutely move forward once that kicks in.
+
+Alex Chen: Got it. And Marcus, when you say leadership prefers the new fiscal year, is that a hard requirement, or is there flexibility there?
+
+Marcus Webb: It's, um, it's a pretty strong preference. We can be flexible if there's a compelling reason to be, but I don't think we're looking to make an exception here. And honestly, it gives us more time to plan the rollout properly.
+
+Alex Chen: That makes sense. So here's what I'm thinking. What if we get the agreement drafted and ready to sign now, but we schedule the actual implementation and your start date to align with your fiscal year? That way we've got everything locked in, there's no chance of priorities shifting, and you've got the time to plan properly. Does that work for both of you?
+
+Marcus Webb: I like that. Yeah, that feels clean.
+
+David Park: Works for me.
+
+Alex Chen: Perfect. Okay, so let me get that over to you by end of week, and then I'll schedule a follow-up, maybe early next week, to walk through the agreement terms. Does Tuesday afternoon work?
+
+Marcus Webb: Tuesday is good for me.
+
+David Park: Same, Tuesday works.
+
+Alex Chen: Great. I'll send a calendar invite for like two o'clock. And guys, really excited to move forward with you.

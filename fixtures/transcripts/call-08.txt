@@ -1,0 +1,63 @@
+Alex Chen (AE, Vantage): Hey Jide, thanks so much for making time. And Marcus, great to have you on as well. How's everyone doing?
+
+Jide Okafor (Champion, Quartzlane): Good, Alex. Yeah, Marcus just got pulled into this last minute because we're, uh, we're actually moving faster than we thought on the commercial side. So I wanted him in the loop.
+
+Marcus Webb (CFO, Quartzlane): Hey Alex. Jide's been keeping me in the loop on what you folks do. Curious to dig into the numbers.
+
+Alex Chen: Perfect. Well, I'm glad you're here, Marcus. So Jide, just to frame where we are — last call we walked through the platform, showed how the reconciliation workflow actually eliminates those manual handoffs. And you guys did some math and landed on... I want to say about 11 hours a week in time savings across the team, is that still holding up?
+
+Jide Okafor: Yeah, actually that's pretty solid. We ran it by a couple more people internally, and honestly, some of them said it might be even higher, but we're being conservative with the 11. We know where those hours are getting burned right now. It's very real.
+
+Marcus Webb: So that's a meaningful number for us. At our loaded cost per FTE, that's roughly... I did the math... that's about 35K a year in labor reallocation.
+
+Alex Chen: That's great, Marcus. And that's just the first phase, right? That's the month-to-month efficiency play. We typically see more downstream stuff once people start automating the exception handling, but let's ground this in what we know today. So let me ask — where do things stand on your end with the procurement and legal review? I know you guys have a process for this stuff.
+
+Jide Okafor: Yeah, so that's the thing. We're, um, we're actually moving it through now. It's not as bad as I thought it was going to be, honestly. Our MSA is pretty boilerplate, so it's just some redlines on insurance limits, indemnification, and then standard stuff. Nothing crazy.
+
+Marcus Webb: Yeah, but we also have security. So we've got a 30-day questionnaire that you'll need to fill out. And then there's procurement portal onboarding, which — I mean, it's not complicated, but it takes a few days.
+
+Alex Chen: Totally understand. We've done this a bunch of times. The questionnaire, we can probably turn around in, like, two business days if we have the template now. Does Jide have that, or should you send it over?
+
+Marcus Webb: Jide has it. We can send it this week.
+
+Alex Chen: Perfect. And on the MSA redlines, just so we're not surprised — is this going through your legal, or are you guys batching it with procurement?
+
+Jide Okafor: It's going to legal. Our counsel will probably have notes in the next week or so.
+
+Alex Chen: Okay, cool. So realistically we're looking at, what, two to three weeks before we're fully signed if everyone's moving at normal speed?
+
+Marcus Webb: Yeah. If there's no weird hiccup, that's the timeline.
+
+Alex Chen: Great. So I do want to talk through the commercial side real quick because I want to make sure we land this in a way that makes sense for you guys. Jide, you had mentioned there was maybe some pushback on the pricing. Can you just walk me through what you're thinking?
+
+Jide Okafor: Yeah, so... the pricing you quoted was solid, honestly. The thing is, Marcus and I ran scenarios yesterday, and we were hoping we could do annual prepay at 18 percent off the monthly number. That would bring it more in line with our budget threshold for this fiscal year.
+
+Alex Chen: Okay, I hear you. And look, I want to be straight with you — we have flexibility on annual prepay. We typically do 12 percent off the monthly rate if you lock in a year upfront. We could potentially go to 15, but 18 is... that's getting pretty close to our cost of revenue on a deal at your volume. How'd you land on 18?
+
+Marcus Webb: It's really just where we need to be to make the math work internally. We've got... well, there's also PulseStack. They came back with a quote that's lower.
+
+Alex Chen: Uh-huh. Okay. And that's a fair thing to look at. I'm curious — is PulseStack doing annual prepay at that rate, or is that monthly?
+
+Jide Okafor: It's monthly, I think. Marcus?
+
+Marcus Webb: Yeah, it's monthly. It's about 20 percent cheaper than your monthly rate. But when I looked at their feature set, they're missing the exception handling piece that you guys have. So it's not quite apples to apples.
+
+Alex Chen: Yeah, that's the thing. So our pricing reflects that we're doing full automation of the reconciliation plus the exception routing. PulseStack, as far as I know, they do basic matching, but they don't handle the downstream workflow. And that's actually where a lot of teams get stuck. But I get it — on pure cost, it's an objection. So here's what I'm thinking. We can probably do 15 percent off annual prepay without blowing up our model. But I'd need to understand a little better where the 18 is coming from. Is that a hard constraint, or is there room to move if we can unlock something else?
+
+Jide Okafor: I don't think 18 is a hard constraint. Marcus, is there flexibility if we're thinking about implementation timeline or something?
+
+Marcus Webb: Yeah, I mean... if we could stagger the payment somehow, or there's a discount for a three-year deal, I'd look at that.
+
+Alex Chen: Okay, so it's not purely about the discount in year one. Got it. Let me take that back to the team. I think there might be some creative ways to structure this — maybe a three-year commitment with a blended rate, or a lower first-year number with a scheduled increase. I don't want to promise something I can't deliver, but I don't think 18 percent off annual year one is realistic. But let me explore if we can do something that gets you a better number overall. Does that work?
+
+Marcus Webb: Yeah, that's fair. How quickly can you come back to us?
+
+Alex Chen: I'll have something by EOD Wednesday. And in the meantime, Jide, go ahead and get us that security questionnaire so we can get ahead of that clock. And Marcus, we'll connect separately once I have the commercial framework, but I want to make sure the paperwork's moving in parallel, yeah?
+
+Jide Okafor: Sounds good. I'll send that over today.
+
+Alex Chen: Perfect. So I'll follow up with a note tomorrow just recapping, and I'll have a redlined version with some options on Wednesday. Cool?
+
+Marcus Webb: Yep, works for us.
+
+Alex Chen: Great. Thanks for the time, you two. Talk soon.

@@ -1,0 +1,131 @@
+Alex Chen (AE, Vantage):
+Hey Maya, thanks so much for making time again. How are things going?
+
+Maya Torres (Director of Operations, BrightLoop):
+Good, good. Busy as always. Alex, I've got Priya Shah with us today—she's our CFO. Priya, this is Alex with Vantage.
+
+Priya Shah (CFO, BrightLoop):
+Hi Alex, nice to meet you.
+
+Alex Chen:
+Priya, great to have you here. Maya and I had a really productive call about three weeks ago, and I know there's been a lot of movement since then. I'm excited to dig into where things stand now.
+
+Maya Torres:
+Yeah, so a lot has shifted. After our last call, we actually went back and tested that native connector you mentioned—the one that integrates with our current stack. And honestly, it was a game changer. That was the big question mark from our first conversation, right? Like, how messy would the integration be.
+
+Alex Chen:
+Oh wow, I'm so glad you went ahead and kicked the tires on that. That was the concern hanging over us, yeah?
+
+Maya Torres:
+Totally. So that's off the table now. We're much more confident it's actually plug and play for us.
+
+Priya Shah:
+Yeah, that was important for me to see as well. Integration complexity usually means delays and unexpected costs. So that was a good validation.
+
+Alex Chen:
+Makes total sense. So Priya, I'm guessing you're looking at this from the budget and ROI angle?
+
+Priya Shah:
+Absolutely. We've done some preliminary math. We're working with a ceiling of around sixty thousand annually, and we need to see how that maps to your pricing model.
+
+Alex Chen:
+Perfect. So we've got good room there. Our mid-tier plan sits at fifty-four, and that would give you everything you and Maya outlined before—the reporting dashboards, the API access, the monthly support. Um, we can also lock in annual pricing, so you're not looking at any surprises.
+
+Priya Shah:
+Good. And what's the implementation timeline?
+
+Maya Torres:
+Okay, so that's actually... that's the wrinkle, Alex.
+
+Alex Chen:
+Uh-oh.
+
+Maya Torres:
+We're entering our Q4 freeze next month. So from November through mid-January, we basically cannot deploy new systems. Finance locks down change requests, we're in close mode, it's just not the right environment.
+
+Alex Chen:
+I hear you. So that's—that's a real constraint.
+
+Maya Torres:
+But here's the thing. We want to move forward. Priya and I have both signed off internally that this is the right move. It's just the timing. So we're thinking, what if we run the security review now, get everything pre-approved, and then we're ready to flip the switch in February?
+
+Priya Shah:
+Right. We'd do the contract and security review in October, and then implementation starts in February. That way we're not fighting the freeze.
+
+Alex Chen:
+Okay, okay. So you're not cold on the deal, you're just... you're asking us to be patient for a few months while you're in blackout?
+
+Maya Torres:
+Exactly. And honestly, that's not even unusual for us. This is how we normally work.
+
+Alex Chen:
+Yeah, no, that makes total sense. And actually, that gives us time to, um, to do a really thorough security review. Have you guys— do you have a formal security questionnaire or is that something we initiate?
+
+Priya Shah:
+We'll be sending you our vendor security requirements. It's fairly standard stuff. We'll also want a reference call with someone similar to our business.
+
+Alex Chen:
+Yeah, absolutely. We can do that. And then after security sign-off, you mentioned there's a steering meeting?
+
+Maya Torres:
+Yeah, we have a steering committee that meets on the twentieth of November. That's where the final decision gets made. So if we can clear security before then, we'll present it to them and get the green light.
+
+Alex Chen:
+Okay, so the twentieth is the real decision point.
+
+Maya Torres:
+Exactly. And between you and me, we're also still kicking tires with Meridian a little bit. But frankly, after we saw your connector work and how your platform handles our use case, I think we're more confident in you guys.
+
+Alex Chen:
+I appreciate you being straight with me about that. How are they positioned for the February timeline?
+
+Maya Torres:
+We haven't asked them yet, honestly. We wanted to see if you were flexible first.
+
+Alex Chen:
+Well, I'm going to be real—we're flexible. Like, this actually works for us too. Gives us a chance to, to make sure we get you a smooth onboarding.
+
+Priya Shah:
+That's good to hear.
+
+Alex Chen:
+So here's what I'm thinking. Let me send over the security questionnaire and the standard SOW template. Maya, do you want to loop in whoever handles vendor management on your end?
+
+Maya Torres:
+Yeah, I'll get you the right contact. Um, that should probably be Janet in Procurement.
+
+Alex Chen:
+Perfect. And then Priya, should I send the contract and the pricing breakdown directly to you, or would Maya prefer to coordinate?
+
+Priya Shah:
+You can send it to me. CC Maya.
+
+Alex Chen:
+Will do. So my goal is to get all that to you by end of week. Then you guys have time to work through security at your pace. And then we touch base sometime in early November to prep for that steering committee meeting on the twentieth?
+
+Maya Torres:
+Yeah, let's shoot for like, um, November fourth or fifth?
+
+Alex Chen:
+November fourth works. I'll put a hold on my calendar. And Priya, are you going to be in that steering meeting too, or is that primarily Maya?
+
+Priya Shah:
+I'll be there. It's finance, ops, and technology aligned on major vendor decisions.
+
+Alex Chen:
+Got it. Okay, I think we've got a solid plan. I'm really excited about this. The integration piece coming off the table was huge, and honestly, the February timeline de-risks things for both of us.
+
+Maya Torres:
+We're excited too. We've been looking at this category for a while, so it's nice to find something that actually fits.
+
+Alex Chen:
+Great. All right, I'll get those docs out to you. Thanks for including Priya. Priya, good meeting you.
+
+Priya Shah:
+You too, Alex.
+
+Maya Torres:
+Thanks, Alex. Talk soon.
+
+Alex Chen:
+Take care, guys.

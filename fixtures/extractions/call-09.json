@@ -1,0 +1,98 @@
+{
+  "company": "Saffron Analytics",
+  "call_stage": "Negotiation/Closing",
+  "sentiment": "positive",
+  "summary": "Post-POC closing call with Operations Director Marcus Webb and VP Engineering David Park. POC successfully validated 92-minute latency target (vs. 2-day baseline). Technical architecture concerns resolved by David's team. Security requirement (SSO + Identity Management bundling) clarified and confirmed. Key blocker identified: fiscal year preference in 8 weeks. Proposed solution: sign agreement now, implement post-fiscal-year-flip. Both stakeholders agreed. Next steps: draft agreement by end of week, review call Tuesday 2pm.",
+  "meddpicc": {
+    "metrics": {
+      "value": "92-minute average latency on reporting jobs vs. previous 2-day turnaround; meets 90-minute target",
+      "quote": "We're sitting at 92 minutes average, so we basically nailed it. We're actually better than the 2-day turnaround we had before.",
+      "confidence": 0.95
+    },
+    "economic_buyer": {
+      "value": "David Park (VP Engineering) has budget approval authority for new fiscal year; leadership approval required but fiscal-year-dependent",
+      "quote": "I've been authorized to sign off on the spend in our new fiscal year, so that's not actually a blocker anymore.",
+      "confidence": 0.9
+    },
+    "decision_criteria": {
+      "value": "Performance (latency target), technical integration feasibility, SSO + Identity Management bundling, budget alignment with fiscal year start",
+      "quote": "My main question though has been around whether this fits into our infrastructure without a lot of headache... and the bundling resolves the security requirements.",
+      "confidence": 0.85
+    },
+    "decision_process": {
+      "value": "Two-stakeholder approval: Marcus Webb (Operations) and David Park (VP Engineering). Fiscal year flip in 8 weeks is gating factor; leadership preference to start vendor relationships at fiscal year start; flexibility possible but not expected",
+      "quote": "our fiscal year flips in eight weeks and leadership prefers to start new vendor relationships at the top of the fiscal year... It's a pretty strong preference. We can be flexible if there's a compelling reason to be, but I don't think we're looking to make an exception here.",
+      "confidence": 0.9
+    },
+    "paper_process": {
+      "value": "Agreement to be drafted by rep, reviewed in follow-up call, signed before implementation which will begin post-fiscal-year-flip",
+      "quote": "What if we get the agreement drafted and ready to sign now, but we schedule the actual implementation and your start date to align with your fiscal year?",
+      "confidence": 0.85
+    },
+    "identify_pain": {
+      "value": "Slow reporting turnaround (2-day vs. 90-minute target); need for consistent latency; security/compliance requirements around Identity Management",
+      "quote": "the ops team is happy. They can actually respond to queries faster now... our security team [had concerns about SSO tier and Identity Management]",
+      "confidence": 0.8
+    },
+    "champion": {
+      "value": "Marcus Webb (Operations Director) driving internally; David Park (VP Engineering) providing technical validation and budget authority",
+      "quote": "I want to... David and I have talked about it... I figured showing him the data would help move things forward.",
+      "confidence": 0.85
+    },
+    "competition": {
+      "value": "",
+      "quote": "",
+      "confidence": 0.0
+    }
+  },
+  "competitors_mentioned": [],
+  "objections": [
+    {
+      "objection": "VP Engineering skepticism about vendor solutions in general",
+      "handled": true,
+      "response_summary": "POC results and technical architecture review addressed concerns; David confirmed integration is feasible with no blockers"
+    },
+    {
+      "objection": "Uncertainty about SSO tier bundling with Identity Management module",
+      "handled": true,
+      "response_summary": "Confirmed that Identity Management module is bundled in Enterprise plan, not an add-on; resolves security team requirement"
+    },
+    {
+      "objection": "Expected variability in latency performance",
+      "handled": true,
+      "response_summary": "POC demonstrated consistency in 92-minute latency; David acknowledged this was positive"
+    },
+    {
+      "objection": "Fiscal year preference creates implementation timing constraint",
+      "handled": true,
+      "response_summary": "Proposed signing agreement now with implementation post-fiscal-year-flip; both stakeholders accepted this approach"
+    }
+  ],
+  "next_steps": [
+    {
+      "step": "Draft agreement and send to prospect",
+      "owner": "Alex Chen (Vantage)",
+      "due": "End of week"
+    },
+    {
+      "step": "Agreement review and terms walkthrough call",
+      "owner": "Both",
+      "due": "Tuesday 2:00 PM"
+    },
+    {
+      "step": "Signature on agreement",
+      "owner": "Marcus Webb & David Park (Saffron Analytics)",
+      "due": "Post-review call"
+    },
+    {
+      "step": "Schedule implementation post-fiscal-year-flip",
+      "owner": "Both",
+      "due": "8 weeks"
+    }
+  ],
+  "risks": [
+    "Fiscal year timing creates 8-week gap between signature and implementation; risk of priority shifts or budget reallocation",
+    "Leadership approval stated as preference, not hard requirement; potential for stakeholder override or reneging if business priorities change",
+    "Integration work still required despite David's confidence; unforeseen technical complications could delay post-flip implementation"
+  ]
+}

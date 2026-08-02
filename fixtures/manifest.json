@@ -4,37 +4,76 @@
       "call_id": "call-01",
       "company": "BrightLoop",
       "stage": "discovery",
-      "title": "BrightLoop discovery \u2014 RevOps pain"
+      "title": "BrightLoop discovery \u2014 RevOps pain",
+      "thread": "brightloop",
+      "sequence": 1
     },
     {
       "call_id": "call-02",
       "company": "Quartzlane",
       "stage": "demo",
-      "title": "Quartzlane demo \u2014 marketing automation"
+      "title": "Quartzlane demo \u2014 marketing automation",
+      "thread": "quartzlane",
+      "sequence": 1
     },
     {
       "call_id": "call-03",
       "company": "Fernworks",
       "stage": "discovery",
-      "title": "Fernworks intro \u2014 early stage"
+      "title": "Fernworks intro \u2014 early stage",
+      "thread": "call-03",
+      "sequence": 1
     },
     {
       "call_id": "call-04",
       "company": "Holloway Logistics",
       "stage": "negotiation",
-      "title": "Holloway negotiation \u2014 procurement"
+      "title": "Holloway negotiation \u2014 procurement",
+      "thread": "call-04",
+      "sequence": 1
     },
     {
       "call_id": "call-05",
       "company": "Saffron Analytics",
       "stage": "demo",
-      "title": "Saffron demo \u2014 data team eval"
+      "title": "Saffron demo \u2014 data team eval",
+      "thread": "saffron",
+      "sequence": 1
     },
     {
       "call_id": "call-06",
       "company": "Copperfield Retail",
       "stage": "discovery",
-      "title": "Copperfield discovery \u2014 churned tool"
+      "title": "Copperfield discovery \u2014 churned tool",
+      "thread": "call-06",
+      "sequence": 1
+    },
+    {
+      "call_id": "call-07",
+      "company": "BrightLoop",
+      "stage": "demo",
+      "title": "BrightLoop demo \u2014 follow-up to discovery",
+      "thread": "brightloop",
+      "sequence": 2,
+      "prior": "call-01"
+    },
+    {
+      "call_id": "call-08",
+      "company": "Quartzlane",
+      "stage": "negotiation",
+      "title": "Quartzlane negotiation \u2014 follow-up to demo",
+      "thread": "quartzlane",
+      "sequence": 2,
+      "prior": "call-02"
+    },
+    {
+      "call_id": "call-09",
+      "company": "Saffron Analytics",
+      "stage": "negotiation",
+      "title": "Saffron POC review \u2014 follow-up to demo",
+      "thread": "saffron",
+      "sequence": 2,
+      "prior": "call-05"
     }
   ]
 }

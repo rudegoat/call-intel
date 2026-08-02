@@ -1,0 +1,107 @@
+{
+  "company": "BrightLoop",
+  "call_stage": "Advanced - Security Review & Contract Phase",
+  "sentiment": "positive",
+  "summary": "Strong advancement in deal progression. Integration concerns resolved through successful connector testing. Both Director of Operations (Maya Torres) and CFO (Priya Shah) have internally approved the solution. Deal is constrained by customer's Q4 freeze (Nov-mid Jan), pushing implementation to February 2025. Security review and contract execution planned for October, with steering committee final approval on November 20th. Customer mentioned still evaluating Meridian but expressed stronger confidence in Vantage solution. Clear path forward established with defined milestones and stakeholders.",
+  "meddpicc": {
+    "metrics": {
+      "value": "Annual budget ceiling of $60,000; ROI analysis underway; expected to support reporting dashboards and API access",
+      "quote": "We've done some preliminary math. We're working with a ceiling of around sixty thousand annually, and we need to see how that maps to your pricing model.",
+      "confidence": 0.9
+    },
+    "economic_buyer": {
+      "value": "Priya Shah, CFO - has budget authority and is reviewing pricing and ROI; will present to steering committee",
+      "quote": "I'm guessing you're looking at this from the budget and ROI angle? Absolutely. We've done some preliminary math.",
+      "confidence": 0.95
+    },
+    "decision_criteria": {
+      "value": "Integration complexity, implementation timeline, pricing alignment with budget, security review approval, steering committee endorsement",
+      "quote": "Integration complexity usually means delays and unexpected costs. So that was a good validation. Our mid-tier plan sits at fifty-four... we're thinking, what if we run the security review now, get everything pre-approved, and then we're ready to flip the switch in February?",
+      "confidence": 0.85
+    },
+    "decision_process": {
+      "value": "Steering committee meeting on November 20th is the final decision point. Finance, ops, and technology alignment required. Security review must clear before steering committee presentation.",
+      "quote": "We have a steering committee that meets on the twentieth of November. That's where the final decision gets made. So if we can clear security before then, we'll present it to them and get the green light.",
+      "confidence": 0.95
+    },
+    "paper_process": {
+      "value": "Security questionnaire and vendor requirements review in October; standard SOW template required; contract and pricing breakdown to CFO (CC: Director of Ops); vendor management coordination through Janet in Procurement",
+      "quote": "We'll be sending you our vendor security requirements. It's fairly standard stuff. You can send it to me. CC Maya. So my goal is to get all that to you by end of week.",
+      "confidence": 0.9
+    },
+    "identify_pain": {
+      "value": "Integration complexity was primary concern (now resolved); implementation timeline during Q4 freeze is constraint; need for smooth onboarding and security validation",
+      "quote": "Like, how messy would the integration be. That was the big question mark from our first conversation... After our last call, we actually went back and tested that native connector you mentioned—the one that integrates with our current stack. And honestly, it was a game changer.",
+      "confidence": 0.9
+    },
+    "champion": {
+      "value": "Maya Torres, Director of Operations - initiated evaluation, tested solution, driving forward; has internal sign-off from both herself and CFO",
+      "quote": "We want to move forward. Priya and I have both signed off internally that this is the right move. Between you and me, we're also still kicking tires with Meridian a little bit. But frankly, after we saw your connector work and how your platform handles our use case, I think we're more confident in you guys.",
+      "confidence": 0.95
+    },
+    "competition": {
+      "value": "Meridian - still being evaluated but customer expressed stronger confidence in Vantage after connector testing and use case validation",
+      "quote": "Between you and me, we're also still kicking tires with Meridian a little bit. But frankly, after we saw your connector work and how your platform handles our use case, I think we're more confident in you guys.",
+      "confidence": 0.8
+    }
+  },
+  "competitors_mentioned": [
+    "Meridian"
+  ],
+  "objections": [
+    {
+      "objection": "Q4 freeze creates implementation timeline constraint (November through mid-January blackout period)",
+      "handled": true,
+      "response_summary": "Reframed as positive: agreed to move security review and contracting to October with implementation starting in February 2025. Seller acknowledged this works for both parties and allows time for smooth onboarding."
+    }
+  ],
+  "next_steps": [
+    {
+      "step": "Send security questionnaire and standard SOW template to customer",
+      "owner": "Alex Chen (Vantage)",
+      "due": "End of week (from call date)"
+    },
+    {
+      "step": "Send contract and pricing breakdown to Priya Shah (CFO) with Maya Torres copied",
+      "owner": "Alex Chen (Vantage)",
+      "due": "End of week (from call date)"
+    },
+    {
+      "step": "Customer to provide vendor management contact (Janet in Procurement) for security questionnaire coordination",
+      "owner": "Maya Torres (BrightLoop)",
+      "due": ""
+    },
+    {
+      "step": "Customer completes security review and vendor questionnaire at their pace during October",
+      "owner": "BrightLoop (Priya Shah & Janet in Procurement)",
+      "due": "Before November 20th steering committee meeting"
+    },
+    {
+      "step": "Provide reference call with similar business for customer due diligence",
+      "owner": "Alex Chen (Vantage)",
+      "due": "During security review phase"
+    },
+    {
+      "step": "Prep call for steering committee presentation",
+      "owner": "Both",
+      "due": "November 4th or 5th, 2025"
+    },
+    {
+      "step": "Steering committee final decision meeting",
+      "owner": "BrightLoop (Maya Torres, Priya Shah, and steering committee)",
+      "due": "November 20th, 2025"
+    },
+    {
+      "step": "Implementation kickoff (contingent on steering committee approval)",
+      "owner": "Both",
+      "due": "February 2025"
+    }
+  ],
+  "risks": [
+    "Customer still evaluating Meridian competitor; not fully exclusive despite expressed preference for Vantage",
+    "Security review could reveal compliance gaps requiring rework before steering committee presentation",
+    "Steering committee approval on November 20th is not guaranteed; represents final decision gate",
+    "Four-month delay between contract signature (October) and implementation (February) creates risk of scope creep or customer priority shifts",
+    "Customer's stated Q4 freeze is inflexible constraint; any acceleration may not be possible"
+  ]
+}
