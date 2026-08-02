@@ -1,0 +1,86 @@
+{
+  "company": "Quartzlane",
+  "call_stage": "Discovery/Demo",
+  "sentiment": "Positive",
+  "summary": "Discovery call with Marketing Manager (Jide) and Head of Growth (Sarah) at Quartzlane, a Shopify-based e-commerce company. Key pain points identified: manual data consolidation across Shopify, Google Analytics, Klaviyo, and spreadsheets consuming 4+ hours weekly for board reporting. Critical success factors: Shopify integration, speed-to-value, and 6-week timeline (end of Q3). Prospect evaluated PulseStack but concerned about 3-week onboarding. Vantage positioned 48-hour implementation with pre-built Shopify connector and dedicated onboarding. Pricing discussed at $18-25K annually. Next step: pilot scope document by Friday for CFO (Marcus) review.",
+  "meddpicc": {
+    "metrics": {
+      "value": "4 hours/week spent on manual reporting; need visibility by end of Q3 (6 weeks); reduction to ~30 minutes/week expected",
+      "quote": "every week, I'm like, manually pulling reports to give to our CFO, Marcus, for our board meetings. It's taking me four hours minimum... Marcus wants us to have better visibility before the end of Q3. That's like, six weeks out now.",
+      "confidence": 0.95
+    },
+    "economic_buyer": {
+      "value": "Marcus (CFO)",
+      "quote": "I'm like, manually pulling reports to give to our CFO, Marcus, for our board meetings... we can loop Marcus in and go from there",
+      "confidence": 0.9
+    },
+    "decision_criteria": {
+      "value": "Shopify integration (non-negotiable), speed-to-value, time-to-implementation within 6 weeks, real-time dashboard capability, minimal hands-on support needed",
+      "quote": "But it has to integrate with Shopify day one. That's non-negotiable for us... Shopify integration is critical. Time-to-value is critical. And you need this resolved within six weeks... How much hands-on support do you need during implementation?",
+      "confidence": 0.95
+    },
+    "decision_process": {
+      "value": "Pilot scope document to be reviewed by Jide and Sarah, then shared with CFO Marcus for sign-off before moving forward",
+      "quote": "The next logical step would be for us to put together a quick pilot scope document... Then you could share that with Marcus, kind of get his sign-off that this is what you're looking for... we can loop Marcus in and go from there",
+      "confidence": 0.9
+    },
+    "paper_process": {
+      "value": "Pilot scope document required; pricing in $18-25K annual range mentioned but not formally quoted",
+      "quote": "we'd probably be looking at somewhere in the eighteen to twenty-five thousand range annually, depending on how many dashboards you want and if you need certain premium features",
+      "confidence": 0.75
+    },
+    "identify_pain": {
+      "value": "Manual data consolidation across multiple tools (Shopify, Google Analytics, Klaviyo, spreadsheets); 4+ hours/week on reporting; data lags and staleness issues; inability to calculate accurate ROI on campaigns",
+      "quote": "We've got campaign data everywhere. Spreadsheets, Google Analytics, Shopify, Klaviyo... when we want to see, like, actual ROI on a campaign, we're manually matching IDs. It's ridiculous... half the time, it's not even up to date because Shopify data lags",
+      "confidence": 0.95
+    },
+    "champion": {
+      "value": "Sarah Mitchell (Head of Growth) - initiated interest and driving evaluation internally",
+      "quote": "She was actually the one pushing me to set this up after your email about the Shopify stuff",
+      "confidence": 0.85
+    },
+    "competition": {
+      "value": "PulseStack",
+      "quote": "We talked to PulseStack about it, and honestly, their onboarding timeline was... it was like three weeks just to get a proof of concept running",
+      "confidence": 0.9
+    }
+  },
+  "competitors_mentioned": [
+    "PulseStack"
+  ],
+  "objections": [
+    {
+      "objection": "Implementation speed concern - PulseStack's 3-week POC timeline viewed as slow",
+      "handled": true,
+      "response_summary": "Vantage differentiator: pre-built Shopify connector live for 18 months; 48-hour data pull vs 3-week timeline; dedicated onboarding specialist manages technical work"
+    },
+    {
+      "objection": "Evaluation of staying with spreadsheets vs investing in new tool",
+      "handled": true,
+      "response_summary": "Demonstrated dashboard capability with existing customer example showing real-time multi-source data consolidation and ROI filtering"
+    }
+  ],
+  "next_steps": [
+    {
+      "step": "Prepare and send pilot scope document outlining data sources, required dashboards, and implementation timeline",
+      "owner": "Alex Chen (Vantage AE)",
+      "due": "Friday morning"
+    },
+    {
+      "step": "Review pilot scope document and add comments",
+      "owner": "Jide Okafor, Sarah Mitchell",
+      "due": "Friday or early next week"
+    },
+    {
+      "step": "Loop in CFO Marcus for sign-off on pilot scope",
+      "owner": "Both (schedule call with Marcus)",
+      "due": "Early next week"
+    }
+  ],
+  "risks": [
+    "CFO Marcus has not yet been engaged - decision ultimately rests with him",
+    "Price sensitivity unknown - $18-25K range quoted but not formally presented",
+    "Competitive threat from PulseStack still in evaluation despite speed concerns",
+    "Data integration complexity may exceed initial assumptions"
+  ]
+}

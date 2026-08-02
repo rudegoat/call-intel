@@ -1,0 +1,91 @@
+{
+  "company": "Saffron Analytics",
+  "call_stage": "Discovery/Demo",
+  "sentiment": "Positive",
+  "summary": "Alex Chen conducted a discovery and product demo with Marcus Webb (Head of Data) at Saffron Analytics. The prospect has a critical pain point: reporting latency of 2 days needs to reduce to 2 hours. Current stack uses Fivetran and Snowflake with manual warehouse syncs every 6 hours. Key technical requirements include: API throughput capacity for 8M events/day (current solution maxes at 2M), SSO (non-negotiable per VP of Engineering who controls budget), and complex transformation logic. Marcus is engaged and has identified Priya (analytics engineer) as a technical champion. Next step is a 2-week sandbox POC with debrief call scheduled for following Friday.",
+  "meddpicc": {
+    "metrics": {
+      "value": "Reporting latency reduction from 2 days to 2 hours; 8 million events per day processing requirement",
+      "quote": "Right now we're sitting at about two days for most of our standard reports to actually be accessible... We need to get that down to something like two hours. Maybe less if possible... We're processing about eight million events a day across our platform, and our current solution maxes out at like two million.",
+      "confidence": 0.95
+    },
+    "economic_buyer": {
+      "value": "VP of Engineering controls analytics tooling budget",
+      "quote": "Our VP of Engineering, who owns the analytics tooling budget by the way, that's... that's a must-have.",
+      "confidence": 0.9
+    },
+    "decision_criteria": {
+      "value": "SSO capability (non-negotiable), API throughput (8M+ events/day), transformation logic flexibility, Snowflake compatibility",
+      "quote": "Yeah, we need SSO for sure. It's not negotiable from a security standpoint... API limits are a big one for us... The other thing Priya mentioned was SSO.",
+      "confidence": 0.85
+    },
+    "decision_process": {
+      "value": "Technical POC evaluation with Priya (analytics engineer) over 2 weeks; results review scheduled post-POC",
+      "quote": "Can we do a technical POC? I'd want to hook up one of our actual data sources and see if we can hit that two-hour latency target... Maybe two weeks? That gives Priya time to really kick the tires... let's schedule a follow-up call in two weeks to review results.",
+      "confidence": 0.9
+    },
+    "paper_process": {
+      "value": "No paperwork or procurement process discussed",
+      "quote": "",
+      "confidence": 0.0
+    },
+    "identify_pain": {
+      "value": "Reporting latency (2 days), manual warehouse sync every 6 hours, transformation logic scattered across multiple places, API throughput constraint",
+      "quote": "Right now we're sitting at about two days for most of our standard reports to actually be accessible... Our warehouse sync is manual right now. We're running batch jobs every six hours, and then there's transformation logic that lives in multiple places. It's a mess... our current solution maxes out at like two million. So that's been a real constraint.",
+      "confidence": 0.95
+    },
+    "champion": {
+      "value": "Priya, Analytics Engineer at Saffron Analytics; technically involved in evaluation with specific requirements",
+      "quote": "We have an analytics engineer, Priya, who's been pretty involved in this evaluation. She's got some pretty specific technical requirements... She'll probably review the recording. She's in another meeting right now, but she sent me a list of things to validate.",
+      "confidence": 0.9
+    },
+    "competition": {
+      "value": "Fivetran (current solution, hitting ceiling); implicitly evaluating other real-time analytics platforms",
+      "quote": "We're using Fivetran for some stuff, but we've kind of hit the ceiling with what they can do for us.",
+      "confidence": 0.75
+    }
+  },
+  "competitors_mentioned": [
+    "Fivetran"
+  ],
+  "objections": [
+    {
+      "objection": "SSO is on Professional tier (2X cost vs. Starter), budget concern",
+      "handled": true,
+      "response_summary": "Alex positioned SSO as a security gate and noted most teams land on Professional anyway due to security requirements. Marcus acknowledged budget exists for this if it's necessary."
+    },
+    {
+      "objection": "Latency from multiple sources (extraction, transformation, warehouse sync)",
+      "handled": true,
+      "response_summary": "Alex demonstrated that Vantage handles real-time sync and transformation in one place, running inside Snowflake, eliminating duplicate compute overhead."
+    }
+  ],
+  "next_steps": [
+    {
+      "step": "Provide sandbox environment access and documentation",
+      "owner": "Alex Chen (Vantage)",
+      "due": "End of day tomorrow"
+    },
+    {
+      "step": "Execute 2-week technical POC with actual data source connection",
+      "owner": "Marcus Webb / Priya (Saffron Analytics)",
+      "due": "2 weeks from call"
+    },
+    {
+      "step": "Confirm Priya availability and send confirmation note",
+      "owner": "Marcus Webb (Saffron Analytics)",
+      "due": "Tomorrow"
+    },
+    {
+      "step": "Schedule and conduct POC debrief call",
+      "owner": "Both",
+      "due": "Next Friday (2 weeks out)"
+    }
+  ],
+  "risks": [
+    "Priya (technical champion) was not on the call; evaluation depends on her review and sign-off post-POC",
+    "VP of Engineering (economic buyer) was not involved in the call; budget approval contingent on Priya's POC results",
+    "Professional tier pricing is 2X Starter; budget sensitivity expressed by Marcus despite acknowledgment of funds",
+    "Two-week POC timeline could slip if Priya's availability is constrained"
+  ]
+}

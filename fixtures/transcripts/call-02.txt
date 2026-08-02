@@ -1,0 +1,75 @@
+Alex Chen (AE, Vantage): Hey Jide, thanks so much for making time. I know Tuesday afternoons are usually pretty chaotic on your end.
+
+Jide Okafor (Marketing Manager, Quartzlane): No, no, appreciate you working around our schedule. We've got Sarah joining us in a second—she's our Head of Growth. She was actually the one pushing me to set this up after your email about the Shopify stuff.
+
+Alex Chen: Perfect, I'm glad that resonated. How's—how's the team doing over there? I saw you guys just launched that new product line last month.
+
+Jide Okafor: Yeah, yeah, we did. It's been great, honestly, but it's also shown us some gaps in how we're actually tracking everything. Sarah will probably talk more about that.
+
+Sarah Mitchell (Head of Growth, Quartzlane): Sorry, am I late? I was just wrapping up a call.
+
+Alex Chen: No, no, you're right on time. I was just asking Jide about the new launch. How are things looking on the growth side?
+
+Sarah Mitchell: Honestly? We're growing, but we're drowning in tools. Like, we're doing a lot of manual work that—sorry, I'm jumping ahead. Let me back up.
+
+Jide Okafor: So the main thing is, we've got campaign data everywhere. Spreadsheets, Google Analytics, Shopify, Klaviyo. And every week, I'm like, manually pulling reports to give to our CFO, Marcus, for our board meetings. It's taking me four hours minimum.
+
+Alex Chen: Four hours a week?
+
+Jide Okafor: Easy. And half the time, it's not even up to date because Shopify data lags, or I'm waiting on someone from the dev team to export something.
+
+Sarah Mitchell: And because we're on Shopify, our backend is there, but our marketing's all over the place. So when we want to see, like, actual ROI on a campaign, we're manually matching IDs. It's ridiculous. We talked to PulseStack about it, and honestly, their onboarding timeline was... it was like three weeks just to get a proof of concept running.
+
+Alex Chen: Yeah, I hear that a lot with them. So if I'm understanding right, it sounds like speed to get insights is actually pretty important for you guys right now.
+
+Jide Okafor: Super important. Marcus wants us to have better visibility before the end of Q3. That's like, six weeks out now.
+
+Sarah Mitchell: And we're evaluating whether we even stay with spreadsheets and just get better at managing them, or we actually invest in something more robust. But it has to integrate with Shopify day one. That's non-negotiable for us.
+
+Alex Chen: Got it. So let me just walk through what I'm hearing. Shopify integration is critical. Time-to-value is critical. And you need this resolved within six weeks. Is that fair?
+
+Jide Okafor: Yes.
+
+Sarah Mitchell: Yeah, that's exactly right.
+
+Alex Chen: Okay, awesome. So with Vantage, we actually have a pre-built Shopify connector that's... well, it's been live for about eighteen months now. So you're not waiting on custom development or anything. Most customers are pulling clean data within forty-eight hours of connecting their store.
+
+Jide Okafor: Okay, that's different than what we heard from PulseStack.
+
+Alex Chen: Yeah, it's the biggest differentiator we have, honestly. And then from a reporting perspective, you'd be able to build custom dashboards that pull from Shopify, Klaviyo, your analytics tools, all of it, in real time. So that four-hour weekly pull? I'd guess we get you down to maybe thirty minutes.
+
+Sarah Mitchell: How much hands-on support do you need during implementation?
+
+Alex Chen: So it depends on complexity, but for a setup like yours—and I'll be honest, it's pretty similar to other Shopify merchants we work with—we pair you with a dedicated onboarding specialist. They're actually managing the Shopify connection, so Jide, you're not doing any technical work. You're really just mapping what dashboards and reports you need.
+
+Jide Okafor: That sounds, um, that sounds pretty different actually. And when you say forty-eight hours, is that from when we sign, or...
+
+Alex Chen: From when you give us API access. Literally just a one-click authorization in your Shopify admin.
+
+Sarah Mitchell: And pricing-wise, where does something like this land?
+
+Alex Chen: So that's a great question. For an organization your size and your usage, we'd probably be looking at somewhere in the eighteen to twenty-five thousand range annually, depending on how many dashboards you want and if you need certain premium features. But honestly, I don't want to get too far ahead of ourselves. Let me show you actually what this looks like.
+
+Jide Okafor: Yeah, let's see it.
+
+Alex Chen: So I'll share my screen here real quick. Can you guys see that okay?
+
+Sarah Mitchell: Yep.
+
+Alex Chen: Alright, so this is one of our Shopify customers, similar size to you. They're pulling from Shopify, their email tool, and Google Ads. See how all that data is just, it's all in one place, and it's updating automatically overnight?
+
+Jide Okafor: That's... yeah, that's exactly what we need.
+
+Alex Chen: Right? And then they can drill down, filter, see ROI by campaign, all of it. So I think the next logical step would be for us to put together a quick pilot scope document. Just walk through your specific data sources, what dashboards you actually need, timeline. Then you could share that with Marcus, kind of get his sign-off that this is what you're looking for.
+
+Sarah Mitchell: How long would that take to put together?
+
+Alex Chen: I can have a first draft to you guys by Friday morning, actually. And then we can iterate on it, make sure it addresses everything.
+
+Jide Okafor: That works for us. Friday is good.
+
+Alex Chen: Awesome. So Friday, I'll send something over. You two can look at it, maybe add some comments, and then either Friday or early next week, we can loop Marcus in and go from there. How's that sound?
+
+Sarah Mitchell: Sounds good to me.
+
+Jide Okafor: Yeah, let's do it.

@@ -1,0 +1,99 @@
+{
+  "company": "BrightLoop",
+  "call_stage": "Discovery/Demo Qualification",
+  "sentiment": "Cautiously Optimistic",
+  "summary": "Initial discovery call with VP RevOps at fast-growing Series B company. BrightLoop has tripled sales team (20→50 reps) but processes haven't scaled. Currently using fragmented tech stack (Meridian CRM, Outreach sequences, separate forecasting tool) causing reps to spend ~6 hours/week on manual data entry and tool switching. Primary pain points: tool sprawl, manual workarounds, lost selling time, and team morale impact. Prospect interested in consolidated platform but concerned about integration complexity and implementation lift. Scheduled product walkthrough for next Thursday at 3 PM.",
+  "meddpicc": {
+    "metrics": {
+      "value": "6 hours per week per rep on manual data entry/tool switching (~15% of selling time); $40k annually across current platforms; sales team grew from 20 to 50 reps in 1.5 years",
+      "quote": "our reps spend about six hours a week just doing data entry and tool switching... That's like one and a half days a week they're not actually selling... And we're paying, I don't know, around forty grand a year across all these different platforms.",
+      "confidence": 0.95
+    },
+    "economic_buyer": {
+      "value": "Maya Torres, VP RevOps - has visibility into costs and efficiency; likely involved in tool decisions. CRO also mentioned as stakeholder to be looped in.",
+      "quote": "I'm not gonna lie, the time savings are appealing... If it doesn't totally suck, I'll loop in our sales ops manager and probably our CRO.",
+      "confidence": 0.75
+    },
+    "decision_criteria": {
+      "value": "Integration capability and implementation complexity are key evaluation factors; ability to consolidate tools; security/compliance requirements; time savings and ROI; breadth of platform functionality",
+      "quote": "The integration piece is always the sticking point for me. Like, how painful is it really to rip out Outreach and Meridian and replace them?... I'd want to see how that actually works before we get too excited.",
+      "confidence": 0.85
+    },
+    "decision_process": {
+      "value": "Currently in planning cycle; considering solutions (Meridian workflow expansion, other platforms); will require security team review before deeper evaluation; CRO involvement needed for final decision",
+      "quote": "we're pretty deep in our planning cycle right now... Our security team's pretty busy, but I can flag it for them. They'll probably want to review before we get too deep anyway... If it doesn't totally suck, I'll loop in our sales ops manager and probably our CRO.",
+      "confidence": 0.8
+    },
+    "paper_process": {
+      "value": "Security and compliance review required; SOC 2 docs and security brief to be reviewed by security team",
+      "quote": "Our security team's pretty busy, but I can flag it for them. They'll probably want to review before we get too deep anyway.",
+      "confidence": 0.7
+    },
+    "identify_pain": {
+      "value": "Tool sprawl and lack of integration; manual data entry workarounds (reps manually updating Meridian, Outreach, and forecasting tool); reps spending 1.5 days per week on non-selling activities; team morale impact from tool frustration; $40k annual platform costs for non-integrated solution",
+      "quote": "they're manually updating things three times a day. It's insane... our reps spend about six hours a week just doing data entry and tool switching... the reps hate it. We've had feedback in our last two surveys about tool frustration. It's affecting morale a little bit.",
+      "confidence": 0.95
+    },
+    "champion": {
+      "value": "Maya Torres (VP RevOps) - initiated conversation, acknowledged appeal of time savings, willing to take meeting and demo, positioned to influence broader evaluation",
+      "quote": "I'm not gonna lie, the time savings are appealing... If it doesn't totally suck, I'll loop in our sales ops manager and probably our CRO.",
+      "confidence": 0.8
+    },
+    "competition": {
+      "value": "Meridian (currently using CRM, considering workflow expansion); Outreach (currently using for sequences); unnamed 'couple other platforms' evaluated",
+      "quote": "We've kicked the tires on a few things. There's Meridian's workflow stuff that we could expand into... We looked at a couple other platforms.",
+      "confidence": 0.75
+    }
+  },
+  "competitors_mentioned": [
+    "Meridian",
+    "Outreach"
+  ],
+  "objections": [
+    {
+      "objection": "Bandwidth and planning cycle constraints - deep in planning cycle with uncertainty about capacity for new tools",
+      "handled": true,
+      "response_summary": "AE acknowledged concern and moved forward with discovery; positioned solution as addressing planning priorities rather than adding burden"
+    },
+    {
+      "objection": "Integration and implementation complexity - concerns about difficulty of ripping out existing tools (Outreach, Meridian)",
+      "handled": true,
+      "response_summary": "AE acknowledged inherent lift but explained phased rollout and parallel run options; noted payoff within first month once manual work eliminated"
+    },
+    {
+      "objection": "Uncertainty about platform capability - prospect wants to see how Vantage solution actually works before getting excited",
+      "handled": true,
+      "response_summary": "AE offered product walkthrough with customer examples to demonstrate solution in action"
+    }
+  ],
+  "next_steps": [
+    {
+      "step": "Send SOC 2 docs and security brief to prospect",
+      "owner": "Alex Chen",
+      "due": "End of day tomorrow"
+    },
+    {
+      "step": "Product walkthrough and demo - show integration, sequences, forecasting, customer examples",
+      "owner": "Alex Chen",
+      "due": "Next Thursday at 3 PM"
+    },
+    {
+      "step": "Flag security review requirements with security team",
+      "owner": "Maya Torres",
+      "due": ""
+    },
+    {
+      "step": "Loop in sales ops manager and CRO if initial demo is favorable",
+      "owner": "Maya Torres",
+      "due": ""
+    }
+  ],
+  "risks": [
+    "Prospect is in planning cycle with limited bandwidth - timing may slip",
+    "Security and compliance review could become blocking requirement",
+    "Meridian relationship may create friction for CRM replacement portion",
+    "Prospect still evaluating other platforms - competitive pressure",
+    "Implementation complexity perception could derail if not addressed early in demo",
+    "Series B growth creating organizational instability - priorities may shift"
+  ]
+}

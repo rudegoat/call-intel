@@ -1,0 +1,107 @@
+{
+  "company": "Holloway Logistics",
+  "call_stage": "negotiation",
+  "sentiment": "cautiously optimistic",
+  "summary": "Initial discovery call with Holloway Logistics operations and procurement teams. Dana Pruitt (Ops Director) is champion for Vantage platform due to superior real-time visibility and exception alerts. Marcus Webb (Procurement Lead) raised two primary blockers: (1) pricing at $145k year-one vs $120k budget, with competitor Orbit IQ at $118k; (2) legal/security process requiring 2-week MSA review, security questionnaire, and estimated 5-8 contract redlines. Steering committee gate on the 15th is hard deadline for approval. AE proposed pricing flexibility to $135k on multi-year commitment and expedited legal support. Both stakeholders indicated willingness to proceed if pricing and legal blockers resolved.",
+  "meddpicc": {
+    "metrics": {
+      "value": "Real-time tracking, exception alerts, visibility into shipment exceptions",
+      "quote": "The real-time tracking and the exception alerts, that's been on our wish list for a while.",
+      "confidence": 0.9
+    },
+    "economic_buyer": {
+      "value": "CFO (referenced by Marcus Webb as approval authority on budget)",
+      "quote": "Our CFO is saying the line item comes in about twenty percent over what we budgeted for this initiative.",
+      "confidence": 0.75
+    },
+    "decision_criteria": {
+      "value": "Real-time visibility, granular exception alerts, cost within ~$120k budget, legal/security compliance, steering committee approval",
+      "quote": "The real-time tracking and the exception alerts, that's been on our wish list for a while... I also can't ask the steering committee to approve something that's wildly over budget.",
+      "confidence": 0.85
+    },
+    "decision_process": {
+      "value": "Steering committee gate on the 15th is go/no-go decision point for vendors over $100k. Two-week legal review process required. Security questionnaire and contract redlines (estimated 5-8 material points) precede final approval.",
+      "quote": "We have a steering committee meeting on the 15th. That's our go or no-go gate for new vendor relationships over 100k... We've got a two-week legal review process just to look at the MSA. We're also going to need you guys to complete our security questionnaire.",
+      "confidence": 0.9
+    },
+    "paper_process": {
+      "value": "Two-week legal MSA review, security questionnaire completion, estimated 5-8 material contract redlines expected on security and data handling topics",
+      "quote": "We've got a two-week legal review process just to look at the MSA. We're also going to need you guys to complete our security questionnaire. That's pretty detailed. And then odds are we're going to have some redlines on the contract itself... I'd estimate maybe five to eight material points.",
+      "confidence": 0.9
+    },
+    "identify_pain": {
+      "value": "Lack of real-time exception alerts and granular visibility into shipment tracking. Currently operating with manual dashboard checking rather than proactive alerts.",
+      "quote": "Their exception alerts are less granular. You can't really... it's more of a dashboard pull situation. You have to be checking it rather than being alerted when something actually goes wrong.",
+      "confidence": 0.9
+    },
+    "champion": {
+      "value": "Dana Pruitt, Operations Director. Strong advocate for Vantage based on superior visibility features. Committed to steering committee advocacy if pricing and legal resolved.",
+      "quote": "Yeah, if we can lock down those two things, I'll take it to steering. The value prop is strong. It's just the cost and the legal timeline that are in the way.",
+      "confidence": 0.95
+    },
+    "competition": {
+      "value": "Orbit IQ - competitive offering at $118k year-one with similar feature set but less granular exception alerts",
+      "quote": "We've actually been looking at Orbit IQ as well. They came in at 118 for a similar feature set... Their exception alerts are less granular.",
+      "confidence": 0.9
+    }
+  },
+  "competitors_mentioned": [
+    "Orbit IQ"
+  ],
+  "objections": [
+    {
+      "objection": "Pricing - Year-one cost of $145k is $25k over $120k budget (20% overrun)",
+      "handled": true,
+      "response_summary": "AE proposed flexibility to $135k on multi-year commitment, reducing gap from $25k to $15k. Offered to discuss with manager for further negotiation."
+    },
+    {
+      "objection": "Vantage integration layer cost not apples-to-apples comparison to Orbit IQ cheaper pricing",
+      "handled": true,
+      "response_summary": "AE highlighted that $145k includes integration layer saving 2-3 weeks of dev time (~$4-5k value), and emphasized Vantage's superior exception alert granularity vs Orbit's passive dashboard model."
+    },
+    {
+      "objection": "Legal and security process timeline - 2-week MSA review, security questionnaire, estimated 5-8 contract redlines",
+      "handled": true,
+      "response_summary": "AE offered to expedite by providing completed security questionnaire and clean MSA draft by end of week, plus availability of legal counsel during review to avoid email delays."
+    }
+  ],
+  "next_steps": [
+    {
+      "step": "AE to discuss pricing flexibility with manager and provide feedback on potential reduction from $145k toward $135k on multi-year deal",
+      "owner": "Alex Chen (AE)",
+      "due": "early next week"
+    },
+    {
+      "step": "AE to send completed security questionnaire responses and clean draft MSA",
+      "owner": "Alex Chen (AE)",
+      "due": "end of week"
+    },
+    {
+      "step": "Follow-up call with Marcus Webb to review security questionnaire and legal process",
+      "owner": "Alex Chen (AE)",
+      "due": "Tuesday 10 a.m."
+    },
+    {
+      "step": "Holloway legal team to begin MSA review",
+      "owner": "Marcus Webb / Holloway legal",
+      "due": "immediately upon receipt"
+    },
+    {
+      "step": "AE to email Dana with pricing decision from manager",
+      "owner": "Alex Chen (AE)",
+      "due": "early next week"
+    },
+    {
+      "step": "Dana to advocate for Vantage at steering committee meeting pending pricing and legal resolution",
+      "owner": "Dana Pruitt",
+      "due": "15th (steering committee gate)"
+    }
+  ],
+  "risks": [
+    "Steering committee meeting on 15th is hard deadline; if legal/security process not completed by then, deal pushed to following month",
+    "Competitor Orbit IQ at lower price point ($118k) may be selected if Vantage cannot close pricing gap sufficiently",
+    "Unknown number and complexity of legal redlines (estimated 5-8 material points) could extend timeline beyond 15th gate",
+    "CFO budget constraint limits flexibility; even proposed $135k may not satisfy budget approval requirement",
+    "Security questionnaire and contract review outcome uncertain; potential deal-breaker issues on data handling not yet surfaced"
+  ]
+}

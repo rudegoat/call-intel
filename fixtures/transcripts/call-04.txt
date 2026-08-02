@@ -1,0 +1,69 @@
+Alex Chen (AE, Vantage): Hey Dana, thanks so much for taking the time. How's your week treating you so far?
+
+Dana Pruitt (Ops Director, Holloway Logistics): Oh, you know, busy as always. We've got a shipment that got held up in Memphis, so I'm just juggling fires. But I carved out thirty minutes for this, so let's make it count.
+
+Alex Chen: Absolutely. I appreciate that. Before we dive in, how long have you been at Holloway?
+
+Dana Pruitt: Coming up on five years now. Started in logistics coordination, moved into ops about eighteen months ago.
+
+Alex Chen: Nice trajectory. Okay, so I know we've been going back and forth a bit on the Vantage platform, and I want to make sure we're addressing your actual concerns today. Last time we talked, you mentioned the—let me pull up my notes here—the visibility piece was really resonating with your team.
+
+Dana Pruitt: Yeah, that's still true. The real-time tracking and the exception alerts, that's been on our wish list for a while. But look, I want to bring Marcus in on this conversation too. Marcus handles our procurement side, and he's got some questions about the... well, the process and the cost.
+
+Alex Chen: Of course. Marcus, great to have you on the call. Welcome.
+
+Marcus Webb (Procurement Lead, Holloway Logistics): Hey, thanks. Yeah, so I've been reviewing the proposal, and I've got to be honest, there's some friction here. Our CFO is saying the line item comes in about twenty percent over what we budgeted for this initiative.
+
+Alex Chen: Okay, that's helpful context. So the total cost of the solution—is that where the gap is, or is it implementation, or something else?
+
+Marcus Webb: It's mostly the platform licensing. Year one, you're at 145k, and we forecasted about 120. We've got some room to move, but not a ton.
+
+Dana Pruitt: And that's before we even get through legal and security, which—Marcus, you want to walk through that?
+
+Marcus Webb: Yeah, so here's the thing. We've got a two-week legal review process just to look at the MSA. We're also going to need you guys to complete our security questionnaire. That's pretty detailed. And then odds are we're going to have some redlines on the contract itself.
+
+Alex Chen: Sure, that's pretty standard. How many redlines are we typically talking about?
+
+Marcus Webb: Hard to say until they see it, but on average, security and data handling stuff usually comes up. I'd estimate maybe five to eight material points. Nothing crazy, but it does extend the timeline.
+
+Dana Pruitt: And we have a steering committee meeting on the 15th. That's our go or no-go gate for new vendor relationships over 100k.
+
+Alex Chen: Okay, so the 15th is hard stop?
+
+Dana Pruitt: That's the ideal timeline, yeah. If we miss that, we're looking at the following month realistically.
+
+Marcus Webb: And I should mention, we've actually been looking at Orbit IQ as well. They came in at 118 for a similar feature set.
+
+Alex Chen: Right. Okay, so I want to unpack a couple things here, because I think there might be some confusion. First, on the pricing—the 145 includes our integration layer, which Orbit doesn't have. That actually saves you, conservatively, two to three weeks of your dev team's time, which is probably what, four grand, five grand in fully loaded cost?
+
+Marcus Webb: Okay, but that's not really apples to apples, is it? We'd still need to QA their platform.
+
+Alex Chen: Totally fair. Fair point. But I'm curious—what does the Orbit offering look like on the visibility side? Because that's what Dana mentioned was the core pain point.
+
+Dana Pruitt: Their exception alerts are less granular. You can't really... it's more of a dashboard pull situation. You have to be checking it rather than being alerted when something actually goes wrong.
+
+Alex Chen: Right. So that's a pretty significant difference in terms of your ops team's day-to-day.
+
+Dana Pruitt: Yeah, and that's what made me push for Vantage in the first place. But I also can't ask the steering committee to approve something that's wildly over budget.
+
+Alex Chen: I totally understand. So here's what I want to propose. Let me talk to my manager about the year-one cost. I'm not saying we can get to 120, but I think there's some flexibility, especially if we can commit to a multi-year deal. Maybe we hit 135? That's not the full twenty percent, but it closes the gap.
+
+Marcus Webb: That would help. But we still have the process stuff to work through, right?
+
+Alex Chen: For sure. So here's what I suggest. Let me get you our completed security questionnaire responses and a clean draft MSA by end of week. You guys start the legal review immediately. I can also have our legal counsel available if there are questions during that process, so we're not waiting for email ping-pongs.
+
+Dana Pruitt: That would actually speed things up. Okay, that's helpful.
+
+Alex Chen: And Dana, can I ask—assuming we solve the pricing and everything comes back clean on the legal side, are you comfortable advocating for this on the 15th?
+
+Dana Pruitt: Yeah, if we can lock down those two things, I'll take it to steering. The value prop is strong. It's just the cost and the legal timeline that are in the way.
+
+Alex Chen: Good. So let me get on Marcus's calendar to follow up on the security stuff early next week. Marcus, does Tuesday work?
+
+Marcus Webb: Tuesday is actually light. Morning is better than afternoon.
+
+Alex Chen: Perfect. Ten a.m., I'll send you a calendar invite. And Dana, I'll loop you on an email once my manager gets back to me on pricing. Cool?
+
+Dana Pruitt: Yeah, that works. Let's see where this lands.
+
+Alex Chen: Great. Thanks, both of you.

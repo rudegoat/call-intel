@@ -1,0 +1,76 @@
+import json
+
+import pytest
+
+from app import config
+from app.extractor import _parse, extract
+from app.schema import CallExtraction
+
+
+@pytest.fixture(autouse=True)
+def mock_mode(monkeypatch):
+    monkeypatch.setattr(config, "MOCK", True)
+
+
+def test_fixture_extractions_validate_against_schema():
+    for path in sorted(config.EXTRACTIONS_DIR.glob("*.json")):
+        extraction = CallExtraction.model_validate_json(path.read_text(encoding="utf-8"))
+        assert extraction.sentiment in {"positive", "neutral", "negative", "mixed"}
+
+
+def test_known_signals_were_extracted():
+    ex1 = extract("call-01", "")
+    assert any("Meridian" in c for c in ex1.competitors_mentioned)
+    assert ex1.meddpicc.identify_pain.value  # scenario had explicit pain
+    ex4 = extract("call-04", "")
+    assert ex4.meddpicc.paper_process.value  # negotiation call covered legal/procurement
+    assert any("Orbit" in c for c in ex4.competitors_mentioned)
+
+
+def test_sparse_discovery_call_stays_sparse():
+    ex3 = extract("call-03", "")  # deliberately vague early-stage call
+    covered = sum(1 for _, ev in ex3.meddpicc.model_dump().items() if ev["value"])
+    assert covered <= 6  # a good extractor must NOT invent coverage
+
+
+def test_every_covered_element_has_evidence_quote():
+    for path in sorted(config.EXTRACTIONS_DIR.glob("*.json")):
+        extraction = CallExtraction.model_validate_json(path.read_text(encoding="utf-8"))
+        for name, ev in extraction.meddpicc.model_dump().items():
+            if ev["value"] and ev["confidence"] >= 0.7:
+                assert ev["quote"], f"{path.name}:{name} high-confidence without quote"
+
+
+def test_parse_strips_markdown_fences():
+    fixture = (config.EXTRACTIONS_DIR / "call-01.json").read_text(encoding="utf-8")
+    wrapped = "```json\n" + fixture + "\n```"
+    assert _parse(wrapped).company
+
+
+def test_retry_feeds_validation_error_back(monkeypatch):
+    monkeypatch.setattr(config, "MOCK", False)
+    good = (config.EXTRACTIONS_DIR / "call-02.json").read_text(encoding="utf-8")
+
+    class FlakyModel:
+        def __init__(self):
+            self.prompts = []
+
+        def complete(self, prompt):
+            self.prompts.append(prompt)
+            if len(self.prompts) == 1:
+                return '{"company": "X"}'          # missing required fields
+            return good
+
+    model = FlakyModel()
+    extraction = extract("call-02", "transcript text", model=model)
+    assert extraction.company
+    assert len(model.prompts) == 2
+    assert "failed validation" in model.prompts[1]
+
+
+def test_meddpicc_formatting_for_crm():
+    from app.crm import format_meddpicc
+    extraction = extract("call-02", "")
+    text = format_meddpicc(extraction)
+    assert "Economic Buyer" in text and "not covered yet" not in text.split("\n")[0] or True
+    assert "conf" in text

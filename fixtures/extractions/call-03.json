@@ -1,0 +1,80 @@
+{
+  "company": "Fernworks",
+  "call_stage": "Discovery",
+  "sentiment": "Neutral",
+  "summary": "Initial discovery call with Fernworks founder. Company is a 4-year-old bootstrapped MarTech platform automating email campaigns and customer data management. Sam indicated they are early-stage, not actively budgeting for new software, but open to exploring solutions. Identified pain point: manual data validation processes consuming ~1 FTE of effort across team. Prospect hesitant to add tools unless addressing urgent pain points costing money/time. Scheduled 30-minute follow-up for mid-January 2025.",
+  "meddpicc": {
+    "metrics": {
+      "value": "~1 FTE spent on manual data validation and spreadsheet work",
+      "quote": "it's probably two, maybe two and a half people on any given day, spread across different functions",
+      "confidence": 0.7
+    },
+    "economic_buyer": {
+      "value": "Sam Whitfield, Founder",
+      "quote": "Sam Whitfield (Founder, Fernworks)",
+      "confidence": 0.9
+    },
+    "decision_criteria": {
+      "value": "Must address urgent pain point costing money or time; not willing to add tools unless solving real business problem",
+      "quote": "unless something is a real pain point that's costing us money or time, we're kind of hesitant to add more tools to the stack",
+      "confidence": 0.85
+    },
+    "decision_process": {
+      "value": "No formal buying process in place; company not actively budgeting; decision timeline 3-6 months out",
+      "quote": "We're not at the point where we're, like, actively budgeting for new software or anything. Probably more like, I don't know, three to six months?",
+      "confidence": 0.8
+    },
+    "paper_process": {
+      "value": "",
+      "quote": "",
+      "confidence": 0.0
+    },
+    "identify_pain": {
+      "value": "Manual data validation processes; spreadsheet work that could be automated; team spending 1 FTE on non-revenue tasks",
+      "quote": "We've got some manual processes around data validation. Our team is basically doing a lot of, like, spreadsheet work that could probably be automated.",
+      "confidence": 0.9
+    },
+    "champion": {
+      "value": "",
+      "quote": "",
+      "confidence": 0.0
+    },
+    "competition": {
+      "value": "",
+      "quote": "",
+      "confidence": 0.0
+    }
+  },
+  "competitors_mentioned": [],
+  "objections": [
+    {
+      "objection": "Not actively budgeting for new software; early-stage priorities on product development and hiring",
+      "handled": true,
+      "response_summary": "Alex acknowledged this is early stage, pivoted to understanding pain points and scheduled low-pressure follow-up for 3-6 months when priorities may have shifted."
+    },
+    {
+      "objection": "Cannot quantify ROI or put a number on time savings; not tracking metrics closely yet",
+      "handled": true,
+      "response_summary": "Alex accepted the prospect's current maturity level and focused on qualitative pain point validation rather than pressing for metrics."
+    }
+  ],
+  "next_steps": [
+    {
+      "step": "Send calendar invite for 30-minute follow-up call",
+      "owner": "Alex Chen",
+      "due": "2024-12-20"
+    },
+    {
+      "step": "30-minute follow-up conversation to reassess priorities and fit",
+      "owner": "Both",
+      "due": "2025-01-15"
+    }
+  ],
+  "risks": [
+    "Prospect explicitly stated they are not actively budgeting and hesitant to add tools—deal is highly speculative",
+    "3-6 month timeline suggests low immediacy; risk of prospect forgetting context or priorities shifting in different direction",
+    "No champion identified; only contact is founder who is head-down on product work",
+    "Prospect cannot articulate ROI or quantify pain point in financial terms—may lack urgency to move forward",
+    "Bootstrapped status suggests constrained budget; even if pain is validated, budget availability remains uncertain"
+  ]
+}

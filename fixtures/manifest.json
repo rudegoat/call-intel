@@ -1,0 +1,40 @@
+{
+  "calls": [
+    {
+      "call_id": "call-01",
+      "company": "BrightLoop",
+      "stage": "discovery",
+      "title": "BrightLoop discovery \u2014 RevOps pain"
+    },
+    {
+      "call_id": "call-02",
+      "company": "Quartzlane",
+      "stage": "demo",
+      "title": "Quartzlane demo \u2014 marketing automation"
+    },
+    {
+      "call_id": "call-03",
+      "company": "Fernworks",
+      "stage": "discovery",
+      "title": "Fernworks intro \u2014 early stage"
+    },
+    {
+      "call_id": "call-04",
+      "company": "Holloway Logistics",
+      "stage": "negotiation",
+      "title": "Holloway negotiation \u2014 procurement"
+    },
+    {
+      "call_id": "call-05",
+      "company": "Saffron Analytics",
+      "stage": "demo",
+      "title": "Saffron demo \u2014 data team eval"
+    },
+    {
+      "call_id": "call-06",
+      "company": "Copperfield Retail",
+      "stage": "discovery",
+      "title": "Copperfield discovery \u2014 churned tool"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+Alex Chen (AE, Vantage): Hey Omar, thanks so much for jumping on. How's your day treating you?
+
+Omar Reyes (VP Sales Ops, Copperfield Retail): Pretty good, pretty good. Just came out of a team standup. You know how it is.
+
+Alex Chen: I do, I do. Well, I really appreciate you making time. So before we dive in, I was doing some research on Copperfield and saw you guys just expanded into three new markets. That's impressive.
+
+Omar Reyes: Yeah, thanks. We're pretty excited about it, but it's creating all kinds of headaches on the ops side, honestly. Which is partly why I have some time to take this call. Our previous system was supposed to scale with us, and, uh, it really didn't.
+
+Alex Chen: I hear that a lot. So that was the CRM you mentioned in your email, the Meridian platform?
+
+Omar Reyes: Yeah, Meridian. We were with them for about two and a half years and finally pulled the plug last quarter. The final straw was we needed to migrate some historical data to a new system—we're actually implementing a fresh stack—and they just botched it. Like, we lost a pretty significant chunk of pipeline data in the export process.
+
+Alex Chen: Oh man, that's rough. Did you end up recovering any of that?
+
+Omar Reyes: Some of it. Our team manually reconstructed what they could, but it took weeks. It was a mess. And frankly, it shook a lot of confidence internally. You know, when your sales leadership is asking where deals are and you can't tell them because the data's corrupted or gone...
+
+Alex Chen: Right, right. So I'm guessing that's created some pressure to get something in place pretty quickly?
+
+Omar Reyes: Absolutely. Our board asked us in our last meeting to get better visibility into our sales pipeline by end of quarter. That's about six weeks out. So we need something that we can actually trust and that will give us real-time dashboards, forecasting, all that stuff. Right now we're kind of flying blind.
+
+Alex Chen: Six weeks. Okay, that's a real timeline. And when you say the board wants pipeline visibility, are they looking at just the raw data, or do they want analysis around forecast accuracy, velocity, that kind of thing?
+
+Omar Reyes: All of it. They want to understand where we stand against our annual targets, what the sales cycle looks like in each of the new markets, which reps are performing. I mean, we're a fifty-million-dollar company now, and we're trying to act like one, but our tools haven't caught up.
+
+Alex Chen: Got it. So you're at that inflection point. And I know you mentioned you're implementing a new stack—who else is part of that initiative? Are you the main decision maker on this, or is there a team involved?
+
+Omar Reyes: It's me and the sales ops team, really. I'm leading it. The CFO has to sign off on anything above a certain spend threshold, but she's supportive of moving quickly because the lack of data is also affecting how we do forecasting for the board. So there's some budget flexibility there, which is good.
+
+Alex Chen: That's helpful context. You know, I don't want to oversell Vantage, but what we've seen with retailers in your space is that the biggest win is usually real-time deal tracking that also integrates with your marketing and customer success stacks. So when new markets come online, you're not scrambling to set up reporting.
+
+Omar Reyes: Okay, so that actually sounds relevant. One thing I'm—I guess I'm a little gun shy after the Meridian thing. Like, how do I know Vantage actually delivers on that without having another situation where I'm scrambling to recover data or the system doesn't do what you're telling me it does?
+
+Alex Chen: That's a totally fair concern. And I respect that, honestly. What I'd like to do is set up a call for you with another retailer—bigger than you guys, actually, multi-region—who were in a really similar place. They had a bad experience with a previous vendor, they had a board mandate, and they implemented Vantage about eight months ago. Would it help to hear from them directly?
+
+Omar Reyes: Yeah, actually, that would be really useful. I mean, I've been burned once, so... yeah, reference call would definitely help.
+
+Alex Chen: Perfect. I'll own that. I'll reach out to them today, get some times on the calendar, and I'll send you a couple of options by end of day tomorrow. In the meantime, would it make sense to just walk through our data migration process and some of our audit controls? Just so you know we're not going to put you in the same situation.
+
+Omar Reyes: Yeah, let's do it. I've got maybe ten, fifteen minutes right now if you want to jump into it.
+
+Alex Chen: Actually, let me schedule that properly. I don't want to rush it. How's your calendar next Tuesday afternoon?
+
+Omar Reyes: Tuesday's pretty open. Just send me something and I'll make it work.
+
+Alex Chen: Great. I'll send you a calendar invite for two p.m. Tuesday, give us an hour, we'll walk through the technical side and get you context on those reference accounts. Sound good?
+
+Omar Reyes: Yep, sounds good. Thanks, Alex.
+
+Alex Chen: Thanks, Omar. Really appreciate your time today.
