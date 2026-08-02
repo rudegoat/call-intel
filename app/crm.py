@@ -78,6 +78,40 @@ class HubSpotDeals:
         self._custom_props_ok = True
         return True
 
+    def find_or_create_company(self, name: str) -> str:
+        """A deal with no account is unusable -- you can't navigate to it from
+        the company, and reporting can't roll it up."""
+        data = self._request("POST", "/crm/v3/objects/companies/search", json={
+            "query": name, "properties": ["name"], "limit": 5})
+        for result in data.get("results", []):
+            if result["properties"].get("name", "").lower() == name.lower():
+                return result["id"]
+        created = self._request("POST", "/crm/v3/objects/companies",
+                                json={"properties": {"name": name}})
+        return created["id"]
+
+    def associate_deal_company(self, deal_id: str, company_id: str) -> None:
+        self._request(
+            "PUT",
+            f"/crm/v4/objects/deals/{deal_id}/associations/default/companies/{company_id}")
+
+    def associate_deal_contacts(self, deal_id: str, company_name: str) -> int:
+        """Link any known contacts at that company to the deal."""
+        data = self._request("POST", "/crm/v3/objects/contacts/search", json={
+            "filterGroups": [{"filters": [{"propertyName": "company",
+                                           "operator": "EQ", "value": company_name}]}],
+            "properties": ["email"], "limit": 10})
+        linked = 0
+        for contact in data.get("results", []):
+            try:
+                self._request(
+                    "PUT",
+                    f"/crm/v4/objects/deals/{deal_id}/associations/default/contacts/{contact['id']}")
+                linked += 1
+            except httpx.HTTPStatusError as exc:
+                log.warning("could not link contact %s: %s", contact["id"], exc)
+        return linked
+
     def upsert_deal(self, extraction: CallExtraction) -> tuple[str, bool]:
         deal_name = f"{extraction.company} — opportunity"
         data = self._request("POST", "/crm/v3/objects/deals/search", json={
@@ -100,30 +134,48 @@ class HubSpotDeals:
                      + "\n\nCompetitors: " + (", ".join(extraction.competitors_mentioned) or "none")
                      + "\nRisks:\n" + ("\n".join(f"• {r}" for r in extraction.risks) or "• none")}
 
+        # stage reflects where the conversation actually is
+        stage = {"discovery": "qualifiedtobuy", "demo": "presentationscheduled",
+                 "negotiation": "contractsent"}.get(extraction.call_stage.lower(),
+                                                    "qualifiedtobuy")
         if results:
             deal_id = results[0]["id"]
             self._request("PATCH", f"/crm/v3/objects/deals/{deal_id}",
-                          json={"properties": props})
-            return deal_id, False
-        created = self._request("POST", "/crm/v3/objects/deals", json={
-            "properties": {**props, "pipeline": "default",
-                           "dealstage": "qualifiedtobuy"}})
-        return created["id"], True
+                          json={"properties": {**props, "dealstage": stage}})
+            created_now = False
+        else:
+            created = self._request("POST", "/crm/v3/objects/deals", json={
+                "properties": {**props, "pipeline": "default", "dealstage": stage}})
+            deal_id, created_now = created["id"], True
+
+        try:
+            company_id = self.find_or_create_company(extraction.company)
+            self.associate_deal_company(deal_id, company_id)
+            self.associate_deal_contacts(deal_id, extraction.company)
+        except httpx.HTTPStatusError as exc:
+            log.warning("association failed for deal %s: %s", deal_id, exc)
+        return deal_id, created_now
 
 
 class FakeDeals:
     def __init__(self):
         self.deals: dict[str, dict] = {}
+        self.associations: list[tuple[str, str]] = []
 
     def upsert_deal(self, extraction: CallExtraction) -> tuple[str, bool]:
         name = f"{extraction.company} — opportunity"
+        stage = {"discovery": "qualifiedtobuy", "demo": "presentationscheduled",
+                 "negotiation": "contractsent"}.get(extraction.call_stage.lower(),
+                                                    "qualifiedtobuy")
         for did, deal in self.deals.items():
             if deal["dealname"] == name:
                 deal["meddpicc"] = format_meddpicc(extraction)
+                deal["dealstage"] = stage
                 return did, False
         did = f"deal-{len(self.deals) + 1}"
-        self.deals[did] = {"dealname": name,
+        self.deals[did] = {"dealname": name, "dealstage": stage,
                            "meddpicc": format_meddpicc(extraction)}
+        self.associations.append((did, extraction.company))
         return did, True
 
 
