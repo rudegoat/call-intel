@@ -1,76 +1,98 @@
 {
   "company": "Copperfield Retail",
-  "call_stage": "Discovery/Qualification",
-  "sentiment": "Positive",
-  "summary": "Omar Reyes, VP Sales Ops at Copperfield Retail ($50M revenue, recently expanded to 3 new markets), is evaluating Vantage after a failed migration and data loss with Meridian CRM. The board has mandated pipeline visibility within 6 weeks. Omar is the decision maker with CFO sign-off required above spend threshold. Key concerns center on system reliability post-Meridian incident. Alex positioned a reference call with a similar multi-region retailer and scheduled a detailed technical walkthrough for next Tuesday.",
+  "call_stage": "discovery",
+  "sentiment": "positive",
+  "summary": "VP Sales Ops Omar Reyes at Copperfield Retail (50M ARR company) recently exited Meridian CRM after data migration failure caused significant pipeline data loss. Expanded into three new markets creating operational scaling challenges. Board mandated pipeline visibility and forecasting by end of Q (6 weeks). Omar is evaluating Vantage for real-time deal tracking, dashboards, and multi-stack integration. Primary concern is vendor reliability post-Meridian experience. CFO approval required above spend threshold but supportive due to forecasting impact. Alex scheduled technical deep-dive and reference call for next Tuesday.",
   "meddpicc": {
     "metrics": {
-      "value": "Board mandate: real-time pipeline visibility, forecast accuracy, sales velocity by market, rep performance tracking, visibility against annual targets",
+      "value": "Real-time dashboards, forecasting, pipeline visibility, sales cycle analysis by market, rep performance tracking, forecast accuracy",
       "quote": "They want to understand where we stand against our annual targets, what the sales cycle looks like in each of the new markets, which reps are performing.",
-      "confidence": 0.95
+      "confidence": 0.9
     },
     "economic_buyer": {
-      "value": "CFO has sign-off authority above spend threshold; supportive of moving quickly due to forecasting impact",
+      "value": "CFO has sign-off authority above spend threshold; CFO is supportive of quick implementation",
       "quote": "The CFO has to sign off on anything above a certain spend threshold, but she's supportive of moving quickly because the lack of data is also affecting how we do forecasting for the board.",
       "confidence": 0.85
     },
     "decision_criteria": {
-      "value": "Real-time deal tracking, integration with marketing and customer success stacks, data reliability, audit controls, proven multi-region retailer use case",
-      "quote": "the biggest win is usually real-time deal tracking that also integrates with your marketing and customer success stacks. So when new markets come online, you're not scrambling to set up reporting.",
-      "confidence": 0.8
+      "value": "Data reliability and integrity, real-time deal tracking, integration with marketing and customer success, ability to handle multi-region/new market scaling, audit controls, data migration safety",
+      "quote": "I'm a little gun shy after the Meridian thing. Like, how do I know Vantage actually delivers on that without having another situation where I'm scrambling to recover data or the system doesn't do what you're telling me it does?",
+      "confidence": 0.85
     },
     "decision_process": {
-      "value": "Omar leading with sales ops team; CFO approval required above threshold; 6-week implementation timeline mandated by board",
-      "quote": "It's me and the sales ops team, really. I'm leading it. The CFO has to sign off on anything above a certain spend threshold...we need something that we can actually trust...by end of quarter. That's about six weeks out.",
+      "value": "Omar leading initiative with sales ops team; CFO sign-off required for spend above threshold; board mandate drives urgency",
+      "quote": "It's me and the sales ops team, really. I'm leading it. The CFO has to sign off on anything above a certain spend threshold, but she's supportive of moving quickly because the lack of data is also affecting how we do forecasting for the board.",
       "confidence": 0.9
     },
     "paper_process": {
-      "value": "Budget flexibility indicated; CFO approval gate for spend above threshold",
-      "quote": "So there's some budget flexibility there, which is good.",
-      "confidence": 0.6
+      "value": "CFO approval required for spend above threshold; budget flexibility noted",
+      "quote": "The CFO has to sign off on anything above a certain spend threshold, but she's supportive of moving quickly because the lack of data is also affecting how we do forecasting for the board. So there's some budget flexibility there, which is good.",
+      "confidence": 0.75
     },
     "identify_pain": {
-      "value": "Meridian CRM failed to scale, botched data migration resulting in significant pipeline data loss, weeks of manual reconstruction, eroded internal confidence in data integrity, board visibility gap, flying blind on pipeline",
-      "quote": "Our previous system was supposed to scale with us, and it really didn't...The final straw was we needed to migrate some historical data to a new system...and they just botched it. Like, we lost a pretty significant chunk of pipeline data in the export process...Right now we're kind of flying blind.",
+      "value": "Previous vendor (Meridian) failed to scale; data migration botched losing significant pipeline data; team had to manually reconstruct data over weeks; internal confidence shaken; board visibility gap; flying blind on pipeline; forecasting impacts",
+      "quote": "Our previous system was supposed to scale with us, and, uh, it really didn't. We were with them for about two and a half years and finally pulled the plug last quarter. The final straw was we needed to migrate some historical data to a new system—we're actually implementing a fresh stack—and they just botched it. Like, we lost a pretty significant chunk of pipeline data in the export process.",
       "confidence": 0.95
     },
     "champion": {
-      "value": "Omar Reyes, VP Sales Ops - leading implementation, receptive to solution, empowered to move quickly",
+      "value": "Omar Reyes, VP Sales Ops, leading implementation initiative",
       "quote": "It's me and the sales ops team, really. I'm leading it.",
-      "confidence": 0.85
+      "confidence": 0.9
     },
     "competition": {
-      "value": "Meridian (incumbent, recently churned); implied evaluation of other vendors in new stack implementation",
-      "quote": "we're actually implementing a fresh stack",
-      "confidence": 0.65
+      "value": "Meridian (previous/departed vendor); other vendors being evaluated as part of fresh stack implementation",
+      "quote": "Yeah, Meridian. We were with them for about two and a half years and finally pulled the plug last quarter. The final straw was we needed to migrate some historical data to a new system—we're actually implementing a fresh stack—and they just botched it.",
+      "confidence": 0.8
     }
+  },
+  "deal_value": {
+    "amount": null,
+    "currency": "USD",
+    "basis": "",
+    "quote": "",
+    "confidence": 0.0
+  },
+  "timeline": {
+    "expected_close_date": "2026-09-27",
+    "quote": "Our board asked us in our last meeting to get better visibility into our sales pipeline by end of quarter. That's about six weeks out.",
+    "confidence": 0.8
   },
   "competitors_mentioned": [
     "Meridian"
   ],
   "objections": [
     {
-      "objection": "Trust/reliability concern post-Meridian data loss incident; skepticism about vendor claims",
+      "objection": "Vendor reliability and data integrity concerns post-Meridian data migration failure",
       "handled": true,
-      "response_summary": "Alex acknowledged concern as fair, proposed reference call with similar multi-region retailer (8 months post-implementation with Vantage), scheduled technical walkthrough to discuss data migration process and audit controls"
+      "response_summary": "Alex offered reference call with similar multi-region retailer who had bad prior vendor experience and implemented Vantage 8 months ago; scheduled technical deep-dive to walk through data migration process and audit controls."
     }
   ],
   "next_steps": [
     {
-      "step": "Secure reference call with multi-region retailer customer; send calendar options to Omar",
+      "step": "Arrange reference call with multi-region retailer customer",
       "owner": "Alex Chen",
-      "due": "End of day tomorrow"
+      "due": "2026-08-03"
     },
     {
-      "step": "Technical walkthrough: data migration process, audit controls, reference account context",
+      "step": "Send reference call options to Omar",
       "owner": "Alex Chen",
-      "due": "Tuesday 2:00 PM (1 hour)"
+      "due": "2026-08-03"
+    },
+    {
+      "step": "Technical deep-dive on data migration process and audit controls",
+      "owner": "Both",
+      "due": "2026-08-06"
+    },
+    {
+      "step": "Calendar invite for Tuesday 2 PM one-hour technical/reference call",
+      "owner": "Alex Chen",
+      "due": "2026-08-02"
     }
   ],
   "risks": [
-    "High trust barrier due to Meridian failure; Omar explicitly stated he's been 'burned once'",
-    "Aggressive 6-week implementation timeline creates pressure but also tight evaluation window",
-    "Unclear if other vendors are actively being evaluated in the 'fresh stack' implementation",
-    "CFO approval gate could introduce friction if deal size exceeds threshold"
+    "Trust deficit from Meridian failure may extend sales cycle",
+    "Tight board mandate (6 weeks) could accelerate decision but also create pressure for shortcuts",
+    "Multi-vendor stack implementation complexity could dilute Vantage evaluation focus",
+    "CFO approval gate on spend above threshold could introduce additional decision layer"
   ]
 }

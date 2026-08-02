@@ -2,6 +2,7 @@
 load -> extract -> diff against the prior call -> writeback -> digest."""
 import logging
 from dataclasses import asdict
+from datetime import datetime, timedelta, timezone
 
 from app.crm import get_deals_client
 from app.digest import send_digest
@@ -28,6 +29,14 @@ def process_call(call_id: str, loader=None, deals=None, writeback: bool = True) 
     if writeback:
         deals = deals or get_deals_client()
         deal_id, created = deals.upsert_deal(extraction)
+        # back-date the timeline so a thread reads as a sequence of calls
+        # rather than everything happening in the same minute
+        when = datetime.now(timezone.utc) - timedelta(days=21 * max(0, 2 - call.sequence))
+        try:
+            deals.log_call_activity(deal_id, deals.list_deal_contacts(deal_id),
+                                    extraction, call.title, when)
+        except Exception as exc:  # noqa: BLE001 -- activity logging must never block sync
+            log.warning("call activity not logged for %s: %s", call.call_id, exc)
         send_digest(extraction, deal_id, delta)
     return {"call_id": call_id, "deal_id": deal_id, "deal_created": created,
             "extraction": extraction.model_dump(),

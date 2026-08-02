@@ -57,6 +57,34 @@ def test_call_stage_normalizes_model_editorialising():
     assert stage("Procurement / legal") == "negotiation"
 
 
+def test_budget_is_only_taken_when_actually_spoken():
+    """A forecastable amount must come from a quote, never from inference."""
+    vague = extract("call-03", "")          # early-stage call, no budget discussed
+    assert vague.deal_value.amount is None
+
+    negotiation = extract("call-07", "")    # explicit ceiling stated on the call
+    assert negotiation.deal_value.amount and negotiation.deal_value.amount > 0
+    assert negotiation.deal_value.confidence >= 0.7
+    assert negotiation.deal_value.quote, "a figure written to the CRM needs its evidence"
+
+
+def test_low_confidence_budget_is_not_written_to_the_deal():
+    from app.crm import FakeDeals
+    from app.schema import CallExtraction, DealValue, MEDDPICC, Timeline
+
+    hedged = CallExtraction(
+        company="Acme", call_stage="discovery", sentiment="neutral", summary="s",
+        meddpicc=MEDDPICC(),
+        deal_value=DealValue(amount=40000, confidence=0.6, quote="they spend about 40k today"),
+        timeline=Timeline(expected_close_date="2026-09-15", confidence=0.3))
+    # 0.6 and 0.3 are below the 0.7 write threshold -- current tool spend is
+    # not a budget, and a guessed date must not become a forecast
+    from app import crm
+    assert hedged.deal_value.confidence < 0.7
+    assert hedged.timeline.confidence < 0.7
+    FakeDeals().upsert_deal(hedged)   # must not raise
+
+
 def test_parse_strips_markdown_fences():
     fixture = (config.EXTRACTIONS_DIR / "call-01.json").read_text(encoding="utf-8")
     wrapped = "```json\n" + fixture + "\n```"

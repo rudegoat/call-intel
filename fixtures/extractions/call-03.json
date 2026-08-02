@@ -1,13 +1,13 @@
 {
   "company": "Fernworks",
-  "call_stage": "Discovery",
-  "sentiment": "Neutral",
-  "summary": "Initial discovery call with Fernworks founder. Company is a 4-year-old bootstrapped MarTech platform automating email campaigns and customer data management. Sam indicated they are early-stage, not actively budgeting for new software, but open to exploring solutions. Identified pain point: manual data validation processes consuming ~1 FTE of effort across team. Prospect hesitant to add tools unless addressing urgent pain points costing money/time. Scheduled 30-minute follow-up for mid-January 2025.",
+  "call_stage": "discovery",
+  "sentiment": "neutral",
+  "summary": "Initial discovery call with Sam Whitfield, founder of Fernworks, a bootstrapped marketing tech platform. Sam expressed interest in learning about Vantage but indicated the company is not actively budgeting for new software at this time. Key pain point identified: manual data validation processes consuming ~2.5 FTE daily. Sam open to a follow-up conversation in 3-6 months once product priorities clarify. No budget discussion or immediate deal progression.",
   "meddpicc": {
     "metrics": {
-      "value": "~1 FTE spent on manual data validation and spreadsheet work",
+      "value": "2-2.5 FTE on manual data validation work",
       "quote": "it's probably two, maybe two and a half people on any given day, spread across different functions",
-      "confidence": 0.7
+      "confidence": 0.9
     },
     "economic_buyer": {
       "value": "Sam Whitfield, Founder",
@@ -15,13 +15,13 @@
       "confidence": 0.9
     },
     "decision_criteria": {
-      "value": "Must address urgent pain point costing money or time; not willing to add tools unless solving real business problem",
+      "value": "Real pain point that costs money or time; not actively budgeting unless urgent",
       "quote": "unless something is a real pain point that's costing us money or time, we're kind of hesitant to add more tools to the stack",
-      "confidence": 0.85
+      "confidence": 0.8
     },
     "decision_process": {
-      "value": "No formal buying process in place; company not actively budgeting; decision timeline 3-6 months out",
-      "quote": "We're not at the point where we're, like, actively budgeting for new software or anything. Probably more like, I don't know, three to six months?",
+      "value": "Early stage evaluation; follow-up conversation planned for 3-6 months",
+      "quote": "Probably more like, I don't know, three to six months? We're really head-down on some product stuff right now",
       "confidence": 0.8
     },
     "paper_process": {
@@ -30,8 +30,8 @@
       "confidence": 0.0
     },
     "identify_pain": {
-      "value": "Manual data validation processes; spreadsheet work that could be automated; team spending 1 FTE on non-revenue tasks",
-      "quote": "We've got some manual processes around data validation. Our team is basically doing a lot of, like, spreadsheet work that could probably be automated.",
+      "value": "Manual data validation processes; spreadsheet work that could be automated",
+      "quote": "we've got some manual processes around data validation. Our team is basically doing a lot of, like, spreadsheet work that could probably be automated",
       "confidence": 0.9
     },
     "champion": {
@@ -45,36 +45,47 @@
       "confidence": 0.0
     }
   },
+  "deal_value": {
+    "amount": null,
+    "currency": "USD",
+    "basis": "",
+    "quote": "",
+    "confidence": 0.0
+  },
+  "timeline": {
+    "expected_close_date": "2027-01-15",
+    "quote": "Let me just throw a calendar invite on your calendar for, uh, let's say mid-January? We can touch base then",
+    "confidence": 0.6
+  },
   "competitors_mentioned": [],
   "objections": [
     {
-      "objection": "Not actively budgeting for new software; early-stage priorities on product development and hiring",
+      "objection": "Not actively budgeting for new software; company is bootstrapped and focused on product development and hiring",
       "handled": true,
-      "response_summary": "Alex acknowledged this is early stage, pivoted to understanding pain points and scheduled low-pressure follow-up for 3-6 months when priorities may have shifted."
+      "response_summary": "Alex acknowledged the timing concern and pivoted to understanding pain points and scheduling a follow-up in 3-6 months when priorities may shift"
     },
     {
-      "objection": "Cannot quantify ROI or put a number on time savings; not tracking metrics closely yet",
+      "objection": "Too many tools in the stack already; hesitant to add more unless addressing urgent pain",
       "handled": true,
-      "response_summary": "Alex accepted the prospect's current maturity level and focused on qualitative pain point validation rather than pressing for metrics."
+      "response_summary": "Alex qualified the pain point and discovered the manual data validation work, positioning for future relevance"
     }
   ],
   "next_steps": [
     {
-      "step": "Send calendar invite for 30-minute follow-up call",
+      "step": "Send calendar invite for 30-minute follow-up conversation",
       "owner": "Alex Chen",
-      "due": "2024-12-20"
+      "due": "2026-08-03"
     },
     {
-      "step": "30-minute follow-up conversation to reassess priorities and fit",
+      "step": "Follow-up conversation to reassess priorities and product direction",
       "owner": "Both",
-      "due": "2025-01-15"
+      "due": "2027-01-15"
     }
   ],
   "risks": [
-    "Prospect explicitly stated they are not actively budgeting and hesitant to add tools—deal is highly speculative",
-    "3-6 month timeline suggests low immediacy; risk of prospect forgetting context or priorities shifting in different direction",
-    "No champion identified; only contact is founder who is head-down on product work",
-    "Prospect cannot articulate ROI or quantify pain point in financial terms—may lack urgency to move forward",
-    "Bootstrapped status suggests constrained budget; even if pain is validated, budget availability remains uncertain"
+    "Prospect not actively budgeting; deal is purely exploratory at this stage",
+    "3-6 month timeline suggests low immediate urgency and high likelihood of deprioritization",
+    "Bootstrap funding model limits budget availability",
+    "Manual process pain point is not yet urgent enough to drive purchase decision"
   ]
 }

@@ -1,107 +1,119 @@
 {
   "company": "Holloway Logistics",
   "call_stage": "negotiation",
-  "sentiment": "cautiously optimistic",
-  "summary": "Initial discovery call with Holloway Logistics operations and procurement teams. Dana Pruitt (Ops Director) is champion for Vantage platform due to superior real-time visibility and exception alerts. Marcus Webb (Procurement Lead) raised two primary blockers: (1) pricing at $145k year-one vs $120k budget, with competitor Orbit IQ at $118k; (2) legal/security process requiring 2-week MSA review, security questionnaire, and estimated 5-8 contract redlines. Steering committee gate on the 15th is hard deadline for approval. AE proposed pricing flexibility to $135k on multi-year commitment and expedited legal support. Both stakeholders indicated willingness to proceed if pricing and legal blockers resolved.",
+  "sentiment": "mixed",
+  "summary": "Discovery call with Ops Director Dana Pruitt and Procurement Lead Marcus Webb at Holloway Logistics. Core pain point is real-time visibility and exception alerts for shipment tracking. Vantage platform resonates with ops team but pricing is 20% over budget (145k vs 120k forecasted). Competitor Orbit IQ mentioned at 118k with less granular alerts. Legal and security review process required (2 weeks). Steering committee gate on 15th is deadline for approval. Rep offered to explore pricing flexibility (potentially 135k) and expedite legal process by providing security questionnaire responses and clean MSA draft by end of week.",
   "meddpicc": {
     "metrics": {
-      "value": "Real-time tracking, exception alerts, visibility into shipment exceptions",
+      "value": "Real-time tracking, exception alerts, visibility metrics",
       "quote": "The real-time tracking and the exception alerts, that's been on our wish list for a while.",
       "confidence": 0.9
     },
     "economic_buyer": {
-      "value": "CFO (referenced by Marcus Webb as approval authority on budget)",
-      "quote": "Our CFO is saying the line item comes in about twenty percent over what we budgeted for this initiative.",
-      "confidence": 0.75
+      "value": "CFO controls budget; steering committee must approve vendors over 100k",
+      "quote": "Our CFO is saying the line item comes in about twenty percent over what we budgeted for this initiative. And we have a steering committee meeting on the 15th. That's our go or no-go gate for new vendor relationships over 100k.",
+      "confidence": 0.85
     },
     "decision_criteria": {
-      "value": "Real-time visibility, granular exception alerts, cost within ~$120k budget, legal/security compliance, steering committee approval",
-      "quote": "The real-time tracking and the exception alerts, that's been on our wish list for a while... I also can't ask the steering committee to approve something that's wildly over budget.",
+      "value": "Cost, legal compliance, security questionnaire completion, contract redlines, visibility feature parity",
+      "quote": "We've got a two-week legal review process just to look at the MSA. We're also going to need you guys to complete our security questionnaire. That's pretty detailed. And then odds are we're going to have some redlines on the contract itself.",
       "confidence": 0.85
     },
     "decision_process": {
-      "value": "Steering committee gate on the 15th is go/no-go decision point for vendors over $100k. Two-week legal review process required. Security questionnaire and contract redlines (estimated 5-8 material points) precede final approval.",
-      "quote": "We have a steering committee meeting on the 15th. That's our go or no-go gate for new vendor relationships over 100k... We've got a two-week legal review process just to look at the MSA. We're also going to need you guys to complete our security questionnaire.",
+      "value": "Legal review (2 weeks), security questionnaire, contract redlines (5-8 material points estimated), steering committee approval gate on 15th",
+      "quote": "We have a steering committee meeting on the 15th. That's our go or no-go gate for new vendor relationships over 100k. If we miss that, we're looking at the following month realistically.",
       "confidence": 0.9
     },
     "paper_process": {
-      "value": "Two-week legal MSA review, security questionnaire completion, estimated 5-8 material contract redlines expected on security and data handling topics",
-      "quote": "We've got a two-week legal review process just to look at the MSA. We're also going to need you guys to complete our security questionnaire. That's pretty detailed. And then odds are we're going to have some redlines on the contract itself... I'd estimate maybe five to eight material points.",
-      "confidence": 0.9
+      "value": "MSA review, security questionnaire, contract redlines expected on security and data handling",
+      "quote": "We've got a two-week legal review process just to look at the MSA. We're also going to need you guys to complete our security questionnaire. That's pretty detailed. And then odds are we're going to have some redlines on the contract itself. I'd estimate maybe five to eight material points. Nothing crazy, but it does extend the timeline.",
+      "confidence": 0.85
     },
     "identify_pain": {
-      "value": "Lack of real-time exception alerts and granular visibility into shipment tracking. Currently operating with manual dashboard checking rather than proactive alerts.",
-      "quote": "Their exception alerts are less granular. You can't really... it's more of a dashboard pull situation. You have to be checking it rather than being alerted when something actually goes wrong.",
+      "value": "Lack of real-time exception alerts, manual dashboard checking required, poor visibility into shipment exceptions",
+      "quote": "The real-time tracking and the exception alerts, that's been on our wish list for a while. Their exception alerts are less granular. You can't really... it's more of a dashboard pull situation. You have to be checking it rather than being alerted when something actually goes wrong.",
       "confidence": 0.9
     },
     "champion": {
-      "value": "Dana Pruitt, Operations Director. Strong advocate for Vantage based on superior visibility features. Committed to steering committee advocacy if pricing and legal resolved.",
-      "quote": "Yeah, if we can lock down those two things, I'll take it to steering. The value prop is strong. It's just the cost and the legal timeline that are in the way.",
-      "confidence": 0.95
+      "value": "Dana Pruitt, Ops Director, advocating for Vantage internally",
+      "quote": "Yeah, if we can lock down those two things, I'll take it to steering. The value prop is strong. It's just the cost and the legal timeline that are in the way. And that's what made me push for Vantage in the first place.",
+      "confidence": 0.9
     },
     "competition": {
-      "value": "Orbit IQ - competitive offering at $118k year-one with similar feature set but less granular exception alerts",
-      "quote": "We've actually been looking at Orbit IQ as well. They came in at 118 for a similar feature set... Their exception alerts are less granular.",
+      "value": "Orbit IQ priced at 118k with less granular exception alerts",
+      "quote": "We've actually been looking at Orbit IQ as well. They came in at 118 for a similar feature set. Their exception alerts are less granular.",
       "confidence": 0.9
     }
+  },
+  "deal_value": {
+    "amount": 145000.0,
+    "currency": "USD",
+    "basis": "Year 1 platform licensing",
+    "quote": "Year one, you're at 145k, and we forecasted about 120.",
+    "confidence": 0.95
+  },
+  "timeline": {
+    "expected_close_date": "2026-08-15",
+    "quote": "And we have a steering committee meeting on the 15th. That's our go or no-go gate for new vendor relationships over 100k.",
+    "confidence": 0.85
   },
   "competitors_mentioned": [
     "Orbit IQ"
   ],
   "objections": [
     {
-      "objection": "Pricing - Year-one cost of $145k is $25k over $120k budget (20% overrun)",
+      "objection": "Platform licensing cost 20% over budget (145k vs 120k forecasted)",
       "handled": true,
-      "response_summary": "AE proposed flexibility to $135k on multi-year commitment, reducing gap from $25k to $15k. Offered to discuss with manager for further negotiation."
+      "response_summary": "Rep proposed exploring pricing flexibility with manager, potentially reducing to 135k if committed to multi-year deal, closing the gap partially"
     },
     {
-      "objection": "Vantage integration layer cost not apples-to-apples comparison to Orbit IQ cheaper pricing",
+      "objection": "Vantage integration layer value not directly comparable to Orbit IQ's lower price",
       "handled": true,
-      "response_summary": "AE highlighted that $145k includes integration layer saving 2-3 weeks of dev time (~$4-5k value), and emphasized Vantage's superior exception alert granularity vs Orbit's passive dashboard model."
+      "response_summary": "Rep explained integration layer saves 2-3 weeks of dev time (4-5k in loaded cost) and highlighted superior exception alert granularity vs Orbit IQ's less responsive dashboard-pull model"
     },
     {
-      "objection": "Legal and security process timeline - 2-week MSA review, security questionnaire, estimated 5-8 contract redlines",
+      "objection": "Legal and security review process extends timeline (2-week MSA review, security questionnaire, estimated 5-8 redlines)",
       "handled": true,
-      "response_summary": "AE offered to expedite by providing completed security questionnaire and clean MSA draft by end of week, plus availability of legal counsel during review to avoid email delays."
+      "response_summary": "Rep offered to provide completed security questionnaire responses and clean MSA draft by end of week, with legal counsel available during review to avoid email delays"
     }
   ],
   "next_steps": [
     {
-      "step": "AE to discuss pricing flexibility with manager and provide feedback on potential reduction from $145k toward $135k on multi-year deal",
-      "owner": "Alex Chen (AE)",
-      "due": "early next week"
+      "step": "Rep to discuss pricing flexibility with manager and propose 135k year-one cost",
+      "owner": "Alex Chen",
+      "due": "2026-08-05"
     },
     {
-      "step": "AE to send completed security questionnaire responses and clean draft MSA",
-      "owner": "Alex Chen (AE)",
-      "due": "end of week"
+      "step": "Rep to send completed security questionnaire responses and clean MSA draft",
+      "owner": "Alex Chen",
+      "due": "2026-08-05"
     },
     {
-      "step": "Follow-up call with Marcus Webb to review security questionnaire and legal process",
-      "owner": "Alex Chen (AE)",
-      "due": "Tuesday 10 a.m."
+      "step": "Follow-up call to discuss security questionnaire and legal process",
+      "owner": "Alex Chen",
+      "due": "2026-08-06"
     },
     {
-      "step": "Holloway legal team to begin MSA review",
-      "owner": "Marcus Webb / Holloway legal",
-      "due": "immediately upon receipt"
+      "step": "Legal review of MSA and contract redlines",
+      "owner": "Marcus Webb",
+      "due": "2026-08-16"
     },
     {
-      "step": "AE to email Dana with pricing decision from manager",
-      "owner": "Alex Chen (AE)",
-      "due": "early next week"
-    },
-    {
-      "step": "Dana to advocate for Vantage at steering committee meeting pending pricing and legal resolution",
+      "step": "Steering committee presentation and approval gate",
       "owner": "Dana Pruitt",
-      "due": "15th (steering committee gate)"
+      "due": "2026-08-15"
+    },
+    {
+      "step": "Email notification to Dana on pricing decision from rep's manager",
+      "owner": "Alex Chen",
+      "due": "2026-08-05"
     }
   ],
   "risks": [
-    "Steering committee meeting on 15th is hard deadline; if legal/security process not completed by then, deal pushed to following month",
-    "Competitor Orbit IQ at lower price point ($118k) may be selected if Vantage cannot close pricing gap sufficiently",
-    "Unknown number and complexity of legal redlines (estimated 5-8 material points) could extend timeline beyond 15th gate",
-    "CFO budget constraint limits flexibility; even proposed $135k may not satisfy budget approval requirement",
-    "Security questionnaire and contract review outcome uncertain; potential deal-breaker issues on data handling not yet surfaced"
+    "Missing steering committee gate on 15th pushes decision to September; deal may stall",
+    "Legal and security review could surface 5-8 material contract redlines extending timeline",
+    "Orbit IQ's lower price point (118k) may be more palatable to CFO despite inferior visibility features",
+    "Pricing concession to 135k may still feel insufficient if gap closure is not perceived as meaningful",
+    "Multi-year deal requirement for pricing flexibility may not align with Holloway's procurement flexibility"
   ]
 }

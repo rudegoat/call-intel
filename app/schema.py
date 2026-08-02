@@ -21,6 +21,21 @@ class MEDDPICC(BaseModel):
     competition: Evidence = Evidence()
 
 
+class DealValue(BaseModel):
+    """Budget figure actually spoken on the call -- never inferred."""
+    amount: float | None = None
+    currency: str = "USD"
+    basis: str = ""            # annual | one_time | monthly
+    quote: str = ""
+    confidence: float = Field(default=0.0, ge=0, le=1)
+
+
+class Timeline(BaseModel):
+    expected_close_date: str = ""   # YYYY-MM-DD, "" when not discussed
+    quote: str = ""
+    confidence: float = Field(default=0.0, ge=0, le=1)
+
+
 class Objection(BaseModel):
     objection: str
     handled: bool = False
@@ -69,6 +84,8 @@ class CallExtraction(BaseModel):
         raise ValueError(f"sentiment must be positive|neutral|negative|mixed, got {v!r}")
     summary: str
     meddpicc: MEDDPICC
+    deal_value: DealValue = DealValue()
+    timeline: Timeline = Timeline()
     competitors_mentioned: list[str] = []
     objections: list[Objection] = []
     next_steps: list[NextStep] = []

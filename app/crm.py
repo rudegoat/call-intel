@@ -6,6 +6,7 @@ scopes; otherwise the bot degrades gracefully and writes the structured
 summary into the deal description (logged, not hidden).
 """
 import logging
+from datetime import datetime
 
 import httpx
 
@@ -20,12 +21,30 @@ STAGE_ORDER = {"qualifiedtobuy": 0, "presentationscheduled": 1,
                "decisionmakerboughtin": 2, "contractsent": 3,
                "closedwon": 4, "closedlost": 4}
 
-CUSTOM_PROPS = [
-    ("meddpicc_summary", "MEDDPICC Summary", "textarea"),
-    ("competitors_mentioned", "Competitors Mentioned", "text"),
-    ("call_sentiment", "Last Call Sentiment", "text"),
-    ("deal_risks", "Deal Risks", "textarea"),
+MEDDPICC_FIELDS = [
+    ("meddpicc_metrics", "M — Metrics"),
+    ("meddpicc_economic_buyer", "E — Economic Buyer"),
+    ("meddpicc_decision_criteria", "D — Decision Criteria"),
+    ("meddpicc_decision_process", "D — Decision Process"),
+    ("meddpicc_paper_process", "P — Paper Process"),
+    ("meddpicc_identify_pain", "I — Identified Pain"),
+    ("meddpicc_champion", "C — Champion"),
+    ("meddpicc_competition", "C — Competition"),
 ]
+
+# One property per MEDDPICC element rather than a single textarea. A 3k-char
+# blob is unreadable in a sidebar and impossible to report on; eight short
+# fields plus a numeric coverage score can be scanned, filtered, and charted
+# ("show me every deal under 5/8 coverage").
+CUSTOM_PROPS = (
+    [(name, label, "text") for name, label in MEDDPICC_FIELDS]
+    + [("meddpicc_coverage", "MEDDPICC Coverage (of 8)", "number"),
+       ("meddpicc_detail", "MEDDPICC Evidence (full)", "textarea"),
+       ("competitors_mentioned", "Competitors Mentioned", "text"),
+       ("call_sentiment", "Last Call Sentiment", "text"),
+       ("deal_risks", "Deal Risks", "textarea")]
+)
+CONFIRMED_CONFIDENCE = 0.8
 
 
 def format_meddpicc(extraction: CallExtraction) -> str:
@@ -73,7 +92,8 @@ class HubSpotDeals:
         for name, label, field_type in CUSTOM_PROPS:
             try:
                 self._request("POST", "/crm/v3/properties/deals", json={
-                    "name": name, "label": label, "type": "string",
+                    "name": name, "label": label,
+                    "type": "number" if field_type == "number" else "string",
                     "fieldType": field_type, "groupName": "call_intel"})
             except httpx.HTTPStatusError as exc:
                 if exc.response.status_code not in (409,):
@@ -101,6 +121,47 @@ class HubSpotDeals:
             "PUT",
             f"/crm/v4/objects/deals/{deal_id}/associations/default/companies/{company_id}")
 
+    def log_call_activity(self, deal_id: str, contact_ids: list[str],
+                          extraction: CallExtraction, title: str,
+                          when: datetime) -> str:
+        """Log the call itself as a CRM activity.
+
+        Without this the deal has an empty timeline and a blank "last
+        contacted" -- it reads as a record someone typed, not a deal anyone
+        worked. Logging the call back is also what the real tools in this
+        category do.
+        """
+        next_steps = "\n".join(f"- {s.step} ({s.owner or 'unowned'})"
+                               for s in extraction.next_steps[:5])
+        body = (f"{extraction.summary}\n\n"
+                f"Sentiment: {extraction.sentiment}\n"
+                + (f"Competitors: {', '.join(extraction.competitors_mentioned)}\n"
+                   if extraction.competitors_mentioned else "")
+                + (f"\nNext steps:\n{next_steps}" if next_steps else "")
+                + "\n\n— logged automatically by call-intel")
+        call = self._request("POST", "/crm/v3/objects/calls", json={"properties": {
+            "hs_timestamp": int(when.timestamp() * 1000),
+            "hs_call_title": title,
+            "hs_call_body": body[:4000],
+            "hs_call_direction": "OUTBOUND",
+            "hs_call_status": "COMPLETED",
+            "hs_call_duration": 1800000,          # 30 min
+        }})
+        call_id = call["id"]
+        self._request("PUT", f"/crm/v4/objects/calls/{call_id}"
+                             f"/associations/default/deals/{deal_id}")
+        for contact_id in contact_ids[:5]:
+            try:
+                self._request("PUT", f"/crm/v4/objects/calls/{call_id}"
+                                     f"/associations/default/contacts/{contact_id}")
+            except httpx.HTTPStatusError:
+                pass
+        return call_id
+
+    def list_deal_contacts(self, deal_id: str) -> list[str]:
+        data = self._request("GET", f"/crm/v4/objects/deals/{deal_id}/associations/contacts")
+        return [r["toObjectId"] for r in data.get("results", [])]
+
     def associate_deal_contacts(self, deal_id: str, company_name: str) -> int:
         """Link any known contacts at that company to the deal."""
         data = self._request("POST", "/crm/v3/objects/contacts/search", json={
@@ -127,9 +188,21 @@ class HubSpotDeals:
         results = data.get("results", [])
 
         base = {"dealname": deal_name}
+        # a budget figure spoken on the call is forecastable; an inferred one isn't
+        if extraction.deal_value.amount and extraction.deal_value.confidence >= 0.7:
+            base["amount"] = extraction.deal_value.amount
+        if extraction.timeline.expected_close_date and extraction.timeline.confidence >= 0.7:
+            base["closedate"] = extraction.timeline.expected_close_date
+
         if self.ensure_props():
+            elements = extraction.meddpicc.model_dump()
             props = {**base,
-                     "meddpicc_summary": format_meddpicc(extraction),
+                     **{name: (elements[name.removeprefix("meddpicc_")]["value"] or "—")[:400]
+                        for name, _ in MEDDPICC_FIELDS},
+                     "meddpicc_coverage": sum(
+                         1 for e in elements.values()
+                         if e["value"] and e["confidence"] >= CONFIRMED_CONFIDENCE),
+                     "meddpicc_detail": format_meddpicc(extraction),
                      "competitors_mentioned": ", ".join(extraction.competitors_mentioned),
                      "call_sentiment": extraction.sentiment,
                      "deal_risks": "\n".join(f"• {r}" for r in extraction.risks)}
@@ -170,6 +243,14 @@ class FakeDeals:
     def __init__(self):
         self.deals: dict[str, dict] = {}
         self.associations: list[tuple[str, str]] = []
+        self.calls: list[tuple[str, str]] = []
+
+    def log_call_activity(self, deal_id, contact_ids, extraction, title, when):
+        self.calls.append((deal_id, title))
+        return f"call-{len(self.calls)}"
+
+    def list_deal_contacts(self, deal_id: str) -> list[str]:
+        return []
 
     def upsert_deal(self, extraction: CallExtraction) -> tuple[str, bool]:
         name = f"{extraction.company} — opportunity"

@@ -7,6 +7,7 @@ MOCK mode replays committed extraction fixtures (free, deterministic, CI).
 """
 import json
 import logging
+from datetime import datetime, timezone
 
 import httpx
 from pydantic import ValidationError
@@ -29,6 +30,12 @@ evidence; if the element was not discussed, leave value="" and confidence=0.
 you are guessing.
 - competitors_mentioned: product/vendor names the PROSPECT mentions evaluating.
 - next_steps must have a concrete owner (rep/prospect/both).
+- deal_value: only when a budget or price figure is actually spoken. Convert
+  words to numbers ("sixty thousand" -> 60000). Leave amount null otherwise;
+  never infer a number from company size or seat counts.
+- timeline.expected_close_date: only from an explicit date or a clear relative
+  timeframe stated on the call. Resolve relative phrasing against a call date
+  of {call_date} and return YYYY-MM-DD. Leave empty otherwise.
 - Be conservative: an empty field is better than an invented one.
 
 Transcript:
@@ -67,6 +74,7 @@ def extract(call_id: str, transcript: str, model=None) -> CallExtraction:
     model = model or RealModel()
     prompt = PROMPT.format(
         schema=json.dumps(CallExtraction.model_json_schema(), indent=0),
+        call_date=datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         transcript=transcript)
     last_error = ""
     for attempt in range(3):
