@@ -4,7 +4,7 @@
 
 Sales call transcripts → schema-enforced MEDDPICC extraction with verbatim evidence and confidence scores → HubSpot deal writeback + Slack deal digest.
 
-> 🌐 **Live demo:** _URL after deploy_ · 🎥 **Demo video:** _Loom coming soon_
+> 🌐 **Live demo:** [call-intel-mu.vercel.app](https://call-intel-mu.vercel.app) · 🎥 **Demo video:** _Loom coming soon_
 
 ## The problem
 
