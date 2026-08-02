@@ -14,6 +14,12 @@ from app.schema import CallExtraction
 
 log = logging.getLogger(__name__)
 
+STAGE_BY_CALL = {"discovery": "qualifiedtobuy", "demo": "presentationscheduled",
+                 "negotiation": "contractsent"}
+STAGE_ORDER = {"qualifiedtobuy": 0, "presentationscheduled": 1,
+               "decisionmakerboughtin": 2, "contractsent": 3,
+               "closedwon": 4, "closedlost": 4}
+
 CUSTOM_PROPS = [
     ("meddpicc_summary", "MEDDPICC Summary", "textarea"),
     ("competitors_mentioned", "Competitors Mentioned", "text"),
@@ -117,7 +123,7 @@ class HubSpotDeals:
         data = self._request("POST", "/crm/v3/objects/deals/search", json={
             "filterGroups": [{"filters": [{
                 "propertyName": "dealname", "operator": "EQ", "value": deal_name}]}],
-            "limit": 1})
+            "properties": ["dealname", "dealstage"], "limit": 1})
         results = data.get("results", [])
 
         base = {"dealname": deal_name}
@@ -134,12 +140,15 @@ class HubSpotDeals:
                      + "\n\nCompetitors: " + (", ".join(extraction.competitors_mentioned) or "none")
                      + "\nRisks:\n" + ("\n".join(f"• {r}" for r in extraction.risks) or "• none")}
 
-        # stage reflects where the conversation actually is
-        stage = {"discovery": "qualifiedtobuy", "demo": "presentationscheduled",
-                 "negotiation": "contractsent"}.get(extraction.call_stage.lower(),
-                                                    "qualifiedtobuy")
+        stage = STAGE_BY_CALL.get(extraction.call_stage.lower(), "qualifiedtobuy")
         if results:
             deal_id = results[0]["id"]
+            # Deals don't go backwards because one call was lighter than the
+            # last. A POC review after a demo must not reset the deal to
+            # "qualified" -- stage only advances within a thread.
+            current = results[0]["properties"].get("dealstage", "")
+            if STAGE_ORDER.get(current, -1) > STAGE_ORDER.get(stage, -1):
+                stage = current
             self._request("PATCH", f"/crm/v3/objects/deals/{deal_id}",
                           json={"properties": {**props, "dealstage": stage}})
             created_now = False
@@ -164,13 +173,12 @@ class FakeDeals:
 
     def upsert_deal(self, extraction: CallExtraction) -> tuple[str, bool]:
         name = f"{extraction.company} — opportunity"
-        stage = {"discovery": "qualifiedtobuy", "demo": "presentationscheduled",
-                 "negotiation": "contractsent"}.get(extraction.call_stage.lower(),
-                                                    "qualifiedtobuy")
+        stage = STAGE_BY_CALL.get(extraction.call_stage.lower(), "qualifiedtobuy")
         for did, deal in self.deals.items():
             if deal["dealname"] == name:
                 deal["meddpicc"] = format_meddpicc(extraction)
-                deal["dealstage"] = stage
+                if STAGE_ORDER.get(deal["dealstage"], -1) <= STAGE_ORDER.get(stage, -1):
+                    deal["dealstage"] = stage      # never regress
                 return did, False
         did = f"deal-{len(self.deals) + 1}"
         self.deals[did] = {"dealname": name, "dealstage": stage,
