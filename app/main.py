@@ -1,13 +1,25 @@
 """Web demo: pick a call, extract deal intelligence, sync to CRM + Slack."""
 import logging
 
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.responses import HTMLResponse
 
 from app import config
 from app.loader import FileLoader
+from app.ratelimit import RateLimited, check, client_id_from
 from app.runner import process_call, process_thread
 from app.thread import build_threads
+
+
+def _gate(request: Request, secret: str) -> None:
+    """Auth plus rate limiting -- every call here spends Claude tokens."""
+    if config.WEBHOOK_SECRET and secret != config.WEBHOOK_SECRET:
+        raise HTTPException(status_code=401, detail="invalid access key")
+    try:
+        check(client_id_from(request))
+    except RateLimited as limited:
+        raise HTTPException(status_code=429, detail=str(limited),
+                            headers={"Retry-After": str(limited.retry_after)})
 
 logging.basicConfig(level=logging.INFO)
 app = FastAPI(title="call-intel", version="1.0.0")
@@ -29,9 +41,9 @@ def threads():
 
 
 @app.post("/process")
-def process(payload: dict, x_webhook_secret: str = Header(default="")):
-    if config.WEBHOOK_SECRET and x_webhook_secret != config.WEBHOOK_SECRET:
-        raise HTTPException(status_code=401, detail="invalid access key")
+def process(payload: dict, request: Request,
+            x_webhook_secret: str = Header(default="")):
+    _gate(request, x_webhook_secret)
     call_id = payload.get("call_id", "")
     if not call_id:
         raise HTTPException(status_code=422, detail="call_id required")
@@ -39,9 +51,9 @@ def process(payload: dict, x_webhook_secret: str = Header(default="")):
 
 
 @app.post("/process-thread")
-def process_thread_endpoint(payload: dict, x_webhook_secret: str = Header(default="")):
-    if config.WEBHOOK_SECRET and x_webhook_secret != config.WEBHOOK_SECRET:
-        raise HTTPException(status_code=401, detail="invalid access key")
+def process_thread_endpoint(payload: dict, request: Request,
+                            x_webhook_secret: str = Header(default="")):
+    _gate(request, x_webhook_secret)
     thread_id = payload.get("thread", "")
     try:
         return process_thread(thread_id, writeback=bool(payload.get("writeback", True)))
