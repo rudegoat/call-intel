@@ -6,7 +6,8 @@ from fastapi.responses import HTMLResponse
 
 from app import config
 from app.loader import FileLoader
-from app.runner import process_call
+from app.runner import process_call, process_thread
+from app.thread import build_threads
 
 logging.basicConfig(level=logging.INFO)
 app = FastAPI(title="call-intel", version="1.0.0")
@@ -22,6 +23,11 @@ def calls():
     return FileLoader().list_calls()
 
 
+@app.get("/threads")
+def threads():
+    return build_threads(FileLoader().list_calls())
+
+
 @app.post("/process")
 def process(payload: dict, x_webhook_secret: str = Header(default="")):
     if config.WEBHOOK_SECRET and x_webhook_secret != config.WEBHOOK_SECRET:
@@ -30,6 +36,17 @@ def process(payload: dict, x_webhook_secret: str = Header(default="")):
     if not call_id:
         raise HTTPException(status_code=422, detail="call_id required")
     return process_call(call_id, writeback=bool(payload.get("writeback", True)))
+
+
+@app.post("/process-thread")
+def process_thread_endpoint(payload: dict, x_webhook_secret: str = Header(default="")):
+    if config.WEBHOOK_SECRET and x_webhook_secret != config.WEBHOOK_SECRET:
+        raise HTTPException(status_code=401, detail="invalid access key")
+    thread_id = payload.get("thread", "")
+    try:
+        return process_thread(thread_id, writeback=bool(payload.get("writeback", True)))
+    except KeyError:
+        raise HTTPException(status_code=404, detail=f"unknown thread {thread_id}")
 
 
 PAGE = """<!doctype html>
@@ -70,6 +87,13 @@ PAGE = """<!doctype html>
  synthetic fixtures (all companies invented); in production a Gong loader plugs into the same interface.</p>
  <table id="t"><tr><th>Call</th><th>Company</th><th>Stage</th><th></th></tr></table>
 </div>
+<div class="card">
+ <h1>Deal threads</h1>
+ <p class="sub">Three accounts have a follow-up call. Processing a thread diffs each call
+ against the previous one, so you see the deal <b>maturing</b> — which MEDDPICC gaps closed,
+ which objections were resolved, which competitors appeared or dropped out.</p>
+ <table id="th"><tr><th>Account</th><th>Calls</th><th></th></tr></table>
+</div>
 <div class="card" id="result" style="display:none"></div>
 <script>
 const out=document.getElementById('result');
@@ -82,6 +106,46 @@ async function load(){
    '<td><button onclick="go(\\''+c.call_id+'\\',this)">Extract & sync</button></td>';
   t.appendChild(tr);
  }
+ const threads=await (await fetch('/threads')).json();
+ const th=document.getElementById('th');
+ for(const id of Object.keys(threads)){
+  const cs=threads[id];
+  if(cs.length<2) continue;
+  const tr=document.createElement('tr');
+  tr.innerHTML='<td>'+cs[0].company+'</td><td>'+cs.map(c=>c.stage).join(' &rarr; ')+'</td>'+
+   '<td><button onclick="goThread(\\''+id+'\\',this)">Process thread</button></td>';
+  th.appendChild(tr);
+ }
+}
+async function goThread(id,btn){
+ btn.disabled=true;btn.textContent='Processing…';
+ out.style.display='block';
+ out.innerHTML='<p class="sub">Extracting every call in the thread and diffing them…</p>';
+ try{
+  const key=new URLSearchParams(location.search).get('key')||'';
+  const res=await fetch('/process-thread',{method:'POST',
+   headers:{'Content-Type':'application/json','X-Webhook-Secret':key},
+   body:JSON.stringify({thread:id})});
+  const d=await res.json();
+  if(!res.ok){out.innerHTML='<p class="err">'+(res.status===401?'Access key missing or invalid.':JSON.stringify(d.detail))+'</p>';return;}
+  let html='<h1>'+d.company+' &mdash; deal timeline</h1>';
+  d.calls.forEach(function(c,i){
+   const e=c.extraction;
+   const conf=Object.keys(e.meddpicc).filter(function(k){
+     return e.meddpicc[k].value && e.meddpicc[k].confidence>=0.8;}).length;
+   html+='<div class="m" style="margin:.6rem 0"><b>Call '+(i+1)+' &middot; '+e.call_stage+
+    ' <span class="chip">'+e.sentiment+'</span></b>'+
+    '<div class="v">MEDDPICC confirmed '+conf+'/8</div>'+
+    (c.delta_headline?'<div class="q">&#8627; '+c.delta_headline+'</div>':'')+
+    (c.delta&&c.delta.newly_covered.length?'<div class="q">newly confirmed: '+c.delta.newly_covered.join(', ')+'</div>':'')+
+    (c.delta&&c.delta.objections_resolved.length?'<div class="q">resolved: '+c.delta.objections_resolved.map(function(o){return o.slice(0,60);}).join('; ')+'</div>':'')+
+    (c.delta&&c.delta.objections_new.length?'<div class="q">new objection: '+c.delta.objections_new.map(function(o){return o.slice(0,60);}).join('; ')+'</div>':'')+
+    (c.delta&&c.delta.competitors_new.length?'<div class="q">new competitor: '+c.delta.competitors_new.join(', ')+'</div>':'')+
+    '</div>';
+  });
+  out.innerHTML=html;
+ }catch(e){out.innerHTML='<p class="err">'+e+'</p>';}
+ btn.disabled=false;btn.textContent='Process thread';
 }
 function meddCard(name,ev){
  return '<div class="m"><b>'+name.replace(/_/g,' ')+'</b>'+
