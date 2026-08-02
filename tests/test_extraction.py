@@ -41,6 +41,22 @@ def test_every_covered_element_has_evidence_quote():
                 assert ev["quote"], f"{path.name}:{name} high-confidence without quote"
 
 
+def test_call_stage_normalizes_model_editorialising():
+    """Observed live: the model returned "Advanced - Contract & Security
+    Review Phase", which silently fell through to the default deal stage."""
+    from app.schema import CallExtraction, MEDDPICC
+
+    def stage(raw):
+        return CallExtraction(company="Acme", call_stage=raw, sentiment="positive",
+                              summary="s", meddpicc=MEDDPICC()).call_stage
+
+    assert stage("Advanced - Contract & Security Review Phase") == "negotiation"
+    assert stage("Technical POC Review") == "demo"
+    assert stage("discovery") == "discovery"
+    assert stage("Initial Qualification Call") == "discovery"
+    assert stage("Procurement / legal") == "negotiation"
+
+
 def test_parse_strips_markdown_fences():
     fixture = (config.EXTRACTIONS_DIR / "call-01.json").read_text(encoding="utf-8")
     wrapped = "```json\n" + fixture + "\n```"

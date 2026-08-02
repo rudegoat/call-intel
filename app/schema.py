@@ -38,6 +38,23 @@ class CallExtraction(BaseModel):
     call_stage: str            # discovery | demo | negotiation
     sentiment: str             # positive | neutral | negative | mixed
 
+    @field_validator("call_stage")
+    @classmethod
+    def _normalize_stage(cls, v: str) -> str:
+        """The model editorialises -- "Advanced - Contract & Security Review
+        Phase" is a real observed value. Map free text onto the three stages
+        the CRM pipeline actually has, most-advanced first."""
+        lowered = v.lower()
+        for token, stage in [("negotiat", "negotiation"), ("contract", "negotiation"),
+                             ("procure", "negotiation"), ("legal", "negotiation"),
+                             ("demo", "demo"), ("presentation", "demo"),
+                             ("poc", "demo"), ("evaluation", "demo"),
+                             ("discovery", "discovery"), ("intro", "discovery"),
+                             ("qualif", "discovery")]:
+            if token in lowered:
+                return stage
+        return "discovery"
+
     @field_validator("sentiment")
     @classmethod
     def _normalize_sentiment(cls, v: str) -> str:
