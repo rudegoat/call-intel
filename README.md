@@ -30,6 +30,18 @@ Design decisions that matter:
 - **Honest data provenance.** Transcripts are committed synthetic fixtures — invented companies, generated to contain known signals so extraction quality is testable against ground truth ([gen_transcripts.py](gen_transcripts.py)). A production `GongLoader` plugs into the same 4-field interface ([app/loader.py](app/loader.py)).
 - **Graceful permission degradation.** With schema scopes, extractions land in custom deal properties; without, the bot writes a structured description block instead of failing.
 
+## Observed metrics
+
+| Metric | Value |
+|---|---|
+| Calls in the fixture corpus | 9 across 6 accounts, 3 of them multi-call threads |
+| MEDDPICC elements filled with a verbatim quote | 8/8 on substantive calls |
+| Deliberately vague discovery call | stays sparse — the extractor does not invent coverage (asserted in tests) |
+| Deal progression measured across a thread | BrightLoop 3/8 → 8/8 confirmed, economic buyer newly named |
+| Schema-invalid model output | retried with the validation error fed back, max 3 attempts |
+| Extraction cost | ~$0.01 per call on Haiku |
+| Rate limiting | 10 requests/min and 200/day per caller, 429 with Retry-After |
+
 ## Quickstart (mock mode — zero keys)
 
 ```bash
