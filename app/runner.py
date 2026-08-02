@@ -1,10 +1,13 @@
-"""Process one call or the whole backlog: load -> extract -> writeback -> digest."""
+"""Process one call, a deal thread, or the whole backlog:
+load -> extract -> diff against the prior call -> writeback -> digest."""
 import logging
+from dataclasses import asdict
 
 from app.crm import get_deals_client
 from app.digest import send_digest
 from app.extractor import extract
 from app.loader import FileLoader
+from app.thread import build_threads, diff
 
 log = logging.getLogger(__name__)
 
@@ -13,13 +16,37 @@ def process_call(call_id: str, loader=None, deals=None, writeback: bool = True) 
     loader = loader or FileLoader()
     call = loader.get(call_id)
     extraction = extract(call.call_id, call.transcript)
+
+    # if this call continues a thread, diff it against the previous one so the
+    # digest reports movement rather than restating the whole deal
+    delta = None
+    if call.prior:
+        prior_call = loader.get(call.prior)
+        delta = diff(extract(prior_call.call_id, prior_call.transcript), extraction)
+
     deal_id, created = "", False
     if writeback:
         deals = deals or get_deals_client()
         deal_id, created = deals.upsert_deal(extraction)
-        send_digest(extraction, deal_id)
+        send_digest(extraction, deal_id, delta)
     return {"call_id": call_id, "deal_id": deal_id, "deal_created": created,
-            "extraction": extraction.model_dump()}
+            "extraction": extraction.model_dump(),
+            "delta": asdict(delta) if delta else None,
+            "delta_headline": delta.headline() if delta else ""}
+
+
+def process_thread(thread_id: str, loader=None, deals=None, writeback: bool = True) -> dict:
+    """Process every call in a thread in order and return the deal timeline."""
+    loader = loader or FileLoader()
+    threads = build_threads(loader.list_calls())
+    if thread_id not in threads:
+        raise KeyError(f"unknown thread {thread_id}")
+    deals = deals or (get_deals_client() if writeback else None)
+    timeline = [process_call(c["call_id"], loader=loader, deals=deals, writeback=writeback)
+                for c in threads[thread_id]]
+    return {"thread": thread_id,
+            "company": timeline[0]["extraction"]["company"] if timeline else "",
+            "calls": timeline}
 
 
 def process_all(writeback: bool = True) -> list[dict]:

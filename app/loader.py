@@ -18,6 +18,9 @@ class Call:
     stage: str
     title: str
     transcript: str
+    thread: str = ""
+    sequence: int = 1
+    prior: str = ""
 
 
 class FileLoader:
@@ -27,11 +30,14 @@ class FileLoader:
         self._calls = {m["call_id"]: m for m in manifest["calls"]}
 
     def list_calls(self) -> list[dict]:
-        return [{k: m[k] for k in ("call_id", "company", "stage", "title")}
+        return [{k: m.get(k, "") for k in
+                 ("call_id", "company", "stage", "title", "thread", "sequence", "prior")}
                 for m in self._calls.values()]
 
     def get(self, call_id: str) -> Call:
         meta = self._calls[call_id]
         transcript = (config.TRANSCRIPTS_DIR / f"{call_id}.txt").read_text(encoding="utf-8")
         return Call(call_id=call_id, company=meta["company"], stage=meta["stage"],
-                    title=meta["title"], transcript=transcript)
+                    title=meta["title"], transcript=transcript,
+                    thread=meta.get("thread", call_id),
+                    sequence=meta.get("sequence", 1), prior=meta.get("prior", ""))
