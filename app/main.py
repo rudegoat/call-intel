@@ -123,6 +123,19 @@ PAGE = """<!doctype html>
  td,th{padding:.55rem .5rem;border-bottom:1px solid var(--line);text-align:left;font-size:.88rem}
  th{color:var(--mut);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}
  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+
+ .stack{margin-top:.2rem}
+ .stack h2{font-size:.95rem;margin:0 0 .15rem}
+ .stack .grp{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin:.55rem 0}
+ .stack .lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;
+             color:var(--mut);min-width:96px}
+ .tag{display:inline-block;border-radius:6px;padding:.2rem .55rem;font-size:.75rem;
+      font-weight:600;border:1px solid var(--line);background:#fbfcfd;color:var(--ink)}
+ .tag.api{background:#eaf1f4;border-color:#cfe0e6;color:var(--brand)}
+ .tag.ai{background:#f3ecfa;border-color:#e0d0f0;color:#5b3d8a}
+ .tag.py{background:#eef5ee;border-color:#d3e6d3;color:#2c6b3f}
+ .stack .note{font-size:.78rem;color:var(--mut);margin:.7rem 0 0;line-height:1.5}
+ .stack a{color:var(--brand)}
 </style></head><body>
 <div class="card">
  <h1>Call Intelligence</h1>
@@ -143,6 +156,13 @@ PAGE = """<!doctype html>
  <table id="th"><tr><th>Account</th><th>Calls</th><th></th></tr></table>
 </div>
 <div class="card" id="threadout" style="display:none"></div>
+
+<div class="card stack">
+ <h2>Built with</h2>
+ <div class="grp"><span class="lbl">Runtime</span><span class="tag py">Python 3.12</span><span class="tag py">FastAPI</span><span class="tag py">Vercel serverless</span></div><div class="grp"><span class="lbl">LLM</span><span class="tag ai">Claude API (Messages)</span><span class="tag ai">claude-haiku-4-5</span></div><div class="grp"><span class="lbl">Validation</span><span class="tag py">pydantic schema</span><span class="tag py">retry with error fed back</span></div><div class="grp"><span class="lbl">CRM</span><span class="tag api">HubSpot deals</span><span class="tag api">associations</span><span class="tag api">logged call activities</span></div><div class="grp"><span class="lbl">Messaging</span><span class="tag api">Slack Block Kit</span></div>
+ <p class="note">About $0.01 per call on Haiku; mock mode replays committed extractions so tests cost nothing &middot;
+ <a href="https://github.com/rudegoat/call-intel" target="_blank" rel="noopener">Source on GitHub</a></p>
+</div>
 
 <script>
 /* Access key handling.
