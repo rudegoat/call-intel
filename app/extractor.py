@@ -7,6 +7,7 @@ MOCK mode replays committed extraction fixtures (free, deterministic, CI).
 """
 import json
 import logging
+import re
 from datetime import datetime, timezone
 
 import httpx
@@ -59,11 +60,25 @@ class RealModel:
         return resp.json()["content"][0]["text"]
 
 
+
+def plain_punctuation(text: str) -> str:
+    """Normalise typographic punctuation to plain ASCII.
+
+    Em and en dashes are a well-known tell of machine-written text, and smart
+    quotes render badly in CRM fields and CSV exports.
+    """
+    for fancy, plain in [("—", " - "), ("–", "-"), ("−", "-"),
+                         ("‘", "'"), ("’", "'"),
+                         ("“", '"'), ("”", '"'), ("…", "...")]:
+        text = text.replace(fancy, plain)
+    return re.sub(r"  +", " ", text)
+
+
 def _parse(raw: str) -> CallExtraction:
     text = raw.strip()
     if text.startswith("```"):
         text = text.strip("`").removeprefix("json").strip()
-    return CallExtraction.model_validate(json.loads(text))
+    return CallExtraction.model_validate(json.loads(plain_punctuation(text)))
 
 
 def extract(call_id: str, transcript: str, model=None) -> CallExtraction:
