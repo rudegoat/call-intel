@@ -13,14 +13,21 @@ Deal intelligence dies in call recordings. Reps forget to log MEDDPICC, managers
 ## How it works
 
 ```mermaid
-flowchart LR
-    A[Call transcript\nGong-shaped loader] --> B[Claude extraction\nstrict JSON schema]
-    B --> V{Pydantic\nvalidation}
-    V -->|invalid| R[Retry with the\nvalidation error fed back]
-    R --> B
-    V -->|valid| C[MEDDPICC + competitors\n+ objections + next steps]
-    C --> D[HubSpot deal upsert\ncustom props or description]
-    C --> E[Slack deal digest]
+flowchart TD
+    A["Transcript loader<br/>file fixtures now, Gong adapter in production"] --> LLM["Claude extraction<br/>strict JSON schema"]
+    LLM --> V{"Schema validation"}
+    V -->|invalid| RETRY["Feed the validation error back<br/>max 3 attempts"]
+    RETRY --> LLM
+    V -->|valid| EX["MEDDPICC with quote + confidence,<br/>budget, timeline, objections, next steps"]
+
+    EX --> PRIOR{"Follow-up call in a thread?"}
+    PRIOR -->|yes| DIFF["Diff against the previous call<br/>coverage, objections, competitors"]
+    PRIOR -->|no| DEAL
+    DIFF --> DEAL
+
+    DEAL["Upsert deal<br/>stage only ever advances"] --> ASSOC["Associate company + contacts"]
+    ASSOC --> ACT["Log the call as a CRM activity"]
+    ACT --> SLACK["Slack digest<br/>including what changed since last call"]
 ```
 
 Design decisions that matter:
@@ -69,6 +76,24 @@ python -m app.main         # web demo dashboard (gated by WEBHOOK_SECRET)
 ```
 
 Extraction cost: ~$0.01/call on Haiku.
+
+## Tools and APIs used
+
+| Layer | What |
+|---|---|
+| LLM | Anthropic Claude API (Messages) — `claude-haiku-4-5` by default, model configurable |
+| Schema enforcement | pydantic — the model's JSON is validated, and validation errors are fed back for a retry |
+| CRM | HubSpot CRM API v3 and v4 — deals, property definitions, associations, logged call activities |
+| Messaging | Slack Incoming Webhooks (Block Kit) |
+| Transcript source | File-based loader over committed fixtures; a Gong loader implements the same interface |
+| Key libraries | httpx, pydantic, python-dotenv |
+| Language / runtime | Python 3.11+, FastAPI, Uvicorn |
+| Hosting | Vercel serverless functions |
+| CI | GitHub Actions (tests on push, scheduled health check) |
+| Testing | pytest — full suite runs offline with no API keys |
+
+Extraction cost is about $0.01 per call on Haiku. Mock mode replays committed
+extractions, so tests and CI cost nothing.
 
 ## License
 
