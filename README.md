@@ -14,7 +14,7 @@ Deal intelligence dies in call recordings. Reps forget to log MEDDPICC, managers
 
 ```mermaid
 flowchart TD
-    A["Transcript loader<br/>file fixtures now, Gong adapter in production"] --> LLM["Claude extraction<br/>strict JSON schema"]
+    A["Transcript loader<br/>synthetic fixtures in this demo; a Gong adapter uses the same interface"] --> LLM["Claude extraction<br/>strict JSON schema"]
     LLM --> V{"Schema validation"}
     V -->|invalid| RETRY["Feed the validation error back<br/>max 3 attempts"]
     RETRY --> LLM
@@ -40,7 +40,7 @@ Design decisions that matter:
 
 - **Evidence or it didn't happen.** Every MEDDPICC element carries a verbatim quote and a confidence score; elements not discussed stay empty. There's a test asserting the extractor keeps a deliberately vague discovery call sparse — *not inventing coverage is the hard part of LLM extraction*.
 - **Schema is enforced, not hoped for.** Output is validated with Pydantic; malformed output retries with the validation error fed back (tested with a flaky fake model). Free-text drift (e.g. `"Cautiously Optimistic"` sentiment) is normalized or rejected.
-- **Honest data provenance.** Transcripts are committed synthetic fixtures — invented companies, generated to contain known signals so extraction quality is testable against ground truth ([gen_transcripts.py](gen_transcripts.py)). A production `GongLoader` plugs into the same 4-field interface ([app/loader.py](app/loader.py)).
+- **Honest data provenance.** Transcripts are committed synthetic fixtures — invented companies, generated to contain known signals so extraction quality is testable against ground truth ([gen_transcripts.py](gen_transcripts.py)). The deployed app is a live demo instance on that demo data, calling the real extraction and CRM APIs. A `GongLoader` would plug into the same 4-field interface ([app/loader.py](app/loader.py)).
 - **Graceful permission degradation.** With schema scopes, extractions land in custom deal properties; without, the bot writes a structured description block instead of failing.
 
 ## Observed metrics
@@ -69,6 +69,8 @@ MOCK=true python -m app.runner call-01 --no-writeback
 
 ## Real mode
 
+Live API keys, still the synthetic transcripts — not a customer deployment.
+
 ```bash
 cp .env.example .env       # Anthropic + HubSpot keys
 python -m app.runner       # process all calls: extract -> deal -> digest
@@ -88,7 +90,8 @@ Extraction cost: ~$0.01/call on Haiku.
 | Transcript source | File-based loader over committed fixtures; a Gong loader implements the same interface |
 | Key libraries | httpx, pydantic, python-dotenv |
 | Language / runtime | Python 3.11+, FastAPI, Uvicorn |
-| Hosting | Vercel serverless functions |
+| Hosting | Vercel serverless functions — live demo instance on demo data |
+| API docs | Swagger, ReDoc, and `/openapi.json` stay off unless `ENABLE_API_DOCS` is set |
 | CI | GitHub Actions (tests on push, scheduled health check) |
 | Testing | pytest — full suite runs offline with no API keys |
 

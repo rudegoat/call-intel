@@ -1,7 +1,7 @@
 """Transcript loaders behind an adapter interface.
 
 Ships with FileLoader over committed fixtures (invented companies/people,
-written to be Gong-shaped). A production GongLoader plugs in here:
+written to be Gong-shaped). A GongLoader for live recordings plugs in here:
 GET /v2/calls (list) + /v2/calls/transcript (content) with Basic auth --
 same {call_id, company, stage, transcript} contract, nothing else changes.
 """

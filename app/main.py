@@ -2,7 +2,7 @@
 import logging
 
 from fastapi import FastAPI, Header, HTTPException, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 
 from app import config
 from app.loader import FileLoader
@@ -21,8 +21,27 @@ def _gate(request: Request, secret: str) -> None:
         raise HTTPException(status_code=429, detail=str(limited),
                             headers={"Retry-After": str(limited.retry_after)})
 
+def _prefers_html(request: Request) -> bool:
+    """Browser navigation asks for text/html. API clients stay on JSON."""
+    accept = request.headers.get("accept", "")
+    for part in accept.split(","):
+        media = part.split(";", 1)[0].strip().lower()
+        if media == "text/html":
+            return True
+        if media == "application/json":
+            return False
+    return False
+
+
 logging.basicConfig(level=logging.INFO)
-app = FastAPI(title="call-intel", version="1.0.0")
+_docs_on = config.ENABLE_API_DOCS
+app = FastAPI(
+    title="call-intel",
+    version="1.0.0",
+    docs_url="/docs" if _docs_on else None,
+    redoc_url="/redoc" if _docs_on else None,
+    openapi_url="/openapi.json" if _docs_on else None,
+)
 
 
 @app.get("/health")
@@ -73,7 +92,7 @@ def process_thread_endpoint(payload: dict, request: Request,
 
 
 PAGE = """<!doctype html>
-<html><head><title>Call Intel — live demo</title>
+<html><head><title>Call Intel — live demo on demo data</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
  :root{--ink:#16232e;--mut:#5c6b78;--line:#dde4ea;--brand:#1f4e5f;--bad:#b3392e;--ok:#1a7f4e}
@@ -89,11 +108,15 @@ PAGE = """<!doctype html>
  button:disabled{opacity:.5;cursor:wait}
  button.ghost{background:#eaf1f4;color:var(--brand)}
 
- /* accordion: each call opens to reveal the raw transcript */
+ /* accordion: each call opens to reveal the raw transcript.
+    Flex lives on an inner span, not on summary itself: display:flex on
+    summary drops its button role, and a flex gap is not a text space, so
+    "Fernworks" + "discovery" never read as "Fernworks discovery". */
  .acc{border:1px solid var(--line);border-radius:10px;margin:.5rem 0;overflow:hidden}
- .acc>summary{list-style:none;cursor:pointer;padding:.8rem 1rem;display:flex;
-              align-items:center;gap:.6rem;background:#fbfcfd}
+ .acc>summary{list-style:none;cursor:pointer;background:#fbfcfd}
  .acc>summary::-webkit-details-marker{display:none}
+ .acc>summary::marker{content:none}
+ .acc .sum{display:flex;align-items:center;gap:.6rem;padding:.8rem 1rem}
  .acc[open]>summary{border-bottom:1px solid var(--line)}
  .caret{color:var(--mut);font-size:.8rem;transition:transform .15s}
  .acc[open] .caret{transform:rotate(90deg)}
@@ -136,15 +159,36 @@ PAGE = """<!doctype html>
  .tag.py{background:#eef5ee;border-color:#d3e6d3;color:#2c6b3f}
  .stack .note{font-size:.78rem;color:var(--mut);margin:.7rem 0 0;line-height:1.5}
  .stack a{color:var(--brand)}
+
+ .outcome{width:100%;max-width:880px;margin:0;font-size:1.05rem;font-weight:600;
+          line-height:1.45}
+ .keycard{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem .75rem}
+ .keycard input{flex:1 1 12rem;min-width:0;padding:.5rem .7rem;border:1px solid var(--line);
+                border-radius:8px;font:inherit;font-size:.88rem;color:var(--ink);background:#fff}
+ .state{font-size:.75rem;font-weight:700;border-radius:99px;padding:.25rem .6rem;
+        border:1px solid transparent}
+ .state.locked{background:#fff6e5;color:#6b4e00;border-color:#f0c775}
+ .state.unlocked{background:#e7f5ed;color:var(--ok);border-color:#b7e4c7}
+ .keycard a,.err a{color:var(--brand)}
+ .keycard.attention{border-color:#e0b15a;box-shadow:0 0 0 3px rgba(240,199,117,.5)}
 </style></head><body>
+<p class="outcome">Turns sales-call transcripts into evidence-backed MEDDPICC in the CRM: on this demo's 9 calls across 6 accounts, substantive calls fill 8/8 elements with a verbatim quote, and BrightLoop moves from 4/8 to 7/8.</p>
+<div class="card keycard" id="keycard" data-state="locked">
+ <span class="state locked" id="keystate">Locked</span>
+ <input id="keyfield" type="password" autocomplete="off" spellcheck="false"
+        placeholder="Demo access key" aria-label="Demo access key">
+ <button type="button" id="keysave">Save</button>
+ <span class="hint">No key? Request access: <a href="mailto:surajsantlaniwork@gmail.com">surajsantlaniwork@gmail.com</a></span>
+</div>
 <div class="card">
  <h1>Call Intelligence</h1>
- <p class="sub">Open a call to read the actual transcript, then extract it. The
+ <p class="sub">Open a call to read the transcript, then extract it. The
  pipeline pulls MEDDPICC with a <b>verbatim quote and confidence for every element</b>,
  plus budget, timeline, competitors, objections and next steps, writes it to the CRM deal
  and posts a Slack digest.<br>
- Transcripts are Gong-shaped synthetic fixtures (all companies invented) so extraction
- quality can be tested against known signals; a Gong loader plugs into the same interface.</p>
+ This is a live demo instance on synthetic transcripts and demo data, calling the real
+ extraction, HubSpot, and Slack APIs. Fixtures are Gong-shaped (all companies invented)
+ so extraction quality can be tested against known signals; a Gong loader would use the same interface.</p>
  <div id="calls"></div>
 </div>
 
@@ -168,28 +212,43 @@ PAGE = """<!doctype html>
 /* Access key handling.
    Accept ?key=... once, remember it in localStorage, then strip it from the
    URL so a live access key never sits in the address bar during a screen
-   share. Every later visit reads it from storage, so refreshing or typing
-   the bare domain keeps working. */
+   share. The field above saves the same localStorage entry. */
 const KEY_STORE='gtm_demo_key';
 (function(){
   const p=new URLSearchParams(location.search).get('key');
-  if(p){localStorage.setItem(KEY_STORE,p);history.replaceState({},'',location.pathname);}
+  if(p&&p.trim()){localStorage.setItem(KEY_STORE,p.trim());history.replaceState({},'',location.pathname);}
 })();
-function demoKey(){return localStorage.getItem(KEY_STORE)||'';}
-function promptForKey(){
-  const k=prompt('Demo access key (stored in this browser only):','');
-  if(k){localStorage.setItem(KEY_STORE,k.trim());location.reload();}
+function demoKey(){return (localStorage.getItem(KEY_STORE)||'').trim();}
+function renderKeyState(){
+  const on=!!demoKey();
+  const state=document.getElementById('keystate');
+  const card=document.getElementById('keycard');
+  state.textContent=on?'Unlocked':'Locked';
+  state.className='state '+(on?'unlocked':'locked');
+  card.dataset.state=on?'unlocked':'locked';
 }
-function keyBanner(){
-  if(demoKey())return;
-  const b=document.createElement('div');
-  b.style.cssText='background:#fff6e5;border:1px solid #f0c775;border-radius:10px;'+
-    'padding:.9rem 1.1rem;max-width:880px;width:100%;font-size:.88rem;color:#6b4e00';
-  b.innerHTML='This demo is access-key gated so strangers cannot spend its vendor credits. '+
-    '<button style="margin-left:.6rem" onclick="promptForKey()">Enter key</button>';
-  document.body.insertBefore(b,document.body.firstChild);
+function saveKey(){
+  const input=document.getElementById('keyfield');
+  const value=input.value.trim();
+  if(!value){input.focus();return;}
+  localStorage.setItem(KEY_STORE,value);
+  input.value='';
+  input.placeholder='Saved in this browser';
+  document.getElementById('keycard').classList.remove('attention');
+  renderKeyState();
 }
-document.addEventListener('DOMContentLoaded',keyBanner);
+document.getElementById('keysave').addEventListener('click',saveKey);
+document.getElementById('keyfield').addEventListener('keydown',function(e){
+  if(e.key==='Enter'){e.preventDefault();saveKey();}
+});
+if(demoKey()) document.getElementById('keyfield').placeholder='Saved in this browser';
+renderKeyState();
+function authRejected(){
+  const card=document.getElementById('keycard');
+  if(card) card.classList.add('attention');
+  return '<p class="err">That access key was not accepted. Enter it in the '+
+    '<a href="#keycard">access key field at the top</a> and press Save, then try again.</p>';
+}
 
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
@@ -208,10 +267,12 @@ async function loadCalls(){
   const d=document.createElement('details');
   d.className='acc';
   d.innerHTML=
-   '<summary><span class="caret">&#9654;</span>'+
-   '<span class="who">'+esc(c.company)+'</span>'+
-   '<span class="chip">'+esc(c.stage)+'</span>'+
-   '<span class="meta">'+esc(c.title)+'</span></summary>'+
+   '<summary><span class="sum">'+
+   '<span class="caret">&#9654;</span> '+
+   '<span class="who">'+esc(c.company)+'</span> '+
+   '<span class="chip">'+esc(c.stage)+'</span> '+
+   '<span class="meta">'+esc(c.title)+'</span>'+
+   '</span></summary>'+
    '<div class="body">'+
      '<div class="transcript" id="t-'+c.call_id+'">loading transcript…</div>'+
      '<div class="actions">'+
@@ -224,10 +285,16 @@ async function loadCalls(){
     if(!d.open) return;
     const pane=document.getElementById('t-'+c.call_id);
     if(pane.dataset.loaded) return;
-    const t=await (await fetch('/transcript/'+c.call_id)).json();
-    pane.textContent=t.transcript;
-    pane.dataset.loaded='1';
-  },{once:false});
+    try{
+      const res=await fetch('/transcript/'+encodeURIComponent(c.call_id));
+      if(!res.ok) throw new Error('transcript');
+      const t=await res.json();
+      pane.textContent=t.transcript||'';
+      pane.dataset.loaded='1';
+    }catch(err){
+      pane.textContent='Could not load this transcript. Close the call and open it again.';
+    }
+  });
   host.appendChild(d);
  }
 }
@@ -243,8 +310,8 @@ async function extract(id,btn){
     body:JSON.stringify({call_id:id})});
   const d=await res.json();
   if(!res.ok){
-    out.innerHTML='<div class="out"><p class="err">'+(res.status===401
-      ?'Access key missing or invalid.':esc(JSON.stringify(d.detail)))+'</p></div>';
+    out.innerHTML='<div class="out">'+(res.status===401
+      ?authRejected():'<p class="err">'+esc(JSON.stringify(d.detail))+'</p>')+'</div>';
   }else{
     const e=d.extraction;
     const conf=Object.keys(e.meddpicc).filter(k=>e.meddpicc[k].value&&
@@ -294,8 +361,8 @@ async function goThread(id,btn){
    headers:{'Content-Type':'application/json','X-Webhook-Secret':demoKey()},
    body:JSON.stringify({thread:id})});
   const d=await res.json();
-  if(!res.ok){out.innerHTML='<p class="err">'+(res.status===401
-    ?'Access key missing or invalid.':esc(JSON.stringify(d.detail)))+'</p>';return;}
+  if(!res.ok){out.innerHTML=res.status===401
+    ?authRejected():'<p class="err">'+esc(JSON.stringify(d.detail))+'</p>';return;}
   let html='<h1>'+esc(d.company)+' — deal timeline</h1>';
   d.calls.forEach(function(c,i){
    const e=c.extraction;
@@ -317,7 +384,7 @@ async function goThread(id,btn){
   });
   out.innerHTML=html;
  }catch(e){out.innerHTML='<p class="err">'+esc(e)+'</p>';}
- btn.disabled=false;btn.textContent='Process thread';
+ finally{btn.disabled=false;btn.textContent='Process thread';}
 }
 
 loadCalls();loadThreads();
@@ -328,6 +395,34 @@ loadCalls();loadThreads();
 @app.get("/", response_class=HTMLResponse)
 def page():
     return PAGE
+
+
+NOT_FOUND_PAGE = """<!doctype html>
+<html><head><title>Page not found — Call Intel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+ body{font-family:system-ui,sans-serif;background:#f2f5f7;color:#16232e;margin:0;
+      padding:2.5rem 1rem;display:flex;justify-content:center}
+ .card{background:#fff;border:1px solid #dde4ea;border-radius:12px;
+       box-shadow:0 2px 10px rgba(22,35,46,.06);padding:1.75rem;width:100%;max-width:880px}
+ h1{font-size:1.25rem;margin:0 0 .25rem}
+ .sub{color:#5c6b78;font-size:.85rem;margin:0 0 1rem;line-height:1.5}
+ a{color:#1f4e5f;font-weight:600}
+</style></head><body>
+<div class="card">
+ <h1>This page isn't part of the demo</h1>
+ <p class="sub">That address doesn't match a page here. The call list, transcripts, and deal threads are on the home page.</p>
+ <p><a href="/">Back to Call Intelligence</a></p>
+</div>
+</body></html>"""
+
+
+@app.get("/{full_path:path}", include_in_schema=False)
+def unknown_page(request: Request, full_path: str):
+    """HTML for a browser that typed a bad address; JSON for API clients."""
+    if _prefers_html(request):
+        return HTMLResponse(NOT_FOUND_PAGE, status_code=404)
+    return JSONResponse({"detail": "Not Found"}, status_code=404)
 
 
 if __name__ == "__main__":
