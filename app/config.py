@@ -16,5 +16,7 @@ MODEL = os.getenv("MODEL", "claude-haiku-4-5-20251001")
 HUBSPOT_TOKEN = os.getenv("HUBSPOT_TOKEN", "")
 SLACK_WEBHOOK_URL = os.getenv("SLACK_WEBHOOK_URL", "")
 WEBHOOK_SECRET = os.getenv("WEBHOOK_SECRET", "")
+# Swagger, ReDoc, and openapi.json stay off unless this is set.
+ENABLE_API_DOCS = os.getenv("ENABLE_API_DOCS", "").strip().lower() in {"1", "true", "yes"}
 HUBSPOT_BASE_URL = os.getenv("HUBSPOT_BASE_URL", "https://api.hubapi.com")
 HTTP_TIMEOUT = float(os.getenv("HTTP_TIMEOUT", "60"))
