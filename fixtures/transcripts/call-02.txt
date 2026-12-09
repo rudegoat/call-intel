@@ -1,12 +1,12 @@
 Alex Chen (AE, Vantage): Hey Jide, thanks so much for making time. I know Tuesday afternoons are usually pretty chaotic on your end.
 
-Jide Okafor (Marketing Manager, Quartzlane): No, no, appreciate you working around our schedule. We've got Sarah joining us in a second—she's our Head of Growth. She was actually the one pushing me to set this up after your email about the Shopify stuff.
+Jide Okafor (Marketing Manager, Kiteharbor): No, no, appreciate you working around our schedule. We've got Sarah joining us in a second—she's our Head of Growth. She was actually the one pushing me to set this up after your email about the Shopify stuff.
 
 Alex Chen: Perfect, I'm glad that resonated. How's—how's the team doing over there? I saw you guys just launched that new product line last month.
 
 Jide Okafor: Yeah, yeah, we did. It's been great, honestly, but it's also shown us some gaps in how we're actually tracking everything. Sarah will probably talk more about that.
 
-Sarah Mitchell (Head of Growth, Quartzlane): Sorry, am I late? I was just wrapping up a call.
+Sarah Mitchell (Head of Growth, Kiteharbor): Sorry, am I late? I was just wrapping up a call.
 
 Alex Chen: No, no, you're right on time. I was just asking Jide about the new launch. How are things looking on the growth side?
 
@@ -18,7 +18,7 @@ Alex Chen: Four hours a week?
 
 Jide Okafor: Easy. And half the time, it's not even up to date because Shopify data lags, or I'm waiting on someone from the dev team to export something.
 
-Sarah Mitchell: And because we're on Shopify, our backend is there, but our marketing's all over the place. So when we want to see, like, actual ROI on a campaign, we're manually matching IDs. It's ridiculous. We talked to PulseStack about it, and honestly, their onboarding timeline was... it was like three weeks just to get a proof of concept running.
+Sarah Mitchell: And because we're on Shopify, our backend is there, but our marketing's all over the place. So when we want to see, like, actual ROI on a campaign, we're manually matching IDs. It's ridiculous. We talked to Brindle about it, and honestly, their onboarding timeline was... it was like three weeks just to get a proof of concept running.
 
 Alex Chen: Yeah, I hear that a lot with them. So if I'm understanding right, it sounds like speed to get insights is actually pretty important for you guys right now.
 
@@ -34,7 +34,7 @@ Sarah Mitchell: Yeah, that's exactly right.
 
 Alex Chen: Okay, awesome. So with Vantage, we actually have a pre-built Shopify connector that's... well, it's been live for about eighteen months now. So you're not waiting on custom development or anything. Most customers are pulling clean data within forty-eight hours of connecting their store.
 
-Jide Okafor: Okay, that's different than what we heard from PulseStack.
+Jide Okafor: Okay, that's different than what we heard from Brindle.
 
 Alex Chen: Yeah, it's the biggest differentiator we have, honestly. And then from a reporting perspective, you'd be able to build custom dashboards that pull from Shopify, Klaviyo, your analytics tools, all of it, in real time. So that four-hour weekly pull? I'd guess we get you down to maybe thirty minutes.
 

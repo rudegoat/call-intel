@@ -53,9 +53,9 @@
     "confidence": 0.0
   },
   "timeline": {
-    "expected_close_date": "2027-01-15",
+    "expected_close_date": "",
     "quote": "Let me just throw a calendar invite on your calendar for, uh, let's say mid-January? We can touch base then",
-    "confidence": 0.6
+    "confidence": 0.4
   },
   "competitors_mentioned": [],
   "objections": [

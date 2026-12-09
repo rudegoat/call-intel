@@ -4,7 +4,7 @@
 
 Sales call transcripts → schema-enforced MEDDPICC extraction with verbatim evidence and confidence scores → HubSpot deal writeback (properties, associations, logged call activity) + Slack digest with what changed since the last call.
 
-> 🌐 **Live demo:** [call-intel-mu.vercel.app](https://call-intel-mu.vercel.app) · 🎥 **Demo video:** _Loom coming soon_
+> **Live demo:** [call-intel-mu.vercel.app](https://call-intel-mu.vercel.app) · **Demo video:** add `static/walkthrough.mp4` (served at `/walkthrough.mp4`) when it exists.
 
 ## The problem
 
@@ -25,7 +25,7 @@ flowchart TD
     PRIOR -->|no| DEAL
     DIFF --> DEAL
 
-    DEAL["Upsert deal<br/>stage only ever advances"] --> ASSOC["Associate company + contacts"]
+    DEAL["Upsert deal, only if ENABLE_WRITES<br/>stage only ever advances"] --> ASSOC["Associate company + contacts"]
     ASSOC --> ACT["Log the call as a CRM activity"]
     ACT --> SLACK["Slack digest<br/>including what changed since last call"]
 ```
@@ -40,7 +40,7 @@ Design decisions that matter:
 
 - **Evidence or it didn't happen.** Every MEDDPICC element carries a verbatim quote and a confidence score; elements not discussed stay empty. There's a test asserting the extractor keeps a deliberately vague discovery call sparse — *not inventing coverage is the hard part of LLM extraction*.
 - **Schema is enforced, not hoped for.** Output is validated with Pydantic; malformed output retries with the validation error fed back (tested with a flaky fake model). Free-text drift (e.g. `"Cautiously Optimistic"` sentiment) is normalized or rejected.
-- **Honest data provenance.** Transcripts are committed synthetic fixtures — invented companies, generated to contain known signals so extraction quality is testable against ground truth ([gen_transcripts.py](gen_transcripts.py)). The deployed app is a live demo instance on that demo data, calling the real extraction and CRM APIs. A `GongLoader` would plug into the same 4-field interface ([app/loader.py](app/loader.py)).
+- **Honest data provenance.** Transcripts are committed synthetic fixtures, generated to contain known signals so extraction quality can be checked against the text ([gen_transcripts.py](gen_transcripts.py)). Names that collided with real companies were renamed. The page labels the corpus as fictional. See [ACCURACY.md](ACCURACY.md). A `GongLoader` would plug into the same 4-field interface ([app/loader.py](app/loader.py)). HubSpot and Slack run only when `ENABLE_WRITES=true`; otherwise a live run reports what it would write.
 - **Graceful permission degradation.** With schema scopes, extractions land in custom deal properties; without, the bot writes a structured description block instead of failing.
 
 ## Observed metrics
@@ -50,12 +50,13 @@ Design decisions that matter:
 | Calls in the fixture corpus | 9 across 6 accounts, 3 of them multi-call threads |
 | Fields written per deal | 8 MEDDPICC elements + coverage score, sentiment, competitors, risks, amount, close date |
 | CRM objects touched | deal, company association, contact associations, logged call activity |
-| MEDDPICC elements filled with a verbatim quote | 8/8 on substantive calls |
-| Deliberately vague discovery call | stays sparse — the extractor does not invent coverage (asserted in tests) |
-| Deal progression measured across a thread | BrightLoop 4/8 → 7/8 confirmed, economic buyer newly named |
+| Calls confirming all 8 MEDDPICC elements | 4 of 9, at confidence >= 0.8 |
+| Deliberately vague discovery call | Fernworks fills 5 of 8 and leaves the rest empty (asserted in tests) |
+| Deal progression measured across a thread | Lumenfield 5/8 → 8/8 confirmed, economic buyer newly named |
 | Schema-invalid model output | retried with the validation error fed back, max 3 attempts |
 | Extraction cost | ~$0.01 per call on Haiku |
-| Rate limiting | 10 requests/min and 200/day per caller, 429 with Retry-After |
+| Rate limiting | 5 live runs per IP per hour and 40 per day across everyone, 429 with Retry-After |
+| External writes | off unless `ENABLE_WRITES=true` |
 
 ## Quickstart (mock mode — zero keys)
 
@@ -73,9 +74,12 @@ Live API keys, still the synthetic transcripts — not a customer deployment.
 
 ```bash
 cp .env.example .env       # Anthropic + HubSpot keys
-python -m app.runner       # process all calls: extract -> deal -> digest
-python -m app.main         # web demo dashboard (gated by WEBHOOK_SECRET)
+python -m app.runner       # extract only; HubSpot and Slack stay off
+ENABLE_WRITES=true python -m app.runner   # also write the deal and post the digest
+python -m app.main         # web demo (live runs gated by WEBHOOK_SECRET)
 ```
+
+Live runs are rate limited. Without `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`, the counters are in memory on each serverless instance, so the real ceiling is the limit times the number of warm instances. With those variables set, instances share one counter. See [app/ratelimit.py](app/ratelimit.py).
 
 Extraction cost: ~$0.01/call on Haiku.
 
@@ -92,6 +96,8 @@ Extraction cost: ~$0.01/call on Haiku.
 | Language / runtime | Python 3.11+, FastAPI, Uvicorn |
 | Hosting | Vercel serverless functions — live demo instance on demo data |
 | API docs | Swagger, ReDoc, and `/openapi.json` stay off unless `ENABLE_API_DOCS` is set |
+| Writes | HubSpot and Slack stay off unless `ENABLE_WRITES` is set |
+| Walkthrough | commit `static/walkthrough.mp4` (optional poster `static/walkthrough.jpg`); the page serves them at `/walkthrough.mp4` and `/walkthrough.jpg` and hides the section until the file is there |
 | CI | GitHub Actions (tests on push, scheduled health check) |
 | Testing | pytest — full suite runs offline with no API keys |
 

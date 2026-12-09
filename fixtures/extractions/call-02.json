@@ -1,8 +1,8 @@
 {
-  "company": "Quartzlane",
+  "company": "Kiteharbor",
   "call_stage": "demo",
   "sentiment": "positive",
-  "summary": "Initial discovery call with Quartzlane's marketing and growth leadership. Prospect is experiencing manual reporting inefficiencies (4 hours/week) across fragmented data sources (Shopify, Google Analytics, Klaviyo, spreadsheets). Critical need: Shopify integration with fast time-to-value within 6 weeks for CFO visibility before end of Q3. Competitor PulseStack evaluated but rejected due to 3-week onboarding timeline. Alex demonstrated Vantage's 48-hour implementation advantage and real-time dashboard capabilities. Prospect receptive; next step is pilot scope document by Friday for CFO approval.",
+  "summary": "Demo call with Kiteharbor's marketing and growth leadership. Prospect is experiencing manual reporting inefficiencies (4 hours/week) across fragmented data sources (Shopify, Google Analytics, Klaviyo, spreadsheets). Critical need: Shopify integration with fast time-to-value within 6 weeks for CFO visibility before end of Q3. Brindle came up; their proof of concept would take about three weeks. Alex demonstrated Vantage's 48-hour implementation advantage and real-time dashboard capabilities. Prospect receptive; next step is pilot scope document by Friday for CFO approval.",
   "meddpicc": {
     "metrics": {
       "value": "4 hours per week spent on manual reporting; need to reduce reporting time and improve data visibility",
@@ -10,59 +10,59 @@
       "confidence": 0.95
     },
     "economic_buyer": {
-      "value": "Marcus, CFO at Quartzlane - has authority over visibility requirements and budget approval",
+      "value": "Marcus, CFO at Kiteharbor - has authority over visibility requirements and budget approval",
       "quote": "Marcus wants us to have better visibility before the end of Q3. That's like, six weeks out now.",
       "confidence": 0.9
     },
     "decision_criteria": {
       "value": "Shopify integration mandatory; speed-to-value critical; must resolve within 6 weeks; ability to track ROI across campaigns; real-time reporting capability",
-      "quote": "it has to integrate with Shopify day one. That's non-negotiable for us. Super important. Marcus wants us to have better visibility before the end of Q3.",
+      "quote": "But it has to integrate with Shopify day one. That's non-negotiable for us.",
       "confidence": 0.95
     },
     "decision_process": {
       "value": "Pilot scope document will be reviewed by Sarah and Jide, then shared with Marcus (CFO) for sign-off before proceeding",
-      "quote": "we can loop Marcus in and go from there. You two can look at it, maybe add some comments, and then either Friday or early next week, we can loop Marcus in",
+      "quote": "You two can look at it, maybe add some comments, and then either Friday or early next week, we can loop Marcus in",
       "confidence": 0.9
     },
     "paper_process": {
       "value": "Pilot scope document to be created by vendor, reviewed by Jide and Sarah, then presented to CFO Marcus for approval",
-      "quote": "let me show you actually what this looks like. So I'll share my screen here real quick. The next logical step would be for us to put together a quick pilot scope document.",
+      "quote": "The next logical step would be for us to put together a quick pilot scope document.",
       "confidence": 0.85
     },
     "identify_pain": {
       "value": "Manual data consolidation across multiple tools; 4-hour weekly reporting overhead; stale data due to Shopify lag; manual ID matching for ROI calculations; lack of centralized visibility for CFO board meetings",
-      "quote": "we're drowning in tools. Like, we're doing a lot of manual work. Spreadsheets, Google Analytics, Shopify, Klaviyo. And every week, I'm like, manually pulling reports to give to our CFO, Marcus, for our board meetings. It's taking me four hours minimum. And because we're on Shopify, our backend is there, but our marketing's all over the place. So when we want to see, like, actual ROI on a campaign, we're manually matching IDs.",
+      "quote": "And every week, I'm like, manually pulling reports to give to our CFO, Marcus, for our board meetings.",
       "confidence": 0.95
     },
     "champion": {
       "value": "Sarah Mitchell, Head of Growth - driving evaluation and internal advocacy; Jide Okafor, Marketing Manager - day-to-day user",
-      "quote": "She was actually the one pushing me to set this up after your email about the Shopify stuff. And we're evaluating whether we even stay with spreadsheets and just get better at managing them, or we actually invest in something more robust.",
+      "quote": "She was actually the one pushing me to set this up after your email about the Shopify stuff.",
       "confidence": 0.9
     },
     "competition": {
-      "value": "PulseStack evaluated but rejected; internally considering staying with spreadsheets with improved management",
-      "quote": "We talked to PulseStack about it, and honestly, their onboarding timeline was... it was like three weeks just to get a proof of concept running. And we're evaluating whether we even stay with spreadsheets and just get better at managing them, or we actually invest in something more robust.",
+      "value": "Brindle was discussed; a proof of concept would take about three weeks. Spreadsheets are the other option on the table.",
+      "quote": "We talked to Brindle about it, and honestly, their onboarding timeline was... it was like three weeks just to get a proof of concept running.",
       "confidence": 0.95
     }
   },
   "deal_value": {
-    "amount": 22500.0,
+    "amount": null,
     "currency": "USD",
-    "basis": "Annual subscription for organization size and usage level",
+    "basis": "Spoken annual range of 18000 to 25000, not a single price",
     "quote": "we'd probably be looking at somewhere in the eighteen to twenty-five thousand range annually, depending on how many dashboards you want and if you need certain premium features.",
-    "confidence": 0.65
+    "confidence": 0.5
   },
   "timeline": {
-    "expected_close_date": "2026-09-13",
+    "expected_close_date": "",
     "quote": "Marcus wants us to have better visibility before the end of Q3. That's like, six weeks out now.",
-    "confidence": 0.7
+    "confidence": 0.4
   },
   "competitors_mentioned": [
-    "PulseStack"
+    "Brindle"
   ],
   "objections": [
     {
-      "objection": "Onboarding timeline concern - competitor PulseStack required 3 weeks for proof of concept",
+      "objection": "Onboarding timeline concern - competitor Brindle required 3 weeks for proof of concept",
       "handled": true,
       "response_summary": "Alex differentiated Vantage with pre-built Shopify connector live for 18 months, enabling 48-hour data pull with dedicated onboarding specialist handling technical work"
     },
@@ -80,12 +80,12 @@
     },
     {
       "step": "Review pilot scope document and add comments",
-      "owner": "Jide Okafor, Sarah Mitchell (Quartzlane)",
+      "owner": "Jide Okafor, Sarah Mitchell (Kiteharbor)",
       "due": "2026-08-06"
     },
     {
       "step": "Present pilot scope to Marcus (CFO) for sign-off",
-      "owner": "Jide Okafor, Sarah Mitchell (Quartzlane)",
+      "owner": "Jide Okafor, Sarah Mitchell (Kiteharbor)",
       "due": "2026-08-08"
     }
   ],

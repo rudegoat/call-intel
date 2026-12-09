@@ -2,7 +2,7 @@
   "company": "Holloway Logistics",
   "call_stage": "negotiation",
   "sentiment": "mixed",
-  "summary": "Discovery call with Ops Director Dana Pruitt and Procurement Lead Marcus Webb at Holloway Logistics. Core pain point is real-time visibility and exception alerts for shipment tracking. Vantage platform resonates with ops team but pricing is 20% over budget (145k vs 120k forecasted). Competitor Orbit IQ mentioned at 118k with less granular alerts. Legal and security review process required (2 weeks). Steering committee gate on 15th is deadline for approval. Rep offered to explore pricing flexibility (potentially 135k) and expedite legal process by providing security questionnaire responses and clean MSA draft by end of week.",
+  "summary": "Negotiation call with Ops Director Dana Pruitt and Procurement Lead Marcus Webb at Holloway Logistics. Core pain point is real-time visibility and exception alerts for shipment tracking. Vantage platform resonates with ops team but pricing is 20% over budget (145k vs 120k forecasted). Competitor Orbit IQ mentioned at 118 with less granular alerts. Legal and security review process required (2 weeks). Steering committee gate on 15th is deadline for approval. Rep offered to explore pricing flexibility (potentially 135k) and expedite legal process by providing security questionnaire responses and clean MSA draft by end of week.",
   "meddpicc": {
     "metrics": {
       "value": "Real-time tracking, exception alerts, visibility metrics",
@@ -11,7 +11,7 @@
     },
     "economic_buyer": {
       "value": "CFO controls budget; steering committee must approve vendors over 100k",
-      "quote": "Our CFO is saying the line item comes in about twenty percent over what we budgeted for this initiative. And we have a steering committee meeting on the 15th. That's our go or no-go gate for new vendor relationships over 100k.",
+      "quote": "Our CFO is saying the line item comes in about twenty percent over what we budgeted for this initiative.",
       "confidence": 0.85
     },
     "decision_criteria": {
@@ -21,27 +21,27 @@
     },
     "decision_process": {
       "value": "Legal review (2 weeks), security questionnaire, contract redlines (5-8 material points estimated), steering committee approval gate on 15th",
-      "quote": "We have a steering committee meeting on the 15th. That's our go or no-go gate for new vendor relationships over 100k. If we miss that, we're looking at the following month realistically.",
+      "quote": "And we have a steering committee meeting on the 15th. That's our go or no-go gate for new vendor relationships over 100k.",
       "confidence": 0.9
     },
     "paper_process": {
       "value": "MSA review, security questionnaire, contract redlines expected on security and data handling",
-      "quote": "We've got a two-week legal review process just to look at the MSA. We're also going to need you guys to complete our security questionnaire. That's pretty detailed. And then odds are we're going to have some redlines on the contract itself. I'd estimate maybe five to eight material points. Nothing crazy, but it does extend the timeline.",
+      "quote": "And then odds are we're going to have some redlines on the contract itself.",
       "confidence": 0.85
     },
     "identify_pain": {
       "value": "Lack of real-time exception alerts, manual dashboard checking required, poor visibility into shipment exceptions",
-      "quote": "The real-time tracking and the exception alerts, that's been on our wish list for a while. Their exception alerts are less granular. You can't really... it's more of a dashboard pull situation. You have to be checking it rather than being alerted when something actually goes wrong.",
+      "quote": "The real-time tracking and the exception alerts, that's been on our wish list for a while.",
       "confidence": 0.9
     },
     "champion": {
       "value": "Dana Pruitt, Ops Director, advocating for Vantage internally",
-      "quote": "Yeah, if we can lock down those two things, I'll take it to steering. The value prop is strong. It's just the cost and the legal timeline that are in the way. And that's what made me push for Vantage in the first place.",
+      "quote": "Yeah, if we can lock down those two things, I'll take it to steering.",
       "confidence": 0.9
     },
     "competition": {
-      "value": "Orbit IQ priced at 118k with less granular exception alerts",
-      "quote": "We've actually been looking at Orbit IQ as well. They came in at 118 for a similar feature set. Their exception alerts are less granular.",
+      "value": "Orbit IQ came in at 118 for a similar feature set. Their exception alerts are less granular than what Holloway wants.",
+      "quote": "They came in at 118 for a similar feature set.",
       "confidence": 0.9
     }
   },
@@ -53,9 +53,9 @@
     "confidence": 0.95
   },
   "timeline": {
-    "expected_close_date": "2026-08-15",
+    "expected_close_date": "",
     "quote": "And we have a steering committee meeting on the 15th. That's our go or no-go gate for new vendor relationships over 100k.",
-    "confidence": 0.85
+    "confidence": 0.55
   },
   "competitors_mentioned": [
     "Orbit IQ"
@@ -112,7 +112,7 @@
   "risks": [
     "Missing steering committee gate on 15th pushes decision to September; deal may stall",
     "Legal and security review could surface 5-8 material contract redlines extending timeline",
-    "Orbit IQ's lower price point (118k) may be more palatable to CFO despite inferior visibility features",
+    "Orbit IQ's lower price point (118) may be more palatable to CFO despite inferior visibility features",
     "Pricing concession to 135k may still feel insufficient if gap closure is not perceived as meaningful",
     "Multi-year deal requirement for pricing flexibility may not align with Holloway's procurement flexibility"
   ]

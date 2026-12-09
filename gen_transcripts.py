@@ -11,16 +11,16 @@ import httpx
 from app import config
 
 SCENARIOS = [
-    {"call_id": "call-01", "company": "BrightLoop", "stage": "discovery",
-     "title": "BrightLoop discovery — RevOps pain", "thread": "brightloop", "sequence": 1,
-     "brief": "VP RevOps Maya Torres. Clear pain: 3 disconnected tools, reps waste 6h/week. "
-              "Metrics discussed ($40k/yr tool spend). No budget owner named. Competitor: Meridian CRM. "
+    {"call_id": "call-01", "company": "Lumenfield", "stage": "discovery",
+     "title": "Lumenfield discovery — RevOps pain", "thread": "lumenfield", "sequence": 1,
+     "brief": "VP RevOps Elena Voss. Clear pain: 3 disconnected tools, reps waste 6h/week. "
+              "Metrics discussed ($40k/yr tool spend). No budget owner named. Competitor: Harborbase CRM. "
               "Objection: integration effort, partially handled. Next: demo next Thursday, rep to send security docs."},
-    {"call_id": "call-02", "company": "Quartzlane", "stage": "demo",
-     "title": "Quartzlane demo — marketing automation", "thread": "quartzlane", "sequence": 1,
+    {"call_id": "call-02", "company": "Kiteharbor", "stage": "demo",
+     "title": "Kiteharbor demo — marketing automation", "thread": "kiteharbor", "sequence": 1,
      "brief": "Marketing Manager Jide Okafor plus Head of Growth. Strong champion (Jide). "
               "Economic buyer identified: CFO signs above 20k. Decision criteria: Shopify integration, time-to-launch. "
-              "Competitors: PulseStack and staying with spreadsheets. Positive sentiment. Next: pilot scope doc, both parties, Friday."},
+              "Competitors: Brindle and staying with spreadsheets. Positive sentiment. Next: pilot scope doc, both parties, Friday."},
     {"call_id": "call-03", "company": "Fernworks", "stage": "discovery",
      "title": "Fernworks intro — early stage",
      "brief": "Founder Sam Whitfield. Vague call: exploring, no timeline, no budget, no metrics. "
@@ -34,30 +34,30 @@ SCENARIOS = [
      "title": "Saffron demo — data team eval", "thread": "saffron", "sequence": 1,
      "brief": "Head of Data + analytics engineer. Deep technical eval: decision criteria are API limits, warehouse sync, SSO. "
               "Metrics: reporting latency from 2 days to 2 hours. Economic buyer mentioned indirectly (VP Eng owns budget). "
-              "Objection about SSO on lower tier, handled. Competitor: PulseStack. Positive. Next: technical POC, prospect owns."},
+              "Objection about SSO on lower tier, handled. Competitor: Brindle. Positive. Next: technical POC, prospect owns."},
     {"call_id": "call-06", "company": "Copperfield Retail", "stage": "discovery",
      "title": "Copperfield discovery — churned tool",
-     "brief": "Account exec Omar Reyes churned from Meridian CRM last quarter -- pain: data loss during export. "
+     "brief": "Account exec Omar Reyes churned from Harborbase CRM last quarter -- pain: data loss during export. "
               "Strong urgency: board asks for pipeline visibility by quarter end (timeline = metric). No champion yet beyond Omar. "
               "Risk: burned by previous vendor, trust objection partially handled. Next: reference call with similar retailer, rep owns."},
 
     # --- follow-up calls: same accounts, later in the cycle. These exist so the
     # --- pipeline can show a deal MATURING (MEDDPICC coverage filling in) rather
     # --- than treating every call as an isolated event.
-    {"call_id": "call-07", "company": "BrightLoop", "stage": "demo",
-     "title": "BrightLoop demo — follow-up to discovery",
-     "thread": "brightloop", "sequence": 2, "prior": "call-01",
-     "brief": "Follow-up to the discovery call three weeks later. Maya Torres returns and brings Priya Shah (CFO) -- "
+    {"call_id": "call-07", "company": "Lumenfield", "stage": "demo",
+     "title": "Lumenfield demo — follow-up to discovery",
+     "thread": "lumenfield", "sequence": 2, "prior": "call-01",
+     "brief": "Follow-up to the discovery call three weeks later. Elena Voss returns and brings Priya Raman (CFO) -- "
               "the economic buyer is now explicit and named, with a stated budget ceiling of $60k/yr. Decision process firms up: "
               "security review then a steering meeting on the 20th. The earlier integration objection is now RESOLVED (they saw the "
-              "native connector). New objection: migration timing during their Q4 freeze. Champion Maya is visibly stronger, "
-              "coaching the rep on internal politics. Competitor Meridian still in play but weakening. Positive."},
-    {"call_id": "call-08", "company": "Quartzlane", "stage": "negotiation",
-     "title": "Quartzlane negotiation — follow-up to demo",
-     "thread": "quartzlane", "sequence": 2, "prior": "call-02",
+              "native connector). New objection: migration timing during their Q4 freeze. Champion Elena is visibly stronger, "
+              "coaching the rep on internal politics. Competitor Harborbase still in play but weakening. Positive."},
+    {"call_id": "call-08", "company": "Kiteharbor", "stage": "negotiation",
+     "title": "Kiteharbor negotiation — follow-up to demo",
+     "thread": "kiteharbor", "sequence": 2, "prior": "call-02",
      "brief": "Follow-up to the demo. Jide Okafor plus the CFO. Paper process now fully explicit: MSA redlines, 30-day security "
               "questionnaire, procurement portal onboarding. Metrics sharpened: they quantify 11 hours/week saved across the team. "
-              "Pricing objection is live and UNRESOLVED -- they want 18% off for annual prepay. PulseStack has come back with a "
+              "Pricing objection is live and UNRESOLVED -- they want 18% off for annual prepay. Brindle has come back with a "
               "lower quote, so competitive pressure increased since the demo. Mixed sentiment: strong champion, hard commercials."},
     {"call_id": "call-09", "company": "Saffron Analytics", "stage": "negotiation",
      "title": "Saffron POC review — follow-up to demo",

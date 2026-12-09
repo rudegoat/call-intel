@@ -20,7 +20,7 @@ def test_fixture_extractions_validate_against_schema():
 
 def test_known_signals_were_extracted():
     ex1 = extract("call-01", "")
-    assert any("Meridian" in c for c in ex1.competitors_mentioned)
+    assert any("Harborbase" in c for c in ex1.competitors_mentioned)
     assert ex1.meddpicc.identify_pain.value  # scenario had explicit pain
     ex4 = extract("call-04", "")
     assert ex4.meddpicc.paper_process.value  # negotiation call covered legal/procurement
@@ -31,6 +31,28 @@ def test_sparse_discovery_call_stays_sparse():
     ex3 = extract("call-03", "")  # deliberately vague early-stage call
     covered = sum(1 for _, ev in ex3.meddpicc.model_dump().items() if ev["value"])
     assert covered <= 6  # a good extractor must NOT invent coverage
+
+
+def test_high_confidence_quotes_are_contiguous_transcript_spans():
+    """A quote the model would treat as evidence has to be one span of the call."""
+    import re
+
+    from app.extractor import plain_punctuation
+
+    def norm(text: str) -> str:
+        return re.sub(r"\s+", " ", plain_punctuation(text)).strip().lower()
+
+    for path in sorted(config.EXTRACTIONS_DIR.glob("*.json")):
+        extraction = CallExtraction.model_validate_json(path.read_text(encoding="utf-8"))
+        transcript = norm((config.TRANSCRIPTS_DIR / f"{path.stem}.txt").read_text(encoding="utf-8"))
+        for name, ev in extraction.meddpicc.model_dump().items():
+            if ev["value"] and ev["confidence"] >= 0.7:
+                assert ev["quote"] and norm(ev["quote"]) in transcript, path.name + ":" + name
+        if extraction.deal_value.confidence >= 0.7 and extraction.deal_value.amount:
+            assert norm(extraction.deal_value.quote) in transcript
+        if extraction.timeline.confidence >= 0.7 and extraction.timeline.expected_close_date:
+            assert norm(extraction.timeline.quote) in transcript
+            assert "november" in norm(extraction.timeline.quote)
 
 
 def test_every_covered_element_has_evidence_quote():

@@ -1,22 +1,22 @@
 {
-  "company": "BrightLoop",
+  "company": "Lumenfield",
   "call_stage": "negotiation",
   "sentiment": "positive",
-  "summary": "Second call with BrightLoop (Director of Operations Maya Torres and CFO Priya Shah). Integration concerns from prior call resolved through successful testing of native connector. Budget ceiling set at $60k annually; Vantage mid-tier plan at $54k proposed. Deal advancement constrained by customer's Q4 freeze (Nov-mid Jan); both stakeholders internally approved. Plan: security review and contract in October, implementation in February, steering committee decision Nov 20. Competitor Meridian still being evaluated but customer expresses stronger confidence in Vantage post-integration validation.",
+  "summary": "Second call with Lumenfield (VP RevOps Elena Voss and CFO Priya Raman). Integration concerns from prior call resolved through successful testing of native connector. Budget ceiling set at $60k annually; Vantage mid-tier plan at $54k proposed. Deal advancement constrained by customer's Q4 freeze (Nov-mid Jan); both stakeholders internally approved. Plan: security review and contract in October, implementation in February, steering committee decision Nov 20. Competitor Harborbase still being evaluated but customer expresses stronger confidence in Vantage post-integration validation.",
   "meddpicc": {
     "metrics": {
       "value": "Reporting dashboards, API access, monthly support as success metrics",
-      "quote": "that would give you everything you and Maya outlined before—the reporting dashboards, the API access, the monthly support",
+      "quote": "that would give you everything you and Elena outlined before—the reporting dashboards, the API access, the monthly support",
       "confidence": 0.8
     },
     "economic_buyer": {
-      "value": "Priya Shah, CFO, owns budget and ROI evaluation; Maya Torres, Director of Operations, functional decision-maker",
-      "quote": "Priya, I'm guessing you're looking at this from the budget and ROI angle? Absolutely. We've done some preliminary math.",
+      "value": "Priya Raman, CFO, owns budget and ROI evaluation; Elena Voss, VP RevOps, functional decision-maker",
+      "quote": "Alex, I've got Priya Raman with us today—she's our CFO.",
       "confidence": 0.95
     },
     "decision_criteria": {
       "value": "Integration complexity, pricing fit within budget, security review approval, steering committee alignment",
-      "quote": "Integration complexity usually means delays and unexpected costs. So that was a good validation. We're working with a ceiling of around sixty thousand annually, and we need to see how that maps to your pricing model.",
+      "quote": "We're working with a ceiling of around sixty thousand annually, and we need to see how that maps to your pricing model.",
       "confidence": 0.85
     },
     "decision_process": {
@@ -25,23 +25,23 @@
       "confidence": 0.95
     },
     "paper_process": {
-      "value": "Vendor security questionnaire from BrightLoop, standard SOW template, contract and pricing breakdown. Janet in Procurement and Priya Shah to coordinate.",
-      "quote": "We'll be sending you our vendor security requirements. It's fairly standard stuff. We'll also want a reference call with someone similar to our business. You can send it to me. CC Maya.",
+      "value": "Vendor security questionnaire from Lumenfield, standard SOW template, contract and pricing breakdown. Janet in Procurement and Priya Raman to coordinate.",
+      "quote": "Let me send over the security questionnaire and the standard SOW template.",
       "confidence": 0.9
     },
     "identify_pain": {
       "value": "Integration complexity with current stack, implementation timeline constraints due to Q4 freeze, need for security validation",
-      "quote": "Integration complexity usually means delays and unexpected costs. We're entering our Q4 freeze next month. So from November through mid-January, we basically cannot deploy new systems.",
+      "quote": "So from November through mid-January, we basically cannot deploy new systems.",
       "confidence": 0.85
     },
     "champion": {
-      "value": "Maya Torres (Director of Operations) driving evaluation and internally sold on solution; Priya Shah (CFO) also committed to decision",
-      "quote": "Priya and I have both signed off internally that this is the right move. We want to move forward.",
+      "value": "Elena Voss (VP RevOps) driving evaluation and internally sold on solution; Priya Raman (CFO) also committed to decision",
+      "quote": "Priya and I have both signed off internally that this is the right move.",
       "confidence": 0.9
     },
     "competition": {
-      "value": "Meridian actively competing; BrightLoop has stronger confidence in Vantage post-integration validation",
-      "quote": "We're also still kicking tires with Meridian a little bit. But frankly, after we saw your connector work and how your platform handles our use case, I think we're more confident in you guys.",
+      "value": "Harborbase actively competing; Lumenfield has stronger confidence in Vantage post-integration validation",
+      "quote": "We're also still kicking tires with Harborbase a little bit. But frankly, after we saw your connector work and how your platform handles our use case, I think we're more confident in you guys.",
       "confidence": 0.85
     }
   },
@@ -49,7 +49,7 @@
     "amount": 54000.0,
     "currency": "USD",
     "basis": "Annual subscription (mid-tier plan)",
-    "quote": "Our mid-tier plan sits at fifty-four, and that would give you everything you and Maya outlined before—the reporting dashboards, the API access, the monthly support.",
+    "quote": "Our mid-tier plan sits at fifty-four, and that would give you everything you and Elena outlined before—the reporting dashboards, the API access, the monthly support.",
     "confidence": 0.95
   },
   "timeline": {
@@ -58,7 +58,7 @@
     "confidence": 0.9
   },
   "competitors_mentioned": [
-    "Meridian"
+    "Harborbase"
   ],
   "objections": [
     {
@@ -80,32 +80,32 @@
     },
     {
       "step": "Provide vendor security requirements and contact for reference call",
-      "owner": "Maya Torres / Priya Shah (BrightLoop)",
+      "owner": "Elena Voss / Priya Raman (Lumenfield)",
       "due": ""
     },
     {
       "step": "Loop in Janet from Procurement for vendor management coordination",
-      "owner": "Maya Torres (BrightLoop)",
+      "owner": "Elena Voss (Lumenfield)",
       "due": ""
     },
     {
       "step": "Complete security review and contract review",
-      "owner": "Priya Shah / Maya Torres (BrightLoop)",
+      "owner": "Priya Raman / Elena Voss (Lumenfield)",
       "due": "2026-11-20"
     },
     {
       "step": "Prep call for steering committee meeting",
-      "owner": "Alex Chen (Vantage) and BrightLoop team",
+      "owner": "Alex Chen (Vantage) and Lumenfield team",
       "due": "2026-11-04"
     },
     {
       "step": "Steering committee decision meeting",
-      "owner": "BrightLoop (Maya Torres, Priya Shah, steering committee)",
+      "owner": "Lumenfield (Elena Voss, Priya Raman, steering committee)",
       "due": "2026-11-20"
     }
   ],
   "risks": [
-    "Competitor Meridian still being evaluated; unclear if Meridian can accommodate February timeline",
+    "Competitor Harborbase still being evaluated; unclear if Harborbase can accommodate February timeline",
     "Security review approval required before Nov 20 steering committee—timeline dependent",
     "Multi-stakeholder approval needed (finance, ops, technology) at steering committee",
     "Implementation deferred to February 2027 extends sales cycle and contract close"

@@ -45,6 +45,39 @@ CUSTOM_PROPS = (
        ("deal_risks", "Deal Risks", "textarea")]
 )
 CONFIRMED_CONFIDENCE = 0.8
+FORECAST_CONFIDENCE = 0.7
+
+
+def describe_writes(extraction: CallExtraction, title: str, delta_headline: str = "") -> dict:
+    """What a live run would send to HubSpot and Slack. No network calls."""
+    from app.thread import coverage
+
+    confirmed, _mentioned = coverage(extraction)
+    stage = STAGE_BY_CALL.get(extraction.call_stage.lower(), "qualifiedtobuy")
+    amount = None
+    if extraction.deal_value.amount is not None and extraction.deal_value.confidence >= FORECAST_CONFIDENCE:
+        amount = extraction.deal_value.amount
+    close = ""
+    if extraction.timeline.expected_close_date and extraction.timeline.confidence >= FORECAST_CONFIDENCE:
+        close = extraction.timeline.expected_close_date
+    lines = [
+        f'HubSpot deal "{extraction.company} — opportunity" at stage {stage} (stage only advances)',
+        f"MEDDPICC coverage {confirmed}/8",
+        (f"amount {int(amount)} {extraction.deal_value.currency}"
+         if amount is not None else "no amount (nothing at confidence 0.7 or higher)"),
+        (f"close date {close}" if close else "no close date (nothing at confidence 0.7 or higher)"),
+        f"company association for {extraction.company}",
+        f'logged call "{title}"',
+    ]
+    slack = (f"Slack digest: {extraction.company} ({extraction.call_stage}, {extraction.sentiment}). "
+             f"{extraction.summary[:220]}")
+    if delta_headline:
+        slack += f" Since last call: {delta_headline}."
+    return {
+        "hubspot": lines,
+        "slack": slack,
+        "summary": "Would write: " + "; ".join(lines) + ". Would post: " + slack,
+    }
 
 
 def format_meddpicc(extraction: CallExtraction) -> str:
