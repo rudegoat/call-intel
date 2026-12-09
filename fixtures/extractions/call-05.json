@@ -2,11 +2,11 @@
   "company": "Saffron Analytics",
   "call_stage": "demo",
   "sentiment": "positive",
-  "summary": "Initial discovery call with Head of Data at Saffron Analytics. Customer has critical pain point: reporting latency currently at 2 days, needs to reach 2 hours. Currently using Fivetran + Snowflake but hitting API throughput ceiling (8M events/day vs 2M limit). Key stakeholder Priya (analytics engineer) involved in evaluation with specific technical requirements: API limits, SSO (non-negotiable per VP of Engineering who controls budget). Alex demonstrated Vantage's real-time sync, transformation, and SQL capabilities. Customer agreed to 2-week technical POC in sandbox environment with follow-up debrief scheduled.",
+  "summary": "Demo call with Head of Data at Saffron Analytics. Customer has critical pain point: reporting latency currently at 2 days, needs to reach 2 hours. Currently using Rowsync + Snowflake but hitting API throughput ceiling (8M events/day vs 2M limit). Key stakeholder Aisha (analytics engineer) involved in evaluation with specific technical requirements: API limits, SSO (non-negotiable per VP of Engineering who controls budget). Alex demonstrated Vantage's real-time sync, transformation, and SQL capabilities. Customer agreed to 2-week technical POC in sandbox environment with follow-up debrief scheduled.",
   "meddpicc": {
     "metrics": {
       "value": "Current reporting latency 2 days; target 2 hours. Processing 8M events/day; current solution maxes at 2M events/day.",
-      "quote": "Right now we're sitting at about two days for most of our standard reports to actually be accessible... We need to get that down to something like two hours. Maybe less if possible... We're processing about eight million events a day across our platform, and our current solution maxes out at like two million.",
+      "quote": "Right now we're sitting at about two days for most of our standard reports to actually be accessible.",
       "confidence": 0.95
     },
     "economic_buyer": {
@@ -15,13 +15,13 @@
       "confidence": 0.9
     },
     "decision_criteria": {
-      "value": "SSO (mandatory), API throughput (50M events/day required), transformation logic capabilities, dead-letter handling for late arrivals, Snowflake integration",
-      "quote": "We need SSO for sure. It's not negotiable from a security standpoint... API limits are a big one for us... Can you drill into that deduplication logic? How are you handling late arrivals?",
+      "value": "SSO is mandatory. The team processes about eight million events a day and said the current tool tops out around two million. Late-arrival handling and Snowflake were part of the evaluation.",
+      "quote": "Yeah, we need SSO for sure. It's not negotiable from a security standpoint.",
       "confidence": 0.85
     },
     "decision_process": {
-      "value": "Marcus (Head of Data) leading with Priya (analytics engineer) as key technical evaluator. VP of Engineering owns budget approval. 2-week POC required before decision.",
-      "quote": "We have an analytics engineer, Priya, who's been pretty involved in this evaluation. She's got some pretty specific technical requirements... Can we do a technical POC? I'd want to hook up one of our actual data sources and see if we can hit that two-hour latency target... Maybe two weeks?",
+      "value": "Lena Marsh (Head of Data) is leading, with Aisha (analytics engineer) reviewing requirements. The VP of Engineering owns the analytics tooling budget. A two-week technical POC was requested.",
+      "quote": "We have an analytics engineer, Aisha, who's been pretty involved in this evaluation. She's got some pretty specific technical requirements",
       "confidence": 0.85
     },
     "paper_process": {
@@ -31,17 +31,17 @@
     },
     "identify_pain": {
       "value": "Reporting latency (2 days vs 2 hour target), manual warehouse sync with 6-hour batch jobs, transformation logic scattered across multiple places, API throughput constraint (8M events/day vs 2M limit on current solution), business stakeholders frustrated",
-      "quote": "Right now we're sitting at about two days for most of our standard reports to actually be accessible... Our warehouse sync is manual right now. We're running batch jobs every six hours, and then there's transformation logic that lives in multiple places. It's a mess... We're processing about eight million events a day across our platform, and our current solution maxes out at like two million.",
+      "quote": "Our warehouse sync is manual right now. We're running batch jobs every six hours, and then there's transformation logic that lives in multiple places. It's a mess",
       "confidence": 0.95
     },
     "champion": {
-      "value": "Priya (analytics engineer) - strong technical champion pushing evaluation. Marcus (Head of Data) primary contact and advocate for solution.",
-      "quote": "She's probably review the recording. She's in another meeting right now, but she sent me a list of things to validate... I'm going to want Priya to see this, obviously.",
-      "confidence": 0.8
+      "value": "Aisha, an analytics engineer, sent requirements and will review the recording. She was not on the call. Lena Marsh is the primary contact.",
+      "quote": "I'm going to want Aisha to see this, obviously.",
+      "confidence": 0.6
     },
     "competition": {
-      "value": "Fivetran (current solution, hitting ceiling)",
-      "quote": "We're using Fivetran for some stuff, but we've kind of hit the ceiling with what they can do for us.",
+      "value": "Rowsync (current solution, hitting ceiling)",
+      "quote": "We're using Rowsync for some stuff, but we've kind of hit the ceiling with what they can do for us.",
       "confidence": 0.85
     }
   },
@@ -53,12 +53,12 @@
     "confidence": 0.4
   },
   "timeline": {
-    "expected_close_date": "2026-08-16",
-    "quote": "Maybe two weeks? That gives Priya time to really kick the tires... Let's schedule a follow-up call in two weeks to review results. Does next Friday work for a debrief?",
-    "confidence": 0.7
+    "expected_close_date": "",
+    "quote": "Let's schedule a follow-up call in two weeks to review results. Does next Friday work for a debrief?",
+    "confidence": 0.35
   },
   "competitors_mentioned": [
-    "Fivetran"
+    "Rowsync"
   ],
   "objections": [
     {
@@ -80,12 +80,12 @@
     },
     {
       "step": "Conduct 2-week technical POC with actual data source, validate 2-hour latency target",
-      "owner": "Marcus Webb & Priya (Saffron Analytics)",
+      "owner": "Lena Marsh & Aisha (Saffron Analytics)",
       "due": "2026-08-16"
     },
     {
-      "step": "Confirm availability for debrief call with Priya",
-      "owner": "Marcus Webb (Saffron Analytics)",
+      "step": "Confirm availability for debrief call with Aisha",
+      "owner": "Lena Marsh (Saffron Analytics)",
       "due": "2026-08-03"
     },
     {
@@ -95,10 +95,10 @@
     }
   ],
   "risks": [
-    "Priya (key technical evaluator) not on call - only reviewing asynchronously; her detailed requirements may surface new blockers",
+    "Aisha (key technical evaluator) not on call - only reviewing asynchronously; her detailed requirements may surface new blockers",
     "VP of Engineering (budget owner) not yet engaged in evaluation - final approval may introduce additional requirements",
     "SSO mandate could drive pricing sensitivity; 2X cost increase on Professional tier may require additional justification",
     "POC success dependent on matching 2-hour latency target - failure to achieve would be deal killer",
-    "Customer currently using Fivetran; switching costs and data migration complexity not yet discussed"
+    "Customer currently using Rowsync; switching costs and data migration complexity not yet discussed"
   ]
 }

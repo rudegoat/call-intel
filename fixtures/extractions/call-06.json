@@ -2,7 +2,7 @@
   "company": "Copperfield Retail",
   "call_stage": "discovery",
   "sentiment": "positive",
-  "summary": "VP Sales Ops Omar Reyes at Copperfield Retail (50M ARR company) recently exited Meridian CRM after data migration failure caused significant pipeline data loss. Expanded into three new markets creating operational scaling challenges. Board mandated pipeline visibility and forecasting by end of Q (6 weeks). Omar is evaluating Vantage for real-time deal tracking, dashboards, and multi-stack integration. Primary concern is vendor reliability post-Meridian experience. CFO approval required above spend threshold but supportive due to forecasting impact. Alex scheduled technical deep-dive and reference call for next Tuesday.",
+  "summary": "VP Sales Ops Omar Reyes at Copperfield Retail (50M ARR company) recently exited Harborbase CRM after data migration failure caused significant pipeline data loss. Expanded into three new markets creating operational scaling challenges. Board mandated pipeline visibility and forecasting by end of Q (6 weeks). Omar is evaluating Vantage for real-time deal tracking, dashboards, and multi-stack integration. Primary concern is vendor reliability post-Harborbase experience. CFO approval required above spend threshold but supportive due to forecasting impact. Alex scheduled technical deep-dive and reference call for next Tuesday.",
   "meddpicc": {
     "metrics": {
       "value": "Real-time dashboards, forecasting, pipeline visibility, sales cycle analysis by market, rep performance tracking, forecast accuracy",
@@ -16,7 +16,7 @@
     },
     "decision_criteria": {
       "value": "Data reliability and integrity, real-time deal tracking, integration with marketing and customer success, ability to handle multi-region/new market scaling, audit controls, data migration safety",
-      "quote": "I'm a little gun shy after the Meridian thing. Like, how do I know Vantage actually delivers on that without having another situation where I'm scrambling to recover data or the system doesn't do what you're telling me it does?",
+      "quote": "I'm a little gun shy after the Harborbase thing. Like, how do I know Vantage actually delivers on that without having another situation where I'm scrambling to recover data or the system doesn't do what you're telling me it does?",
       "confidence": 0.85
     },
     "decision_process": {
@@ -30,8 +30,8 @@
       "confidence": 0.75
     },
     "identify_pain": {
-      "value": "Previous vendor (Meridian) failed to scale; data migration botched losing significant pipeline data; team had to manually reconstruct data over weeks; internal confidence shaken; board visibility gap; flying blind on pipeline; forecasting impacts",
-      "quote": "Our previous system was supposed to scale with us, and, uh, it really didn't. We were with them for about two and a half years and finally pulled the plug last quarter. The final straw was we needed to migrate some historical data to a new system—we're actually implementing a fresh stack—and they just botched it. Like, we lost a pretty significant chunk of pipeline data in the export process.",
+      "value": "Previous vendor (Harborbase) failed to scale; data migration botched losing significant pipeline data; team had to manually reconstruct data over weeks; internal confidence shaken; board visibility gap; flying blind on pipeline; forecasting impacts",
+      "quote": "The final straw was we needed to migrate some historical data to a new system—we're actually implementing a fresh stack—and they just botched it.",
       "confidence": 0.95
     },
     "champion": {
@@ -40,8 +40,8 @@
       "confidence": 0.9
     },
     "competition": {
-      "value": "Meridian (previous/departed vendor); other vendors being evaluated as part of fresh stack implementation",
-      "quote": "Yeah, Meridian. We were with them for about two and a half years and finally pulled the plug last quarter. The final straw was we needed to migrate some historical data to a new system—we're actually implementing a fresh stack—and they just botched it.",
+      "value": "Harborbase (previous/departed vendor); other vendors being evaluated as part of fresh stack implementation",
+      "quote": "Yeah, Harborbase. We were with them for about two and a half years and finally pulled the plug last quarter. The final straw was we needed to migrate some historical data to a new system—we're actually implementing a fresh stack—and they just botched it.",
       "confidence": 0.8
     }
   },
@@ -53,16 +53,16 @@
     "confidence": 0.0
   },
   "timeline": {
-    "expected_close_date": "2026-09-27",
+    "expected_close_date": "",
     "quote": "Our board asked us in our last meeting to get better visibility into our sales pipeline by end of quarter. That's about six weeks out.",
-    "confidence": 0.8
+    "confidence": 0.45
   },
   "competitors_mentioned": [
-    "Meridian"
+    "Harborbase"
   ],
   "objections": [
     {
-      "objection": "Vendor reliability and data integrity concerns post-Meridian data migration failure",
+      "objection": "Vendor reliability and data integrity concerns post-Harborbase data migration failure",
       "handled": true,
       "response_summary": "Alex offered reference call with similar multi-region retailer who had bad prior vendor experience and implemented Vantage 8 months ago; scheduled technical deep-dive to walk through data migration process and audit controls."
     }
@@ -90,7 +90,7 @@
     }
   ],
   "risks": [
-    "Trust deficit from Meridian failure may extend sales cycle",
+    "Trust deficit from Harborbase failure may extend sales cycle",
     "Tight board mandate (6 weeks) could accelerate decision but also create pressure for shortcuts",
     "Multi-vendor stack implementation complexity could dilute Vantage evaluation focus",
     "CFO approval gate on spend above threshold could introduce additional decision layer"

@@ -1,6 +1,6 @@
 """Seed the fictional accounts the transcripts talk about.
 
-The transcripts name people ("Maya Torres, VP RevOps at BrightLoop"). Without
+The transcripts name people ("Elena Voss, VP RevOps at Lumenfield"). Without
 those contacts in the CRM, a synced deal has no one attached and the record
 looks half-built. This creates the companies and the people the calls
 actually reference, so a deal, its account, and its champion all line up.
@@ -15,31 +15,36 @@ import httpx
 from app import config
 
 ACCOUNTS = [
-    ("BrightLoop", "brightloop-example.io", "COMPUTER_SOFTWARE", [
-        ("Maya", "Torres", "VP of Revenue Operations"),
-        ("Priya", "Shah", "Chief Financial Officer"),
+    ("Lumenfield", "lumenfield-example.io", "COMPUTER_SOFTWARE", [
+        ("Elena", "Voss", "VP of Revenue Operations"),
+        ("Priya", "Raman", "Chief Financial Officer"),
     ]),
-    ("Quartzlane", "quartzlane-example.com", "RETAIL", [
+    ("Kiteharbor", "kiteharbor-example.com", "RETAIL", [
         ("Jide", "Okafor", "Marketing Manager"),
-        ("Nadia", "Bergström", "Head of Growth"),
+        ("Sarah", "Mitchell", "Head of Growth"),
+        ("Marcus", "Hale", "Chief Financial Officer"),
     ]),
     ("Saffron Analytics", "saffron-example.ai", "COMPUTER_SOFTWARE", [
         ("Lena", "Marsh", "Head of Data"),
-        ("Tomas", "Vidal", "VP Engineering"),
+        ("David", "Park", "VP Engineering"),
+        ("Aisha", "Rahman", "Analytics Engineer"),
     ]),
     ("Fernworks", "fernworks-example.dev", "COMPUTER_SOFTWARE", [
-        ("Sam", "Whitfield", "Founding Engineer"),
+        ("Sam", "Whitfield", "Founder"),
     ]),
     ("Holloway Logistics", "holloway-example.com", "LOGISTICS_AND_SUPPLY_CHAIN", [
         ("Dana", "Pruitt", "Director of Operations"),
+        ("Marcus", "Webb", "Procurement Lead"),
     ]),
     ("Copperfield Retail", "copperfield-example.shop", "RETAIL", [
-        ("Omar", "Reyes", "Account Executive"),
+        ("Omar", "Reyes", "VP Sales Ops"),
     ]),
 ]
 
 
 def main() -> None:
+    if not config.ENABLE_WRITES:
+        sys.exit("ENABLE_WRITES is not true; refusing to create HubSpot records")
     if not config.HUBSPOT_TOKEN:
         sys.exit("HUBSPOT_TOKEN not set")
     client = httpx.Client(base_url=config.HUBSPOT_BASE_URL,

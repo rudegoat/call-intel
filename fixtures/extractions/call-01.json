@@ -1,8 +1,8 @@
 {
-  "company": "BrightLoop",
+  "company": "Lumenfield",
   "call_stage": "discovery",
   "sentiment": "mixed",
-  "summary": "Initial discovery call with VP RevOps at BrightLoop, a Series B company that has tripled sales headcount to ~50 reps in 18 months. Maya identified significant operational pain: tool sprawl (Meridian CRM, Outreach sequences, separate forecasting system), manual data entry consuming ~6 hours/week per rep, and $40k annual spend on disconnected platforms. She has evaluated alternatives but is concerned about integration complexity. Vantage positioned as integrated platform handling CRM, sequences, and forecasting. Maya agreed to product walkthrough next Thursday at 3 PM to evaluate solution.",
+  "summary": "Initial discovery call with VP RevOps at Lumenfield, a Series B company that has tripled sales headcount to ~50 reps in 18 months. Elena identified significant operational pain: tool sprawl (Harborbase CRM, Outreach sequences, separate forecasting system), manual data entry consuming ~6 hours/week per rep, and $40k annual spend on disconnected platforms. She has evaluated alternatives but is concerned about integration complexity. Vantage positioned as integrated platform handling CRM, sequences, and forecasting. Elena agreed to product walkthrough next Thursday at 3 PM to evaluate solution.",
   "meddpicc": {
     "metrics": {
       "value": "6 hours per week of manual data entry and tool switching per rep; 50 sales reps; approximately 15% of selling time lost",
@@ -10,13 +10,13 @@
       "confidence": 0.95
     },
     "economic_buyer": {
-      "value": "VP RevOps (Maya Torres) likely has influence but indicated CRO would need to be looped in for final decision",
+      "value": "VP RevOps (Elena Voss) likely has influence but indicated CRO would need to be looped in for final decision",
       "quote": "If it doesn't totally suck, I'll loop in our sales ops manager and probably our CRO.",
       "confidence": 0.7
     },
     "decision_criteria": {
       "value": "Integration capability, ability to consolidate tools without painful migration, time savings, security/compliance requirements",
-      "quote": "The integration piece is always the sticking point for me. Like, how painful is it really to rip out Outreach and Meridian and replace them?",
+      "quote": "The integration piece is always the sticking point for me. Like, how painful is it really to rip out Outreach and Harborbase and replace them?",
       "confidence": 0.85
     },
     "decision_process": {
@@ -35,13 +35,13 @@
       "confidence": 0.95
     },
     "champion": {
-      "value": "Maya Torres (VP RevOps) showing genuine interest and openness to change; positioned to advocate internally",
+      "value": "Elena Voss (VP RevOps) showing genuine interest and openness to change; positioned to advocate internally",
       "quote": "I'm not gonna lie, the time savings are appealing.",
       "confidence": 0.8
     },
     "competition": {
-      "value": "Meridian (currently using for CRM, considering workflow expansion), Outreach (currently using for sequences), unnamed additional platforms evaluated",
-      "quote": "We've kicked the tires on a few things. There's Meridian's workflow stuff that we could expand into, but I'm honestly not sure they have the breadth to handle what we need. We looked at a couple other platforms.",
+      "value": "Harborbase (currently using for CRM, considering workflow expansion), Outreach (currently using for sequences), unnamed additional platforms evaluated",
+      "quote": "We've kicked the tires on a few things. There's Harborbase's workflow stuff that we could expand into, but I'm honestly not sure they have the breadth to handle what we need. We looked at a couple other platforms.",
       "confidence": 0.85
     }
   },
@@ -53,12 +53,12 @@
     "confidence": 0.6
   },
   "timeline": {
-    "expected_close_date": "2026-09-15",
-    "quote": "What I'd love to do is get you a proper walkthrough. Would next Thursday work?",
-    "confidence": 0.3
+    "expected_close_date": "",
+    "quote": "",
+    "confidence": 0.0
   },
   "competitors_mentioned": [
-    "Meridian",
+    "Harborbase",
     "Outreach"
   ],
   "objections": [
@@ -80,12 +80,12 @@
   ],
   "next_steps": [
     {
-      "step": "Product walkthrough demonstration with Maya Torres",
+      "step": "Product walkthrough demonstration with Elena Voss",
       "owner": "Alex Chen",
       "due": "2026-08-08"
     },
     {
-      "step": "Send SOC 2 and security documentation to Maya Torres",
+      "step": "Send SOC 2 and security documentation to Elena Voss",
       "owner": "Alex Chen",
       "due": "2026-08-03"
     },
@@ -96,20 +96,20 @@
     },
     {
       "step": "Review security documentation and flag to IT team",
-      "owner": "Maya Torres",
+      "owner": "Elena Voss",
       "due": ""
     },
     {
       "step": "Loop in sales ops manager and CRO if initial walkthrough is successful",
-      "owner": "Maya Torres",
+      "owner": "Elena Voss",
       "due": ""
     }
   ],
   "risks": [
     "IT/security approval required before deeper evaluation; potential compliance blockers not yet identified",
     "CRO decision required but not yet engaged; may have different priorities than RevOps",
-    "Maya indicated planning cycle constraints; budget may not be allocated until next cycle",
-    "Meridian holds significant switching cost and relationship; may push back on replacement",
+    "Elena indicated planning cycle constraints; budget may not be allocated until next cycle",
+    "Harborbase holds significant switching cost and relationship; may push back on replacement",
     "Vantage has not yet demonstrated capabilities; actual walkthrough could underperform expectations",
     "Deal currently dependent on single champion; no consensus among stakeholders yet"
   ]

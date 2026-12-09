@@ -1,59 +1,59 @@
-Alex Chen (AE, Vantage): Hey Maya, thanks so much for taking the time. I know you've got a packed schedule, so I really appreciate it.
+Alex Chen (AE, Vantage): Hey Elena, thanks so much for taking the time. I know you've got a packed schedule, so I really appreciate it.
 
-Maya Torres (VP RevOps, BrightLoop): Of course, Alex. Good to meet you. Fair warning though, we're pretty deep in our planning cycle right now, so I'm not sure how much bandwidth we have for new tools.
+Elena Voss (VP RevOps, Lumenfield): Of course, Alex. Good to meet you. Fair warning though, we're pretty deep in our planning cycle right now, so I'm not sure how much bandwidth we have for new tools.
 
-Alex Chen: I totally get that. You know, I was just reading that BrightLoop closed that Series B last quarter. Congrats on that, by the way.
+Alex Chen: I totally get that. You know, I was just reading that Lumenfield closed that Series B last quarter. Congrats on that, by the way.
 
-Maya Torres: Thanks, yeah. It's been exciting. Growing like crazy, which is... honestly part of the problem.
+Elena Voss: Thanks, yeah. It's been exciting. Growing like crazy, which is... honestly part of the problem.
 
 Alex Chen: Oh yeah? How so?
 
-Maya Torres: Well, our sales team's basically tripled in the last year and a half. We went from like twenty reps to almost fifty. And our processes, I mean, they haven't really kept up. We're still using the same mix of tools that worked when we were smaller, and now it's just... it's a mess.
+Elena Voss: Well, our sales team's basically tripled in the last year and a half. We went from like twenty reps to almost fifty. And our processes, I mean, they haven't really kept up. We're still using the same mix of tools that worked when we were smaller, and now it's just... it's a mess.
 
 Alex Chen: Can you paint me a picture of what a typical day looks like for one of your AEs right now?
 
-Maya Torres: Sure. So they've got Meridian for CRM stuff, obviously. Then we're using this older tool, uh, Outreach, for sequences and cadences. And then we have this completely separate system for forecasting that doesn't talk to either of those. It's like, they're manually updating things three times a day. It's insane.
+Elena Voss: Sure. So they've got Harborbase for CRM stuff, obviously. Then we're using this older tool, uh, Outreach, for sequences and cadences. And then we have this completely separate system for forecasting that doesn't talk to either of those. It's like, they're manually updating things three times a day. It's insane.
 
 Alex Chen: When you say manually updating, what does that actually look like?
 
-Maya Torres: So like, they'll log a call in Meridian, then they have to go into Outreach and mark the sequence step as complete. Then if they want to update the forecast, someone has to pull data from Meridian and manually input it into our forecasting tool. We literally timed it last month. Our reps spend about six hours a week just doing data entry and tool switching.
+Elena Voss: So like, they'll log a call in Harborbase, then they have to go into Outreach and mark the sequence step as complete. Then if they want to update the forecast, someone has to pull data from Harborbase and manually input it into our forecasting tool. We literally timed it last month. Our reps spend about six hours a week just doing data entry and tool switching.
 
 Alex Chen: Six hours a week per rep?
 
-Maya Torres: Yeah. Which is nuts when you think about it. That's like one and a half days a week they're not actually selling.
+Elena Voss: Yeah. Which is nuts when you think about it. That's like one and a half days a week they're not actually selling.
 
 Alex Chen: That's roughly, what, fifteen percent of their selling time?
 
-Maya Torres: Exactly. And we're paying, I don't know, around forty grand a year across all these different platforms. It's not even that these tools are bad individually, they just... they don't play nicely together.
+Elena Voss: Exactly. And we're paying, I don't know, around forty grand a year across all these different platforms. It's not even that these tools are bad individually, they just... they don't play nicely together.
 
 Alex Chen: So if I'm hearing you right, you've got three main pain points. The tool sprawl, the manual workarounds, and then the real cost is that selling time getting eaten up. Is that fair?
 
-Maya Torres: Yeah, that's pretty much it. And honestly, the reps hate it. We've had feedback in our last two surveys about tool frustration. It's affecting morale a little bit.
+Elena Voss: Yeah, that's pretty much it. And honestly, the reps hate it. We've had feedback in our last two surveys about tool frustration. It's affecting morale a little bit.
 
 Alex Chen: Got it. And has anyone been looking at solutions to consolidate some of this?
 
-Maya Torres: We've kicked the tires on a few things. There's Meridian's workflow stuff that we could expand into, but I'm honestly not sure they have the breadth to handle what we need. We looked at a couple other platforms. The integration piece is always the sticking point for me. Like, how painful is it really to rip out Outreach and Meridian and replace them?
+Elena Voss: We've kicked the tires on a few things. There's Harborbase's workflow stuff that we could expand into, but I'm honestly not sure they have the breadth to handle what we need. We looked at a couple other platforms. The integration piece is always the sticking point for me. Like, how painful is it really to rip out Outreach and Harborbase and replace them?
 
 Alex Chen: That's a great question, and I'm not gonna sugarcoat it, there's always some lift there. But it depends a lot on how you approach it. Most of our customers either do a phased rollout or they run parallel for a period. Usually the heaviest lift is in the first month, but then it starts paying for itself pretty quickly once reps stop doing that manual work.
 
-Maya Torres: Uh huh. And Vantage handles the forecasting piece too?
+Elena Voss: Uh huh. And Vantage handles the forecasting piece too?
 
 Alex Chen: Yeah, it's all built in. So there's no separate tool. Your reps are entering data once, and it flows through for sequences, activity tracking, forecasting, the whole pipeline. It's designed specifically so reps aren't switching contexts.
 
-Maya Torres: Interesting. I mean, I'd want to see how that actually works before we get too excited. But... I'm not gonna lie, the time savings are appealing.
+Elena Voss: Interesting. I mean, I'd want to see how that actually works before we get too excited. But... I'm not gonna lie, the time savings are appealing.
 
 Alex Chen: Totally. What I'd love to do is get you a proper walkthrough. Would next Thursday work? I could walk through the whole thing, show you specifically how the integration works, some of our customers who were in a similar spot.
 
-Maya Torres: Next Thursday? Let me check my calendar real quick. Yeah, actually, afternoon is better for me. Like three o'clock?
+Elena Voss: Next Thursday? Let me check my calendar real quick. Yeah, actually, afternoon is better for me. Like three o'clock?
 
 Alex Chen: Three o'clock works great. And one thing that usually comes up pretty early is the security and compliance side. Can I have you connect me with your IT person, or do you want me to just send over our SOC 2 docs and security brief ahead of time?
 
-Maya Torres: Just send them over. Our security team's pretty busy, but I can flag it for them. They'll probably want to review before we get too deep anyway.
+Elena Voss: Just send them over. Our security team's pretty busy, but I can flag it for them. They'll probably want to review before we get too deep anyway.
 
 Alex Chen: Perfect. I'll get those out to you by end of day tomorrow. And then I'll send you a calendar invite for Thursday. Three PM, does that work for your whole team or is this just you?
 
-Maya Torres: Just me for now. If it doesn't totally suck, I'll loop in our sales ops manager and probably our CRO.
+Elena Voss: Just me for now. If it doesn't totally suck, I'll loop in our sales ops manager and probably our CRO.
 
-Alex Chen: Sounds good. Cool, Maya. Really excited about this. I think there's a real opportunity here.
+Alex Chen: Sounds good. Cool, Elena. Really excited about this. I think there's a real opportunity here.
 
-Maya Torres: Yeah, we'll see. But yeah, I'm curious to see what you've got.
+Elena Voss: Yeah, we'll see. But yeah, I'm curious to see what you've got.

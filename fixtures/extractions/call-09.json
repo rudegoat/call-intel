@@ -2,7 +2,7 @@
   "company": "Saffron Analytics",
   "call_stage": "negotiation",
   "sentiment": "positive",
-  "summary": "Successful POC validation call with Operations Director Marcus Webb and VP Engineering David Park. POC achieved 92-minute latency target (better than 2-day baseline). Technical concerns resolved by David's team. Security requirement (SSO with Identity Management bundling) clarified and addressed. Budget approval obtained for new fiscal year. Both stakeholders aligned on moving forward with agreement drafting now and implementation post-fiscal-year-flip (in 8 weeks). Next steps: agreement draft by end of week, walk-through call Tuesday at 2 PM.",
+  "summary": "Successful POC validation call with Head of Data Lena Marsh and VP Engineering David Park. POC achieved 92-minute latency target (better than 2-day baseline). Technical concerns resolved by David's team. Security requirement (SSO with Identity Management bundling) clarified and addressed. Budget approval obtained for new fiscal year. Both stakeholders aligned on moving forward with agreement drafting now and implementation post-fiscal-year-flip (in 8 weeks). Next steps: agreement draft by end of week, walk-through call Tuesday at 2 PM.",
   "meddpicc": {
     "metrics": {
       "value": "92-minute average latency achieved in POC, vs. 2-day turnaround baseline",
@@ -16,12 +16,12 @@
     },
     "decision_criteria": {
       "value": "90-minute latency target, technical architecture fit, SSO with Identity Management bundling, infrastructure integration feasibility",
-      "quote": "I was pretty focused on whether we could actually hit that 90-minute latency target on your reporting jobs... My main question though has been around whether this fits into our infrastructure without a lot of headache... You had asked about whether our SSO tier came with the Identity Management module.",
+      "quote": "My main question though has been around whether this fits into our infrastructure without a lot of headache",
       "confidence": 0.85
     },
     "decision_process": {
-      "value": "Leadership preference to start vendor relationships at start of fiscal year; David Park and Marcus Webb aligned on moving forward; agreement drafting before fiscal year flip with implementation post-flip",
-      "quote": "Our fiscal year flips in eight weeks, and leadership prefers to start new vendor relationships at the top of the fiscal year... What if we get the agreement drafted and ready to sign now, but we schedule the actual implementation and your start date to align with your fiscal year?",
+      "value": "Leadership preference to start vendor relationships at start of fiscal year; David Park and Lena Marsh aligned on moving forward; agreement drafting before fiscal year flip with implementation post-flip",
+      "quote": "The honest truth is our fiscal year flips in eight weeks, and leadership prefers to start new vendor relationships at the top of the fiscal year.",
       "confidence": 0.9
     },
     "paper_process": {
@@ -35,8 +35,8 @@
       "confidence": 0.8
     },
     "champion": {
-      "value": "Marcus Webb (Operations Director) is internal champion; pushing for vendor adoption",
-      "quote": "I mean, the ops team is happy... I want to. David and I have talked about it.",
+      "value": "Lena Marsh (Head of Data) is internal champion; pushing for vendor adoption",
+      "quote": "I want to. David and I have talked about it.",
       "confidence": 0.85
     },
     "competition": {
@@ -53,9 +53,9 @@
     "confidence": 0.0
   },
   "timeline": {
-    "expected_close_date": "2026-10-02",
-    "quote": "Our fiscal year flips in eight weeks, and leadership prefers to start new vendor relationships at the top of the fiscal year... we can absolutely move forward once that kicks in.",
-    "confidence": 0.7
+    "expected_close_date": "",
+    "quote": "Our fiscal year flips in eight weeks, and leadership prefers to start new vendor relationships at the top of the fiscal year",
+    "confidence": 0.45
   },
   "competitors_mentioned": [],
   "objections": [
@@ -83,7 +83,7 @@
     },
     {
       "step": "Walk-through agreement terms call",
-      "owner": "Alex Chen, Marcus Webb, David Park",
+      "owner": "Alex Chen, Lena Marsh, David Park",
       "due": "2026-08-06"
     }
   ],

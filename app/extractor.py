@@ -31,18 +31,28 @@ evidence; if the element was not discussed, leave value="" and confidence=0.
 you are guessing.
 - competitors_mentioned: product/vendor names the PROSPECT mentions evaluating.
 - next_steps must have a concrete owner (rep/prospect/both).
+- quote must be one contiguous span copied from the transcript. Do not join
+  separate lines with ellipses, and do not merge two speakers into one quote.
 - deal_value: only when a budget or price figure is actually spoken. Convert
-  words to numbers ("sixty thousand" -> 60000). Leave amount null otherwise;
-  never infer a number from company size or seat counts.
-- timeline.expected_close_date: only from an explicit date or a clear relative
-  timeframe stated on the call. Resolve relative phrasing against a call date
-  of {call_date} and return YYYY-MM-DD. Leave empty otherwise.
+  words to numbers ("sixty thousand" -> 60000). A range is not a single
+  amount: set amount null and describe the range in basis. Leave amount null
+  otherwise; never infer a number from company size or seat counts. Current
+  tool spend is not the buyer's budget for this purchase.
+- timeline.expected_close_date: only when the speaker states when they would
+  sign or decide to buy. Resolve that against a call date of {call_date} and
+  return YYYY-MM-DD. A follow-up meeting, a POC debrief, or an internal
+  deadline that is not a buying decision is not a close date: leave
+  expected_close_date empty.
 - Be conservative: an empty field is better than an invented one.
 
 Transcript:
 <transcript>
 {transcript}
 </transcript>"""
+
+
+class InputTooLarge(ValueError):
+    """The transcript is over the demo size cap. Nothing was sent to the model."""
 
 
 class RealModel:
@@ -52,7 +62,7 @@ class RealModel:
             headers={"x-api-key": config.ANTHROPIC_API_KEY,
                      "anthropic-version": "2023-06-01",
                      "content-type": "application/json"},
-            json={"model": config.MODEL, "max_tokens": 3000,
+            json={"model": config.MODEL, "max_tokens": config.MAX_OUTPUT_TOKENS,
                   "messages": [{"role": "user", "content": prompt}]},
             timeout=config.HTTP_TIMEOUT,
         )
@@ -82,6 +92,10 @@ def _parse(raw: str) -> CallExtraction:
 
 
 def extract(call_id: str, transcript: str, model=None) -> CallExtraction:
+    if len(transcript) > config.MAX_TRANSCRIPT_CHARS:
+        raise InputTooLarge(
+            f"transcript is {len(transcript)} characters; "
+            f"this demo accepts up to {config.MAX_TRANSCRIPT_CHARS}")
     if config.MOCK:
         fixture = config.EXTRACTIONS_DIR / f"{call_id}.json"
         return CallExtraction.model_validate_json(fixture.read_text(encoding="utf-8"))

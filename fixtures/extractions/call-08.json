@@ -1,8 +1,8 @@
 {
-  "company": "Quartzlane",
+  "company": "Kiteharbor",
   "call_stage": "negotiation",
   "sentiment": "positive",
-  "summary": "Call with Jide (Champion) and Marcus (CFO) to discuss deal progression. Confirmed 11 hours/week time savings (35K annual labor reallocation). Legal/procurement process underway with 2-3 week realistic close timeline. Primary negotiation point: pricing. Prospect requesting 18% annual prepay discount; AE offered 15% with commitment to explore creative structures (3-year blended rate, staggered payment). PulseStack mentioned as competitor at lower monthly rate but with feature gaps. Next steps: AE to deliver commercial proposal by EOD Wednesday; Prospect to send security questionnaire this week; parallel legal/procurement review.",
+  "summary": "Call with Jide (Champion) and Marcus (CFO) to discuss deal progression. Confirmed 11 hours/week time savings (35K annual labor reallocation). Legal/procurement process underway with 2-3 week realistic close timeline. Primary negotiation point: pricing. Prospect requesting 18% annual prepay discount; AE offered 15% with commitment to explore creative structures (3-year blended rate, staggered payment). Brindle mentioned as competitor at lower monthly rate but with feature gaps. Next steps: AE to deliver commercial proposal by EOD Wednesday; Prospect to send security questionnaire this week; parallel legal/procurement review.",
   "meddpicc": {
     "metrics": {
       "value": "11 hours per week time savings; 35K annual labor cost reallocation",
@@ -10,7 +10,7 @@
       "confidence": 0.95
     },
     "economic_buyer": {
-      "value": "Marcus Webb, CFO",
+      "value": "Marcus Hale, CFO",
       "quote": "Marcus just got pulled into this last minute because we're, uh, we're actually moving faster than we thought on the commercial side.",
       "confidence": 0.95
     },
@@ -21,7 +21,7 @@
     },
     "decision_process": {
       "value": "Legal review, procurement portal onboarding, security questionnaire (30-day), MSA redlines, then execution",
-      "quote": "We've got a 30-day questionnaire that you'll need to fill out. And then there's procurement portal onboarding... Our counsel will probably have notes in the next week or so.",
+      "quote": "We've got a 30-day questionnaire that you'll need to fill out. And then there's procurement portal onboarding",
       "confidence": 0.9
     },
     "paper_process": {
@@ -31,17 +31,17 @@
     },
     "identify_pain": {
       "value": "Manual handoffs in reconciliation workflow; time burned on exception handling and downstream workflow",
-      "quote": "showed how the reconciliation workflow actually eliminates those manual handoffs... We know where those hours are getting burned right now. It's very real.",
+      "quote": "We know where those hours are getting burned right now. It's very real.",
       "confidence": 0.85
     },
     "champion": {
       "value": "Jide Okafor",
-      "quote": "Jide Okafor (Champion, Quartzlane)",
+      "quote": "Jide Okafor (Champion, Kiteharbor)",
       "confidence": 0.95
     },
     "competition": {
-      "value": "PulseStack at ~20% cheaper monthly rate but lacking exception handling and downstream workflow automation",
-      "quote": "There's also PulseStack. They came back with a quote that's lower... It's about 20 percent cheaper than your monthly rate. But when I looked at their feature set, they're missing the exception handling piece that you guys have.",
+      "value": "Brindle at ~20% cheaper monthly rate but lacking exception handling and downstream workflow automation",
+      "quote": "It's about 20 percent cheaper than your monthly rate. But when I looked at their feature set, they're missing the exception handling piece that you guys have.",
       "confidence": 0.9
     }
   },
@@ -53,12 +53,12 @@
     "confidence": 0.0
   },
   "timeline": {
-    "expected_close_date": "2026-08-23",
-    "quote": "So realistically we're looking at, what, two to three weeks before we're fully signed if everyone's moving at normal speed? Yeah. If there's no weird hiccup, that's the timeline.",
-    "confidence": 0.75
+    "expected_close_date": "",
+    "quote": "So realistically we're looking at, what, two to three weeks before we're fully signed if everyone's moving at normal speed?",
+    "confidence": 0.6
   },
   "competitors_mentioned": [
-    "PulseStack"
+    "Brindle"
   ],
   "objections": [
     {
@@ -67,9 +67,9 @@
       "response_summary": "AE acknowledged flexibility, offered 15% as compromise, and committed to exploring creative structures (3-year blended rate, staggered payment, first-year discount with scheduled increase) to be presented by EOD Wednesday."
     },
     {
-      "objection": "Competitive pricing from PulseStack at 20% cheaper monthly rate",
+      "objection": "Competitive pricing from Brindle at 20% cheaper monthly rate",
       "handled": true,
-      "response_summary": "AE differentiated on feature completeness: Vantage includes exception handling and downstream workflow automation that PulseStack lacks, justifying price premium."
+      "response_summary": "AE differentiated on feature completeness: Vantage includes exception handling and downstream workflow automation that Brindle lacks, justifying price premium."
     }
   ],
   "next_steps": [
@@ -90,7 +90,7 @@
     },
     {
       "step": "Legal review of MSA redlines",
-      "owner": "Quartzlane legal",
+      "owner": "Kiteharbor legal",
       "due": "2026-08-09"
     },
     {
@@ -107,6 +107,6 @@
   "risks": [
     "Pricing gap: Prospect targeting 18% discount, AE positioned at 15% max; willingness to move contingent on deal structure creativity",
     "Legal redlines and security questionnaire may extend close timeline beyond 2-3 week estimate",
-    "Competitive pressure from PulseStack; cost sensitivity may resurface if Vantage cannot deliver on promised commercial alternatives"
+    "Competitive pressure from Brindle; cost sensitivity may resurface if Vantage cannot deliver on promised commercial alternatives"
   ]
 }

@@ -1,63 +1,63 @@
 Alex Chen (AE, Vantage): Hey Marcus, thanks so much for taking the time this morning. How's your day going so far?
 
-Marcus Webb (Head of Data, Saffron Analytics): Good, good. Busy as always, but I'm glad we're doing this. Been meaning to dig into Vantage for a few weeks now.
+Lena Marsh (Head of Data, Saffron Analytics): Good, good. Busy as always, but I'm glad we're doing this. Been meaning to dig into Vantage for a few weeks now.
 
 Alex Chen: I really appreciate that. And I know you're busy. Before we jump in, I'm curious—how was your weekend? Do anything fun?
 
-Marcus Webb: Oh, you know, just caught up on some yard work that's been piling up. Nothing too exciting.
+Lena Marsh: Oh, you know, just caught up on some yard work that's been piling up. Nothing too exciting.
 
 Alex Chen: Fair enough, fair enough. Well, I'm excited to show you what we've been doing. So I know from our last conversation that you're looking at real-time analytics and trying to cut down your reporting latency. Is that still the main pain point, or has anything shifted on your end?
 
-Marcus Webb: No, that's still front and center. Right now we're sitting at about two days for most of our standard reports to actually be accessible. And our business stakeholders are... well, they're frustrated, to put it mildly. We need to get that down to something like two hours. Maybe less if possible.
+Lena Marsh: No, that's still front and center. Right now we're sitting at about two days for most of our standard reports to actually be accessible. And our business stakeholders are... well, they're frustrated, to put it mildly. We need to get that down to something like two hours. Maybe less if possible.
 
 Alex Chen: Two days to two hours is a massive gap to close. What's causing most of that delay right now? Is it the extraction, transformation, or is it sitting in your warehouse?
 
-Marcus Webb: It's a combination, honestly. Our warehouse sync is manual right now. We're running batch jobs every six hours, and then there's transformation logic that lives in multiple places. It's a mess. We have an analytics engineer, Priya, who's been pretty involved in this evaluation. She's got some pretty specific technical requirements that I'm sure are going to come up.
+Lena Marsh: It's a combination, honestly. Our warehouse sync is manual right now. We're running batch jobs every six hours, and then there's transformation logic that lives in multiple places. It's a mess. We have an analytics engineer, Aisha, who's been pretty involved in this evaluation. She's got some pretty specific technical requirements that I'm sure are going to come up.
 
-Alex Chen: Perfect. Is Priya going to be able to join us, or is she catching up asynchronously?
+Alex Chen: Perfect. Is Aisha going to be able to join us, or is she catching up asynchronously?
 
-Marcus Webb: She'll probably review the recording. She's in another meeting right now, but she sent me a list of things to validate. API limits are a big one for us. We're processing about eight million events a day across our platform, and our current solution maxes out at like two million. So that's been a real constraint.
+Lena Marsh: She'll probably review the recording. She's in another meeting right now, but she sent me a list of things to validate. API limits are a big one for us. We're processing about eight million events a day across our platform, and our current solution maxes out at like two million. So that's been a real constraint.
 
 Alex Chen: Okay, so API throughput is critical. Got it. Let me start by showing you the data flow architecture. In Vantage, we handle... sorry, let me back up. How are you currently connecting your source systems to the warehouse?
 
-Marcus Webb: We're using Fivetran for some stuff, but we've kind of hit the ceiling with what they can do for us. And our warehouse is Snowflake.
+Lena Marsh: We're using Rowsync for some stuff, but we've kind of hit the ceiling with what they can do for us. And our warehouse is Snowflake.
 
 Alex Chen: Great, Snowflake. That's our sweet spot. So Vantage sits between your sources and Snowflake, and we handle the real-time sync and transformation in one place. We can handle up to 50 million events per day per pipeline, so you'd be well within headroom there.
 
-Marcus Webb: Okay, that's... that's actually really good. How do you handle the transformation logic itself?
+Lena Marsh: Okay, that's... that's actually really good. How do you handle the transformation logic itself?
 
-Alex Chen: So you define it once in our UI, and it runs on every sync cycle. We can do complex multi-step transformations, and you can also plug in SQL if you want fine-grained control. I'll show you in just a second. But before I do, the other thing Priya mentioned was SSO. What's your requirement there?
+Alex Chen: So you define it once in our UI, and it runs on every sync cycle. We can do complex multi-step transformations, and you can also plug in SQL if you want fine-grained control. I'll show you in just a second. But before I do, the other thing Aisha mentioned was SSO. What's your requirement there?
 
-Marcus Webb: Yeah, we need SSO for sure. It's not negotiable from a security standpoint. Our VP of Engineering, who owns the analytics tooling budget by the way, that's... that's a must-have. We're on Okta.
+Lena Marsh: Yeah, we need SSO for sure. It's not negotiable from a security standpoint. Our VP of Engineering, who owns the analytics tooling budget by the way, that's... that's a must-have. We're on Okta.
 
 Alex Chen: Got it. So I want to make sure I'm setting the right expectation here. SSO is available on our Professional tier and above. Our Starter plan doesn't include it, so if budget is a consideration, that's something to factor in. But on Professional, we support Okta, Azure, and a few others. It's full SAML 2.0.
 
-Marcus Webb: How much of a jump is Professional versus Starter?
+Lena Marsh: How much of a jump is Professional versus Starter?
 
 Alex Chen: It's about two X on the monthly commit. But you also get higher API limits, priority support, and you get SSO. Most teams I talk to land there pretty quickly because the security requirements kick in. Your VP of Engineering probably has a budget for that?
 
-Marcus Webb: Yeah, I mean, we do. I'd rather not spend it if I don't have to, but if SSO is the gate, then that's the gate. Can I see how the transformation piece works? That's really where I want to focus.
+Lena Marsh: Yeah, I mean, we do. I'd rather not spend it if I don't have to, but if SSO is the gate, then that's the gate. Can I see how the transformation piece works? That's really where I want to focus.
 
 Alex Chen: Absolutely. Let me pull up a real example. So this is a customer in the e-commerce space, similar event volume to you. They're ingesting clickstream data, and they need to deduplicate it, enrich it with user attributes, and then land it in Snowflake. The whole thing runs every 15 minutes. So you can see here, we're building the pipeline visually, but under the hood it's all SQL. You can edit the SQL directly if you want.
 
-Marcus Webb: Can you drill into that deduplication logic? How are you handling late arrivals?
+Lena Marsh: Can you drill into that deduplication logic? How are you handling late arrivals?
 
 Alex Chen: Good question. So we have a configurable window—you can set it to 30 minutes, an hour, whatever makes sense. Anything that arrives outside that window gets flagged, and you can choose to drop it or route it to a dead-letter table for manual review.
 
-Marcus Webb: And that runs inside Snowflake, or is it a separate compute?
+Lena Marsh: And that runs inside Snowflake, or is it a separate compute?
 
 Alex Chen: It runs inside Snowflake. We're not spinning up separate infrastructure. You're already paying for your warehouse compute, so why duplicate it, right?
 
-Marcus Webb: I like that. I'm going to want Priya to see this, obviously. Can we do a technical POC? I'd want to hook up one of our actual data sources and see if we can hit that two-hour latency target.
+Lena Marsh: I like that. I'm going to want Aisha to see this, obviously. Can we do a technical POC? I'd want to hook up one of our actual data sources and see if we can hit that two-hour latency target.
 
 Alex Chen: Totally. So we'd set you up with a sandbox environment, and you'd take the lead on the POC. We're there for support, but it's really your sandbox to experiment in. How long do you think you'd want to run it?
 
-Marcus Webb: Maybe two weeks? That gives Priya time to really kick the tires.
+Lena Marsh: Maybe two weeks? That gives Aisha time to really kick the tires.
 
 Alex Chen: Perfect. I'll get you access by end of day tomorrow. And let's schedule a follow-up call in two weeks to review results. Does next Friday work for a debrief?
 
-Marcus Webb: Next Friday should be fine. Let me just confirm with Priya that she's available. I'll send you a note tomorrow.
+Lena Marsh: Next Friday should be fine. Let me just confirm with Aisha that she's available. I'll send you a note tomorrow.
 
 Alex Chen: Sounds good. I'll get that sandbox spun up and send over the docs. Thanks again, Marcus.
 
-Marcus Webb: Yeah, thanks for the walkthrough. Talk soon.
+Lena Marsh: Yeah, thanks for the walkthrough. Talk soon.

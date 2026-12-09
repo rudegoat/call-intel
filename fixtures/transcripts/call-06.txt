@@ -6,9 +6,9 @@ Alex Chen: I do, I do. Well, I really appreciate you making time. So before we d
 
 Omar Reyes: Yeah, thanks. We're pretty excited about it, but it's creating all kinds of headaches on the ops side, honestly. Which is partly why I have some time to take this call. Our previous system was supposed to scale with us, and, uh, it really didn't.
 
-Alex Chen: I hear that a lot. So that was the CRM you mentioned in your email, the Meridian platform?
+Alex Chen: I hear that a lot. So that was the CRM you mentioned in your email, the Harborbase platform?
 
-Omar Reyes: Yeah, Meridian. We were with them for about two and a half years and finally pulled the plug last quarter. The final straw was we needed to migrate some historical data to a new system—we're actually implementing a fresh stack—and they just botched it. Like, we lost a pretty significant chunk of pipeline data in the export process.
+Omar Reyes: Yeah, Harborbase. We were with them for about two and a half years and finally pulled the plug last quarter. The final straw was we needed to migrate some historical data to a new system—we're actually implementing a fresh stack—and they just botched it. Like, we lost a pretty significant chunk of pipeline data in the export process.
 
 Alex Chen: Oh man, that's rough. Did you end up recovering any of that?
 
@@ -28,7 +28,7 @@ Omar Reyes: It's me and the sales ops team, really. I'm leading it. The CFO has 
 
 Alex Chen: That's helpful context. You know, I don't want to oversell Vantage, but what we've seen with retailers in your space is that the biggest win is usually real-time deal tracking that also integrates with your marketing and customer success stacks. So when new markets come online, you're not scrambling to set up reporting.
 
-Omar Reyes: Okay, so that actually sounds relevant. One thing I'm—I guess I'm a little gun shy after the Meridian thing. Like, how do I know Vantage actually delivers on that without having another situation where I'm scrambling to recover data or the system doesn't do what you're telling me it does?
+Omar Reyes: Okay, so that actually sounds relevant. One thing I'm—I guess I'm a little gun shy after the Harborbase thing. Like, how do I know Vantage actually delivers on that without having another situation where I'm scrambling to recover data or the system doesn't do what you're telling me it does?
 
 Alex Chen: That's a totally fair concern. And I respect that, honestly. What I'd like to do is set up a call for you with another retailer—bigger than you guys, actually, multi-region—who were in a really similar place. They had a bad experience with a previous vendor, they had a board mandate, and they implemented Vantage about eight months ago. Would it help to hear from them directly?
 

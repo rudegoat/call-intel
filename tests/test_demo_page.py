@@ -38,15 +38,21 @@ def test_page_states_the_demo_outcome_and_drops_the_browser_prompt(client):
     assert "mailto:surajsantlaniwork@gmail.com" in html
     assert "gtm_demo_key" in html
     assert "Locked" in html and "Unlocked" in html
-    assert "live demo instance on synthetic transcripts and demo data" in html
-    assert "9 calls across 6 accounts" in html
-    assert "8/8" in html
-    assert "4/8" in html and "7/8" in html
-    # Company and stage are real text, not only a flex gap. Fernworks' title
-    # is "Fernworks intro", so "Fernworks discovery" exists only with this space.
-    assert "esc(c.company)+'</span> '+" in html
-    assert "esc(c.stage)+'</span> '+" in html
-    assert "access key field at the top" in html
+    assert "synthetic transcripts" in html
+    assert "fictional" in html
+    assert "Sample results" in html and "Run live" in html
+    assert "Lumenfield" in html
+    assert "5/8" in html and "8/8" in html
+    assert "4/8" not in html
+    assert "https://github.com/rudegoat/call-intel" in html
+    assert "https://gtm-hub-bice.vercel.app" in html
+    assert "Built by Suraj Santlani" in html
+    assert "https://in.linkedin.com/in/freelancersuraj" in html
+    assert 'id="walkthrough" hidden' in html
+    assert "WEBHOOK_SECRET" not in html
+    # Company and stage are separate text nodes, so they cannot glue together.
+    assert "textContent = call.company" in html or 'el("td", null, call.company)' in html
+    assert "access key field in Run live" in html
 
 
 def test_unknown_browser_route_is_html_and_api_clients_stay_json(client):
@@ -116,3 +122,60 @@ def test_docs_exposed_when_flag_set(monkeypatch):
     finally:
         monkeypatch.delenv("ENABLE_API_DOCS", raising=False)
         _reload_app()
+
+
+def test_samples_need_no_key_and_match_the_fixtures(client):
+    res = client.get("/samples")
+    assert res.status_code == 200
+    body = res.json()
+    assert body["metrics"]["calls"] == 9
+    assert body["metrics"]["accounts"] == 6
+    assert body["metrics"]["threads"] == 3
+    assert body["metrics"]["coverage_before"] == 5
+    assert body["metrics"]["coverage_after"] == 8
+    assert body["metrics"]["progression_company"] == "Lumenfield"
+    assert "synthetic" in body["provenance"].lower()
+    html = client.get("/").text
+    assert "5/8 → 8/8" in html or "5/8 → 8/8" in html.replace("→", "→")
+    assert "Lumenfield" in html
+
+
+def test_walkthrough_video_is_absent_until_added(client):
+    missing = client.head("/walkthrough.mp4")
+    assert missing.status_code == 404
+    page = client.get("/", headers={"Accept": "text/html"})
+    assert 'id="walkthrough" hidden' in page.text
+
+
+def test_live_run_does_not_write_and_rate_limits(monkeypatch):
+    monkeypatch.setenv("DEMO_RATE_PER_HOUR", "1")
+    monkeypatch.delenv("UPSTASH_REDIS_REST_URL", raising=False)
+    monkeypatch.delenv("UPSTASH_REDIS_REST_TOKEN", raising=False)
+    monkeypatch.setattr(config, "MOCK", True)
+    monkeypatch.setattr(config, "ENABLE_WRITES", False)
+    monkeypatch.setattr(config, "WEBHOOK_SECRET", "sekrit")
+    from app import ratelimit
+    ratelimit._hits.clear()
+    ratelimit._daily_total[0] = 0
+    ratelimit._day_stamp[0] = ""
+
+    def boom(*_args, **_kwargs):
+        raise AssertionError("external write")
+
+    monkeypatch.setattr("app.runner.get_deals_client", boom)
+    monkeypatch.setattr("app.runner.send_digest", boom)
+    headers = {"X-Webhook-Secret": "sekrit"}
+    with TestClient(main.app) as client:
+        first = client.post("/process", json={"call_id": "call-01", "writeback": True}, headers=headers)
+        assert first.status_code == 200, first.text
+        body = first.json()
+        assert body["wrote"] is False
+        assert body["deal_id"] == ""
+        assert body["would_write"].startswith("Would write:")
+        assert "HubSpot" in body["would_write"]
+        assert "Traceback" not in first.text
+        second = client.post("/process", json={"call_id": "call-01"}, headers=headers)
+        assert second.status_code == 429
+        assert "live runs" in second.json()["detail"].lower()
+        assert second.headers["retry-after"]
+        assert "Traceback" not in second.text
