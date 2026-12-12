@@ -53,6 +53,26 @@ def test_page_states_the_demo_outcome_and_drops_the_browser_prompt(client):
     # Company and stage are separate text nodes, so they cannot glue together.
     assert "textContent = call.company" in html or 'el("td", null, call.company)' in html
     assert "access key field in Run live" in html
+    assert 'type="url"' not in html
+    assert "Please enter a URL" not in html
+    assert 'id="tab-live" aria-selected="true"' in html
+    assert html.index("Run live") < html.index("Sample results")
+    assert 'id="try-live"' in html
+    assert "Watch walkthrough" in html
+    assert "Use your own keys" in html
+    assert 'id="ownkey"' in html
+    assert "Remember on this device" in html
+    assert "platform.claude.com/keys/api-keys" in html
+    assert "never stored server-side or logged" in html
+    assert "Issued by Suraj" in html
+    assert "safe-area-inset-left" in html
+    assert "max-width: 1120px" in html
+    assert "font-size: 48px" in html and "line-height: 56px" in html
+    assert "font-size: 34px" in html and "line-height: 40px" in html
+    assert "font-size: 28px" in html and "line-height: 36px" in html
+    assert 'id="live-form"' in html
+    assert 'id="run-submit"' in html
+    assert 'addEventListener("submit"' in html
 
 
 def test_unknown_browser_route_is_html_and_api_clients_stay_json(client):

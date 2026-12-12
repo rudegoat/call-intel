@@ -7,9 +7,9 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 
 from app import config
 from app.demo_page import build_bundle, render_page
-from app.extractor import InputTooLarge
+from app.extractor import InputTooLarge, ProviderRejected
 from app.loader import FileLoader
-from app.ratelimit import RateLimited, check, client_id_from, limits
+from app.ratelimit import RateLimited, byok_per_hour, check, client_id_from, limits
 from app.runner import process_call, process_thread
 from app.thread import build_threads
 
@@ -17,6 +17,8 @@ log = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
 
 _ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+# Developer keys start with sk-ant-. Admin keys (sk-ant-admin) are rejected separately.
+_ANTHROPIC_KEY = re.compile(r"^sk-ant-[A-Za-z0-9_\-]{16,220}$")
 _docs_on = config.ENABLE_API_DOCS
 app = FastAPI(
     title="call-intel",
@@ -32,16 +34,52 @@ def _authorize(secret: str) -> None:
         raise HTTPException(status_code=401, detail="invalid access key")
 
 
-def _limit(request: Request, units: int = 1) -> None:
+def _limit(request: Request, units: int = 1, tier: str = "owner") -> None:
     try:
         for _ in range(max(1, units)):
-            check(client_id_from(request))
+            check(client_id_from(request), tier=tier)
     except RateLimited as limited:
         raise HTTPException(
             status_code=429,
             detail=str(limited),
             headers={"Retry-After": str(limited.retry_after)},
         )
+
+
+def _visitor_key(payload: dict) -> str:
+    """Return a visitor Anthropic key, or "" when the field was not sent.
+
+    A present but invalid key is an error. It must not fall through to the
+    owner's key, and the submitted value is never copied into the response.
+    """
+    if "anthropic_api_key" not in payload:
+        return ""
+    raw = payload.get("anthropic_api_key")
+    if not isinstance(raw, str):
+        raise HTTPException(status_code=422, detail="Send the Anthropic key as text.")
+    key = raw.strip()
+    if not key:
+        return ""
+    if key.startswith("sk-ant-admin"):
+        raise HTTPException(
+            status_code=422,
+            detail="Use a Developer API key, not an Admin key. Nothing was written.",
+        )
+    if not _ANTHROPIC_KEY.fullmatch(key):
+        raise HTTPException(
+            status_code=422,
+            detail="That doesn't look like an Anthropic API key. A Developer key starts with sk-ant-.",
+        )
+    return key
+
+
+def _credentials(payload: dict, secret: str) -> tuple[str, str | None]:
+    """(tier, api_key). A visitor key is used instead of the owner's key."""
+    user_key = _visitor_key(payload)
+    if user_key:
+        return "byok", user_key
+    _authorize(secret)
+    return "owner", None
 
 
 def _check_id(value: str) -> str:
@@ -85,6 +123,7 @@ def health():
         "writes": config.ENABLE_WRITES,
         "rate_per_hour": per_hour,
         "daily_cap": daily_cap,
+        "byok_rate_per_hour": byok_per_hour(),
     }
 
 
@@ -121,15 +160,18 @@ def transcript(call_id: str):
 def process(payload: dict, request: Request,
             x_webhook_secret: str = Header(default="")):
     _small_body(request)
-    _authorize(x_webhook_secret)
-    _limit(request, 1)
+    tier, api_key = _credentials(payload, x_webhook_secret)
     call_id = _check_id(str(payload.get("call_id", "")))
+    _limit(request, 1, tier)
     try:
-        return process_call(call_id, writeback=_writes(payload))
+        return process_call(call_id, writeback=_writes(payload), api_key=api_key)
     except KeyError:
         raise HTTPException(status_code=404, detail="That call isn't in the sample set.")
     except InputTooLarge as exc:
         raise HTTPException(status_code=413, detail=str(exc))
+    except ProviderRejected as exc:
+        log.warning("provider rejected a key for %s", call_id)
+        raise HTTPException(status_code=401, detail=str(exc))
     except HTTPException:
         raise
     except Exception:
@@ -144,18 +186,21 @@ def process(payload: dict, request: Request,
 def process_thread_endpoint(payload: dict, request: Request,
                             x_webhook_secret: str = Header(default="")):
     _small_body(request)
-    _authorize(x_webhook_secret)
+    tier, api_key = _credentials(payload, x_webhook_secret)
     thread_id = _check_id(str(payload.get("thread", "")))
     grouped = build_threads(FileLoader().list_calls())
     if thread_id not in grouped:
         raise HTTPException(status_code=404, detail="That thread isn't in the sample set.")
-    _limit(request, len(grouped[thread_id]))
+    _limit(request, len(grouped[thread_id]), tier)
     try:
-        return process_thread(thread_id, writeback=_writes(payload))
+        return process_thread(thread_id, writeback=_writes(payload), api_key=api_key)
     except KeyError:
         raise HTTPException(status_code=404, detail="That thread isn't in the sample set.")
     except InputTooLarge:
         raise HTTPException(status_code=413, detail="A transcript in that thread is over the demo size cap.")
+    except ProviderRejected as exc:
+        log.warning("provider rejected a key for thread %s", thread_id)
+        raise HTTPException(status_code=401, detail=str(exc))
     except HTTPException:
         raise
     except Exception:
@@ -195,7 +240,8 @@ NOT_FOUND_PAGE = """<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
  body{font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:#FAFAFA;color:#0A0A0A;margin:0;
-      padding:40px 16px}
+      padding:48px max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left));
+      font-size:16px;line-height:26px}
  .card{background:#fff;border:1px solid #E5E7EB;border-radius:12px;
        box-shadow:0 1px 2px rgba(10,10,10,.04);padding:24px;max-width:640px;margin:0 auto}
  h1{font-size:24px;margin:0 0 8px;letter-spacing:-.02em}

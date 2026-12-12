@@ -12,9 +12,8 @@ from app.schema import CallExtraction
 from app.thread import build_threads, coverage, diff
 
 PROVENANCE = (
-    "Saved sample output from the synthetic corpus. "
-    "Companies, people, and figures are fictional. "
-    "This is not a live model call and not a fact about a real company."
+    "Synthetic transcripts, saved from an earlier extraction. "
+    "Private sales calls are not public, so these companies and people are fictional."
 )
 
 
@@ -123,9 +122,9 @@ PAGE = r"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Call Intel — sales call extraction</title>
-<meta name="description" content="Turn a sales call into evidence-backed MEDDPICC. Sample results from a synthetic corpus, or a rate-limited live run.">
+<meta name="description" content="Turn a sales call into quote-backed MEDDPICC. Run a sample call live, or read the saved results.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -139,11 +138,14 @@ PAGE = r"""<!doctype html>
   --muted: #6B7280;
   --accent: #4F46E5;
   --accent-ink: #3730A3;
-  --shadow: 0 1px 2px rgba(10,10,10,.04), 0 8px 24px rgba(10,10,10,.04);
+  --shadow: 0 1px 2px rgba(10,10,10,.04), 0 12px 32px rgba(10,10,10,.05);
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pad: 24px;
+  --section: 96px;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -151,120 +153,212 @@ body {
   color: var(--text);
   font-family: var(--sans);
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 26px;
 }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 a { color: var(--accent-ink); }
+p { margin: 0; }
+h1 {
+  margin: 0;
+  font-size: 48px;
+  line-height: 56px;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  max-width: 14em;
+}
+h2 {
+  margin: 0 0 24px;
+  font-size: 28px;
+  line-height: 36px;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+h3 { margin: 0; font-size: 16px; line-height: 26px; font-weight: 600; }
 .skip {
-  position: absolute; left: 16px; top: -40px; background: var(--surface);
+  position: absolute; left: 16px; top: -48px; background: var(--surface);
   padding: 8px 12px; border-radius: 8px; z-index: 40;
 }
 .skip:focus { top: 8px; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-left: max(var(--pad), env(safe-area-inset-left));
+  padding-right: max(var(--pad), env(safe-area-inset-right));
+}
 .topbar {
   position: sticky; top: 0; z-index: 20;
   background: rgba(255,255,255,.92);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
-.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; min-height: 56px; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px 16px; min-height: 64px; flex-wrap: wrap;
+}
+.brand {
+  display: flex; align-items: center; gap: 8px; color: var(--text);
+  text-decoration: none; font-weight: 600; white-space: nowrap;
+}
 .nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-.nav a.quiet { color: var(--text); text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 10px; border-radius: 8px; }
+.nav a.quiet {
+  color: var(--text); text-decoration: none; font-size: 16px; line-height: 26px;
+  font-weight: 500; padding: 8px 10px; border-radius: 8px;
+}
 .nav a.quiet:hover { background: #F3F4F6; }
 .btn {
-  display: inline-flex; align-items: center; justify-content: center;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   background: var(--accent); color: #fff; border: 1px solid transparent;
-  border-radius: 8px; padding: 8px 14px; font: inherit; font-size: 14px; font-weight: 600;
-  text-decoration: none; cursor: pointer;
+  border-radius: 8px; padding: 10px 16px; font: inherit; font-size: 16px;
+  line-height: 26px; font-weight: 600; text-decoration: none; cursor: pointer;
 }
 .btn:hover { background: #4338CA; }
 .btn:disabled { opacity: .55; cursor: wait; }
 .btn.ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
 .btn.ghost:hover { background: #F3F4F6; }
-.btn.small { padding: 6px 12px; }
-main { padding: 40px 0 64px; }
-.hero h1 {
-  margin: 0;
-  font-size: 40px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 600;
-  max-width: 18em;
+.btn.small { padding: 6px 12px; font-size: 13px; line-height: 20px; }
+.hero { padding-top: 48px; }
+.block { padding-top: var(--section); }
+#demo, #walkthrough { scroll-margin-top: 80px; }
+#live-detail { margin-top: 24px; }
+.sub { margin-top: 16px; max-width: 40em; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.metrics {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px; margin-top: 32px;
 }
-.sub { color: var(--muted); font-size: 16px; max-width: 42em; margin: 12px 0 0; }
-.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px; }
-.metric, .card, .step {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow);
+.metric, .card, .table-card, .detail, .field {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
 }
-.metric { padding: 16px 16px 14px; }
-.metric .k { color: var(--muted); font-size: 13px; font-weight: 500; }
-.metric .v { margin-top: 8px; font-size: 28px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; }
-.metric .c { margin-top: 6px; color: var(--muted); font-size: 13px; }
-section { margin-top: 56px; }
-.kicker { margin: 0 0 8px; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
-h2 { margin: 0 0 16px; font-size: 24px; letter-spacing: -0.02em; font-weight: 600; }
-.pipeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-.step { padding: 16px; }
-.step .n {
+.metric, .card { box-shadow: var(--shadow); }
+.metric { padding: 24px; min-width: 0; }
+.metric .k, .hint, .note, .field .name, .small {
+  color: var(--muted); font-size: 13px; line-height: 20px; font-weight: 500;
+}
+.metric .v {
+  margin-top: 8px; font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: -0.03em;
+}
+.metric .c { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 20px; }
+.stepper-scroll { max-width: 100%; }
+.stepper {
+  list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px; margin: 0; padding: 0;
+}
+.stepper li { position: relative; min-width: 0; }
+.stepper li:not(:last-child)::before {
+  content: ""; position: absolute; top: 15px; left: 32px; right: 8px;
+  height: 1px; background: var(--border);
+}
+.stepper .n {
+  position: relative; z-index: 1;
   display: inline-flex; align-items: center; justify-content: center;
-  width: 24px; height: 24px; border-radius: 999px; border: 1px solid var(--border);
-  font-size: 12px; font-weight: 600; color: var(--muted);
+  width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--border);
+  background: #fff; font-size: 13px; line-height: 20px; font-weight: 600;
 }
-.step h3 { margin: 12px 0 4px; font-size: 14px; font-weight: 600; }
-.step p { margin: 0; color: var(--muted); font-size: 13px; }
-.card { padding: 8px; }
-.tabs { display: flex; gap: 4px; padding: 4px; }
-.tabs button[role="tab"] {
-  flex: 1; border: 0; background: transparent; color: var(--muted);
-  font: inherit; font-size: 14px; font-weight: 600; padding: 8px 12px; border-radius: 8px; cursor: pointer;
+.stepper h3 { margin: 12px 0 4px; }
+.stepper p { color: var(--muted); font-size: 13px; line-height: 20px; }
+.card { padding: 24px; min-width: 0; }
+.demo-card { box-shadow: 0 1px 2px rgba(10,10,10,.04), 0 16px 40px rgba(10,10,10,.06); }
+.honesty { color: var(--muted); margin-bottom: 24px; }
+.tabs, .modes {
+  display: flex; gap: 4px; padding: 4px; background: #F3F4F6; border-radius: 12px;
 }
-.tabs button[aria-selected="true"] { background: var(--bg); color: var(--text); box-shadow: inset 0 0 0 1px var(--border); }
-.panel { padding: 8px 12px 16px; }
-.note { color: var(--muted); font-size: 14px; margin: 8px 0 16px; }
-.table-scroll { max-height: 380px; overflow: auto; border: 1px solid var(--border); border-radius: 12px; }
-table { width: 100%; border-collapse: collapse; min-width: 640px; }
-th, td { padding: 10px 12px; text-align: left; font-size: 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-th {
-  position: sticky; top: 0; background: #fff; z-index: 1;
-  color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
-  box-shadow: inset 0 -1px 0 var(--border);
+.tabs button, .modes button {
+  flex: 1 1 auto; border: 0; background: transparent; color: var(--muted);
+  font: inherit; font-size: 16px; line-height: 26px; font-weight: 600;
+  padding: 8px 12px; border-radius: 8px; cursor: pointer; min-width: 0;
 }
-td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-tbody tr:nth-child(even) { background: #FAFAFA; }
-tbody tr:hover { background: #F3F4F6; }
-tbody tr[aria-selected="true"] { background: #EEF2FF; }
-.mono { font-family: var(--mono); font-size: 12px; }
-.pill {
-  display: inline-flex; align-items: center; border-radius: 999px;
-  border: 1px solid var(--border); background: #FAFAFA; color: var(--text);
-  padding: 2px 8px; font-size: 12px; font-weight: 500; white-space: nowrap;
+.tabs button[aria-selected="true"], .modes button[aria-checked="true"] {
+  background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(10,10,10,.06);
 }
-.pill.accent { background: #EEF2FF; border-color: #E0E7FF; color: var(--accent-ink); }
-.detail { margin-top: 16px; border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-.detail h3 { margin: 0; font-size: 18px; letter-spacing: -0.02em; }
-.head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
-.field { border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
-.field .name { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
-.field .value { margin-top: 6px; font-size: 14px; }
-.field blockquote { margin: 8px 0 0; color: var(--muted); font-size: 13px; border-left: 2px solid var(--border); padding-left: 8px; }
-.bar { height: 4px; background: #F3F4F6; border-radius: 999px; margin-top: 8px; }
-.bar i { display: block; height: 4px; border-radius: 999px; background: var(--accent); }
-.list { margin: 8px 0 0; padding-left: 18px; }
-.list li { margin: 4px 0; font-size: 14px; }
-.transcript {
-  margin-top: 12px; max-height: 280px; overflow: auto; white-space: pre-wrap;
-  background: #FAFAFA; border: 1px solid var(--border); border-radius: 12px;
-  padding: 12px; font-size: 13px; line-height: 1.55;
+#tab-live[aria-selected="true"] { background: var(--accent); color: #fff; }
+.badge {
+  display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 999px;
+  background: var(--accent); color: #fff; font-size: 11px; line-height: 18px;
+  font-weight: 600; vertical-align: 1px;
 }
-.keyrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 16px; }
-.keyrow input {
-  flex: 1 1 200px; min-width: 0; border: 1px solid var(--border); border-radius: 8px;
-  padding: 8px 12px; font: inherit; font-size: 14px; background: #fff; color: var(--text);
+#tab-live[aria-selected="true"] .badge { background: #fff; color: var(--accent-ink); }
+.panel { padding-top: 24px; }
+.stack { display: flex; flex-direction: column; gap: 24px; }
+.fields { display: flex; flex-direction: column; gap: 8px; }
+.field-label { display: flex; align-items: center; gap: 8px; }
+.field-label label, .check { font-weight: 600; }
+.check { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.info {
+  width: 22px; height: 22px; border-radius: 999px; border: 1px solid var(--border);
+  background: #fff; color: var(--muted); font: inherit; font-size: 13px; line-height: 20px;
+  font-weight: 600; padding: 0; cursor: pointer; flex: 0 0 auto;
 }
-.state { font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 8px; border: 1px solid var(--border); }
+.info:hover { border-color: var(--accent); color: var(--accent-ink); }
+.popover {
+  border: 1px solid var(--border); border-radius: 12px; background: #FAFAFA; padding: 16px 16px 16px 20px;
+}
+.popover ol { margin: 8px 0 0; padding-left: 20px; }
+.popover li { margin: 8px 0; }
+.popover p { margin-top: 12px; }
+input, select {
+  width: 100%; min-width: 0; border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px 12px; font: inherit; font-size: 16px; line-height: 26px;
+  background: #fff; color: var(--text);
+}
+input[type="checkbox"] { width: 16px; height: 16px; padding: 0; flex: 0 0 auto; }
+input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #B91C1C; }
+.field-error {
+  color: #991B1B; background: #FEF2F2; border: 1px solid #FECACA;
+  border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 20px;
+}
+.keyrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.keyrow input { flex: 1 1 180px; width: auto; }
+.state { font-size: 13px; line-height: 20px; font-weight: 600; border-radius: 999px; padding: 2px 8px; border: 1px solid var(--border); }
 .state.locked { background: #F3F4F6; color: var(--muted); }
 .state.unlocked { background: #EEF2FF; color: var(--accent-ink); border-color: #E0E7FF; }
 .keyrow.attention input { border-color: var(--accent); }
-.skel { display: grid; gap: 8px; margin-top: 12px; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.table-card { padding: 24px; min-width: 0; max-width: 100%; }
+.table-card h3 { margin-bottom: 16px; }
+.table-scroll { overflow-x: auto; max-width: 100%; }
+table { width: 100%; border-collapse: collapse; min-width: 640px; }
+th, td {
+  padding: 10px 12px; text-align: left; font-size: 16px; line-height: 26px;
+  border-bottom: 1px solid var(--border); vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+th {
+  color: var(--muted); font-size: 13px; line-height: 20px; font-weight: 600;
+  letter-spacing: .04em; text-transform: uppercase;
+}
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tbody tr:nth-child(even) { background: #FAFAFA; }
+tbody tr:hover { background: #F3F4F6; }
+tbody tr[aria-selected="true"] { background: #EEF2FF; }
+.mono { font-family: var(--mono); font-size: 13px; line-height: 20px; }
+.pill {
+  display: inline-flex; align-items: center; border-radius: 999px;
+  border: 1px solid var(--border); background: #FAFAFA; color: var(--text);
+  padding: 2px 8px; font-size: 13px; line-height: 20px; font-weight: 500; white-space: nowrap;
+}
+.pill.accent { background: #EEF2FF; border-color: #E0E7FF; color: var(--accent-ink); }
+.detail { margin-top: 0; padding: 24px; }
+.head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.head h3 { letter-spacing: -0.02em; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.field { padding: 16px; min-width: 0; }
+.field .name { font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.field .value { margin-top: 8px; }
+.field blockquote {
+  margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 20px;
+  border-left: 2px solid var(--border); padding-left: 8px;
+}
+.bar { height: 4px; background: #F3F4F6; border-radius: 999px; margin-top: 8px; }
+.bar i { display: block; height: 4px; border-radius: 999px; background: var(--accent); }
+.list { margin: 8px 0 0; padding-left: 18px; }
+.list li { margin: 4px 0; }
+.transcript {
+  margin-top: 12px; max-height: 280px; overflow: auto; white-space: pre-wrap;
+  background: #FAFAFA; border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px; font-size: 13px; line-height: 20px;
+}
+.skel { display: grid; gap: 8px; }
 .skel i {
   display: block; height: 12px; border-radius: 6px;
   background: linear-gradient(90deg, #F3F4F6 0%, #E5E7EB 50%, #F3F4F6 100%);
@@ -272,28 +366,34 @@ tbody tr[aria-selected="true"] { background: #EEF2FF; }
 }
 .skel i.short { width: 55%; }
 @keyframes shine { from { background-position: 100% 0; } to { background-position: -100% 0; } }
-.err { color: #991B1B; background: #FEF2F2; border: 1px solid #FECACA; border-radius: 8px; padding: 10px 12px; font-size: 14px; }
-.writebox { margin-top: 12px; border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #FAFAFA; font-size: 14px; }
+.err, .ok { border-radius: 8px; padding: 10px 12px; }
+.err { color: #991B1B; background: #FEF2F2; border: 1px solid #FECACA; }
+.ok { color: #065F46; background: #ECFDF5; border: 1px solid #A7F3D0; }
+.writebox { border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: #FAFAFA; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip {
-  border: 1px solid var(--border); background: var(--surface); border-radius: 999px;
-  padding: 6px 10px; font-size: 13px; font-weight: 500;
+.video-frame {
+  position: relative; width: 100%; padding-top: 56.25%; background: #0A0A0A;
+  border-radius: 12px; overflow: hidden;
 }
-.video-frame { position: relative; width: 100%; padding-top: 56.25%; background: #0A0A0A; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
 .video-frame video { position: absolute; inset: 0; width: 100%; height: 100%; }
-footer { border-top: 1px solid var(--border); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
-footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-footer a { color: var(--muted); }
-@media (max-width: 900px) {
-  .metrics { grid-template-columns: 1fr 1fr; }
-  .pipeline { grid-template-columns: 1fr; }
-  .grid { grid-template-columns: 1fr; }
-  .hero h1 { font-size: 30px; }
+footer {
+  margin-top: var(--section); border-top: 1px solid var(--border);
+  padding: 24px 0 48px; color: var(--muted); font-size: 13px; line-height: 20px;
 }
-@media (max-width: 640px) {
-  .wrap { padding: 0 16px; }
-  main { padding-top: 24px; }
-  .topbar-inner { padding: 8px 0; }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
+footer a { color: var(--muted); }
+@media (max-width: 1023px) {
+  .metrics { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  .stepper { grid-template-columns: 1fr; gap: 20px; }
+  .stepper li:not(:last-child)::before { display: none; }
+}
+@media (max-width: 700px) {
+  :root { --pad: 16px; --section: 64px; }
+  h1 { font-size: 34px; line-height: 40px; }
+  .hero { padding-top: 32px; }
+  .grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -316,115 +416,145 @@ footer a { color: var(--muted); }
   </div>
 </header>
 <main>
-  <div class="wrap">
-    <section class="hero" aria-labelledby="outcome">
-      <p class="kicker">Sales call intelligence</p>
-      <h1 id="outcome">Evidence-backed MEDDPICC from the call, ready for the deal record.</h1>
-      <p class="sub">Open saved extractions from @@CALLS@@ synthetic calls, or run the live pipeline with an access key. This is a live demo on synthetic transcripts. The companies and people are fictional.</p>
+  <section class="hero" aria-labelledby="outcome">
+    <div class="wrap">
+      <h1 id="outcome">Turn a sales call into MEDDPICC.</h1>
+      <p class="sub">Each field keeps the quote behind it. Try a live run, or read the saved results.</p>
+      <div class="actions">
+        <a class="btn" href="#demo" id="try-live">Try it live</a>
+        <a class="btn ghost" href="#walkthrough" id="watch-walk">Watch walkthrough</a>
+      </div>
       <div class="metrics">
-        <article class="metric"><div class="k">Sample calls</div><div class="v">@@CALLS@@</div><p class="c">Committed fixtures, not a live customer.</p></article>
-        <article class="metric"><div class="k">Fictional accounts</div><div class="v">@@ACCOUNTS@@</div><p class="c">Invented so the demo never describes a real company.</p></article>
-        <article class="metric"><div class="k">Multi-call threads</div><div class="v">@@THREADS@@</div><p class="c">Follow-ups diffed against the prior call.</p></article>
-        <article class="metric"><div class="k">@@COMPANY@@ confirmed</div><div class="v">@@BEFORE@@/8 → @@AFTER@@/8</div><p class="c">@@CAPTION@@</p></article>
+        <article class="metric"><div class="k">Sample calls</div><div class="v">@@CALLS@@</div><p class="c">Fixture corpus</p></article>
+        <article class="metric"><div class="k">Accounts</div><div class="v">@@ACCOUNTS@@</div><p class="c">Named in the scripts</p></article>
+        <article class="metric"><div class="k">Follow-up threads</div><div class="v">@@THREADS@@</div><p class="c">Compared call to call</p></article>
+        <article class="metric"><div class="k">Coverage</div><div class="v">@@BEFORE@@/8 → @@AFTER@@/8</div><p class="c">@@CAPTION@@</p></article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section aria-labelledby="how">
-      <p class="kicker">How it works</p>
-      <h2 id="how">From transcript to a deal note</h2>
-      <div class="pipeline">
-        <article class="step"><span class="n">1</span><h3>Load</h3><p>File fixtures shaped like a Gong transcript. A Gong loader can use the same fields.</p></article>
-        <article class="step"><span class="n">2</span><h3>Extract</h3><p>Claude returns JSON for MEDDPICC, budget, timeline, objections, and next steps.</p></article>
-        <article class="step"><span class="n">3</span><h3>Validate</h3><p>Pydantic checks the shape. A bad response is retried with the error, up to 3 attempts.</p></article>
-        <article class="step"><span class="n">4</span><h3>Diff</h3><p>A follow-up is compared with the previous call: coverage, objections, competitors.</p></article>
-        <article class="step"><span class="n">5</span><h3>Write back</h3><p>HubSpot deal, associations, and a Slack digest. Off unless ENABLE_WRITES is set.</p></article>
+  <section class="block" aria-labelledby="how">
+    <div class="wrap">
+      <h2 id="how">How it works</h2>
+      <div class="stepper-scroll">
+        <ol class="stepper">
+          <li><span class="n">1</span><h3>Load</h3><p>Read the transcript.</p></li>
+          <li><span class="n">2</span><h3>Extract</h3><p>Ask Claude for MEDDPICC JSON.</p></li>
+          <li><span class="n">3</span><h3>Validate</h3><p>Check the shape, then retry.</p></li>
+          <li><span class="n">4</span><h3>Diff</h3><p>Compare a follow-up with the prior call.</p></li>
+          <li><span class="n">5</span><h3>Plan the write</h3><p>HubSpot and Slack stay off here.</p></li>
+        </ol>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="demo" aria-labelledby="demo-title">
-      <p class="kicker">Demo</p>
-      <h2 id="demo-title">Sample results, or a live run</h2>
-      <div class="card">
+  <section class="block" id="demo" aria-labelledby="demo-title">
+    <div class="wrap">
+      <h2 id="demo-title">Run a call</h2>
+      <div class="card demo-card">
+        <p class="honesty">Sample calls are synthetic transcripts. The companies and people are fictional, because private sales calls are not public.</p>
         <div class="tabs" role="tablist" aria-label="Demo mode">
-          <button type="button" role="tab" id="tab-sample" aria-selected="true" aria-controls="panel-sample">Sample results</button>
-          <button type="button" role="tab" id="tab-live" aria-selected="false" aria-controls="panel-live" tabindex="-1">Run live</button>
+          <button type="button" role="tab" id="tab-live" aria-selected="true" aria-controls="panel-live">Run live <span class="badge">Try it live</span></button>
+          <button type="button" role="tab" id="tab-sample" aria-selected="false" aria-controls="panel-sample" tabindex="-1">Sample results</button>
         </div>
-        <div id="panel-sample" class="panel" role="tabpanel" aria-labelledby="tab-sample">
-          <p class="note">Saved output from an earlier extraction of this corpus. No access key, no model call, and no CRM write. @@FULL@@ of @@CALLS@@ calls confirm all 8 MEDDPICC elements. Confirmed means confidence of at least 0.8.</p>
-          <h3 style="margin:0 0 8px;font-size:14px;">Deal threads</h3>
-          <div class="table-scroll" style="max-height:none;margin-bottom:16px;">
-            <table>
-              <thead><tr><th>Account</th><th>Path</th><th class="num">Confirmed</th><th>What changed</th></tr></thead>
-              <tbody id="thread-body"></tbody>
-            </table>
-          </div>
-          <h3 style="margin:0 0 8px;font-size:14px;">Calls</h3>
-          <div class="table-scroll">
-            <table>
-              <thead><tr><th>Call</th><th>Account</th><th>Stage</th><th>Sentiment</th><th class="num">Confirmed</th><th></th></tr></thead>
-              <tbody id="sample-body"></tbody>
-            </table>
-          </div>
-          <div id="sample-detail" class="detail" aria-live="polite"></div>
+        <div id="panel-live" class="panel" role="tabpanel" aria-labelledby="tab-live">
+          <form id="live-form" class="stack" autocomplete="off" novalidate>
+            <div class="modes" role="radiogroup" aria-label="API key source">
+              <button type="button" role="radio" id="mode-own" aria-checked="true">Use your own keys</button>
+              <button type="button" role="radio" id="mode-demo" aria-checked="false" tabindex="-1">Demo access key</button>
+            </div>
+            <div id="own-fields" class="fields">
+              <div class="field-label">
+                <label for="ownkey">Anthropic API key</label>
+                <button type="button" class="info" id="info-anthropic" aria-expanded="false" aria-controls="pop-anthropic" aria-label="How to create an Anthropic API key">i</button>
+              </div>
+              <div id="pop-anthropic" class="popover" role="dialog" aria-labelledby="pop-anthropic-title" hidden>
+                <p id="pop-anthropic-title"><strong>Create an Anthropic key</strong></p>
+                <ol>
+                  <li>Open <a href="https://platform.claude.com/keys/api-keys" target="_blank" rel="noopener">platform.claude.com/keys/api-keys</a> and sign in.</li>
+                  <li>Click Create key. If it offers other ways to connect, choose an API key. Name it, pick a short expiry, link it to yourself, and scope it to one workspace.</li>
+                  <li>Copy the key. The console shows it once. Use a Developer key, not an Admin key.</li>
+                  <li>Calls spend prepaid credits. New accounts sometimes show promotional credit on the Billing page; otherwise buy a few dollars at <a href="https://platform.claude.com/settings/billing" target="_blank" rel="noopener">platform.claude.com/settings/billing</a>. One extraction on Haiku is about $0.01. Set a low spend limit in the console before you run.</li>
+                </ol>
+                <p>The key is sent only with this request, never stored server-side or logged. It may stay in this browser's localStorage only if you tick Remember on this device.</p>
+                <button type="button" class="btn ghost small pop-close">Close</button>
+              </div>
+              <input id="ownkey" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="sk-ant-..." aria-describedby="form-error">
+              <label class="check" for="remember"><input id="remember" type="checkbox"> Remember on this device</label>
+            </div>
+            <div id="demo-fields" class="fields" hidden>
+              <div class="field-label">
+                <label for="keyfield">Demo access key</label>
+                <button type="button" class="info" id="info-access" aria-expanded="false" aria-controls="pop-access" aria-label="How to request a demo access key">i</button>
+              </div>
+              <div id="pop-access" class="popover" role="dialog" aria-labelledby="pop-access-title" hidden>
+                <p id="pop-access-title"><strong>Demo access key</strong></p>
+                <p>Issued by Suraj. Email <a href="mailto:surajsantlaniwork@gmail.com">surajsantlaniwork@gmail.com</a> and ask for a Call Intel demo key.</p>
+                <p>That key uses his Anthropic account, so those runs stay on the tighter demo limit.</p>
+                <button type="button" class="btn ghost small pop-close">Close</button>
+              </div>
+              <div class="keyrow" id="keycard">
+                <span class="state locked" id="keystate">Locked</span>
+                <input id="keyfield" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Demo access key" aria-label="Demo access key">
+                <button type="button" class="btn ghost small" id="keysave">Save</button>
+              </div>
+            </div>
+            <p id="form-error" class="field-error" hidden></p>
+            <div class="fields">
+              <label for="call-pick">Sample call</label>
+              <select id="call-pick" name="call_id"></select>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn" id="run-submit">Run extraction</button>
+              <button type="button" class="btn ghost" id="run-thread" hidden>Run this thread</button>
+            </div>
+            <p id="run-status" class="hint" role="status"></p>
+            <p class="hint" id="write-state">HubSpot and Slack stay off. Your key: <span id="byok-hour">20</span>/hour. Demo key: <span id="rate-hour">5</span>/hour and <span id="daily-cap">40</span>/day.</p>
+          </form>
+          <div id="live-detail" class="stack" aria-live="polite" hidden></div>
         </div>
-        <div id="panel-live" class="panel" role="tabpanel" aria-labelledby="tab-live" hidden>
-          <p class="note" id="write-state">HubSpot and Slack writes are off on this server unless ENABLE_WRITES is set. A live run still extracts and shows what it would write.</p>
-          <div class="keyrow" id="keycard">
-            <span class="state locked" id="keystate">Locked</span>
-            <input id="keyfield" type="password" autocomplete="off" spellcheck="false" placeholder="Demo access key" aria-label="Demo access key">
-            <button type="button" class="btn" id="keysave">Save</button>
-            <span class="note" style="margin:0;">No key? Request access: <a href="mailto:surajsantlaniwork@gmail.com">surajsantlaniwork@gmail.com</a></span>
+        <div id="panel-sample" class="panel" role="tabpanel" aria-labelledby="tab-sample" hidden>
+          <div class="stack">
+            <div class="table-card">
+              <h3>Deal threads</h3>
+              <div class="table-scroll">
+                <table>
+                  <thead><tr><th>Account</th><th>Path</th><th class="num">Confirmed</th><th>What changed</th></tr></thead>
+                  <tbody id="thread-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="table-card">
+              <h3>Calls</h3>
+              <div class="table-scroll">
+                <table>
+                  <thead><tr><th>Call</th><th>Account</th><th>Stage</th><th>Sentiment</th><th class="num">Confirmed</th><th></th></tr></thead>
+                  <tbody id="sample-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <div id="sample-detail" aria-live="polite"></div>
           </div>
-          <div class="table-scroll">
-            <table>
-              <thead><tr><th>Call</th><th>Account</th><th>Stage</th><th class="num">Saved coverage</th><th></th></tr></thead>
-              <tbody id="live-body"></tbody>
-            </table>
-          </div>
-          <h3 style="margin:16px 0 8px;font-size:14px;">Threads</h3>
-          <div class="table-scroll" style="max-height:none;">
-            <table>
-              <thead><tr><th>Thread</th><th>Account</th><th>Calls</th><th></th></tr></thead>
-              <tbody id="live-threads"></tbody>
-            </table>
-          </div>
-          <div id="live-detail" class="detail" aria-live="polite" hidden></div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="walkthrough" hidden aria-labelledby="walk-title">
-      <p class="kicker">Walkthrough</p>
-      <h2 id="walk-title">See a run from the outside</h2>
-      <div class="video-frame">
-        <video id="walkvideo" controls preload="metadata" playsinline></video>
+  <section class="block" id="walkthrough" hidden aria-labelledby="walk-title">
+    <div class="wrap">
+      <h2 id="walk-title">Watch a run</h2>
+      <div class="card">
+        <p id="walk-missing" class="honesty" hidden>The walkthrough video is not on this server yet.</p>
+        <div class="video-frame" id="walk-frame">
+          <video id="walkvideo" controls preload="metadata" playsinline></video>
+        </div>
       </div>
-    </section>
-
-    <section aria-labelledby="stack-title">
-      <p class="kicker">Built with</p>
-      <h2 id="stack-title">The stack behind the demo</h2>
-      <div class="chips">
-        <span class="chip">Python</span>
-        <span class="chip">FastAPI</span>
-        <span class="chip">Pydantic</span>
-        <span class="chip">Claude</span>
-        <span class="chip">HubSpot</span>
-        <span class="chip">Slack</span>
-        <span class="chip">Vercel</span>
-      </div>
-    </section>
-
-    <section aria-labelledby="limits-title">
-      <p class="kicker">Limits and honesty</p>
-      <h2 id="limits-title">What this demo is, and is not</h2>
-      <p class="sub" id="limits-copy">The calls are synthetic sample data, written so extraction can be checked against a known transcript. They are not research on real companies. Live runs are limited to <span id="rate-hour">5</span> per network per hour and <span id="daily-cap">40</span> per day across everyone. HubSpot and Slack stay off unless the server has ENABLE_WRITES set. With writes off, the result says what it would write. About $0.01 per call on Haiku, from the project notes. The vague Fernworks discovery is supposed to stay sparse.</p>
-    </section>
-  </div>
+    </div>
+  </section>
 </main>
 <footer>
   <div class="wrap">
-    <span>Built by Suraj Santlani — Growth &amp; GTM</span>
+    <span>Built by Suraj Santlani — Growth &amp; GTM. Python, FastAPI, Claude, HubSpot, and Slack.</span>
     <span>
       <a href="https://in.linkedin.com/in/freelancersuraj" target="_blank" rel="noopener">LinkedIn</a>
       ·
@@ -435,6 +565,7 @@ footer a { color: var(--muted); }
 <script id="sample-data" type="application/json">@@DATA@@</script>
 <script>
 const KEY_STORE = "gtm_demo_key";
+const OWN_KEY = "call_intel_own_key";
 const data = JSON.parse(document.getElementById("sample-data").textContent);
 (function () {
   const incoming = new URLSearchParams(location.search).get("key");
@@ -461,11 +592,101 @@ function saveKey() {
   renderKeyState();
 }
 document.getElementById("keysave").addEventListener("click", saveKey);
-document.getElementById("keyfield").addEventListener("keydown", function (e) {
-  if (e.key === "Enter") { e.preventDefault(); saveKey(); }
-});
 if (demoKey()) document.getElementById("keyfield").placeholder = "Saved in this browser";
+const savedOwn = localStorage.getItem(OWN_KEY) || "";
+if (savedOwn) {
+  document.getElementById("ownkey").value = savedOwn;
+  document.getElementById("remember").checked = true;
+}
 renderKeyState();
+
+function setMode(which) {
+  const own = which === "own";
+  const ownBtn = document.getElementById("mode-own");
+  const demoBtn = document.getElementById("mode-demo");
+  ownBtn.setAttribute("aria-checked", own ? "true" : "false");
+  demoBtn.setAttribute("aria-checked", own ? "false" : "true");
+  ownBtn.tabIndex = own ? 0 : -1;
+  demoBtn.tabIndex = own ? -1 : 0;
+  document.getElementById("own-fields").hidden = !own;
+  document.getElementById("demo-fields").hidden = own;
+  showFormError("");
+}
+const modeButtons = [document.getElementById("mode-own"), document.getElementById("mode-demo")];
+modeButtons.forEach(function (button, index) {
+  button.addEventListener("click", function () {
+    setMode(button === modeButtons[0] ? "own" : "demo");
+  });
+  button.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const next = modeButtons[(index + (e.key === "ArrowRight" ? 1 : modeButtons.length - 1)) % modeButtons.length];
+    setMode(next === modeButtons[0] ? "own" : "demo");
+    next.focus();
+  });
+});
+if (savedOwn) setMode("own");
+else if (demoKey()) setMode("demo");
+else setMode("own");
+
+function showFormError(text) {
+  const node = document.getElementById("form-error");
+  node.hidden = !text;
+  node.textContent = text || "";
+}
+function ownKeyProblem(key) {
+  if (!key) return "Enter an Anthropic API key, or switch to the demo access key.";
+  if (key.indexOf("sk-ant-admin") === 0) return "Use a Developer API key, not an Admin key.";
+  if (key.indexOf("sk-ant-") !== 0 || key.length < 23 || key.length > 227) {
+    return "That doesn't look like an Anthropic API key. A Developer key starts with sk-ant-.";
+  }
+  const alphabet = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-";
+  for (let i = 0; i < key.length; i++) {
+    if (alphabet.indexOf(key.charAt(i)) === -1) {
+      return "That doesn't look like an Anthropic API key. A Developer key starts with sk-ant-.";
+    }
+  }
+  return "";
+}
+function credentials() {
+  showFormError("");
+  const own = document.getElementById("mode-own").getAttribute("aria-checked") === "true";
+  if (own) {
+    const input = document.getElementById("ownkey");
+    const key = input.value.trim();
+    const problem = ownKeyProblem(key);
+    if (problem) {
+      showFormError(problem);
+      input.setAttribute("aria-invalid", "true");
+      input.focus();
+      return null;
+    }
+    input.removeAttribute("aria-invalid");
+    if (document.getElementById("remember").checked) localStorage.setItem(OWN_KEY, key);
+    else localStorage.removeItem(OWN_KEY);
+    return { headers: { "Content-Type": "application/json" }, extra: { anthropic_api_key: key } };
+  }
+  const input = document.getElementById("keyfield");
+  const typed = input.value.trim();
+  if (typed) {
+    localStorage.setItem(KEY_STORE, typed);
+    input.value = "";
+    input.placeholder = "Saved in this browser";
+    document.getElementById("keycard").classList.remove("attention");
+    renderKeyState();
+  }
+  if (!demoKey()) {
+    showFormError("Enter the demo access key, or use your own Anthropic key.");
+    input.setAttribute("aria-invalid", "true");
+    input.focus();
+    return null;
+  }
+  input.removeAttribute("aria-invalid");
+  return {
+    headers: { "Content-Type": "application/json", "X-Webhook-Secret": demoKey() },
+    extra: {}
+  };
+}
 
 function el(tag, cls, text) {
   const node = document.createElement(tag);
@@ -530,7 +751,7 @@ function renderDetail(host, extraction, note) {
     host.appendChild(el("h3", null, "Next steps"));
     const list = el("ul", "list");
     extraction.next_steps.forEach(function (step) {
-      list.appendChild(el("li", null, step.step + " — " + (step.owner || "unowned")));
+      list.appendChild(el("li", null, step.step + " - " + (step.owner || "unowned")));
     });
     host.appendChild(list);
   }
@@ -562,14 +783,13 @@ function factCard(label, raw, confidence, quote, basis, isMoney) {
 
 const sampleBody = document.getElementById("sample-body");
 const detail = document.getElementById("sample-detail");
-let selected = "";
 function selectCall(call) {
-  selected = call.call_id;
   Array.prototype.forEach.call(sampleBody.querySelectorAll("tr"), function (row) {
     row.setAttribute("aria-selected", row.dataset.id === call.call_id ? "true" : "false");
   });
-  renderDetail(detail, call.extraction, data.provenance);
-  const actions = el("div", "keyrow");
+  detail.className = "detail";
+  renderDetail(detail, call.extraction, "");
+  const actions = el("div", "form-actions");
   const button = el("button", "btn ghost", "Show transcript");
   button.type = "button";
   const transcript = el("pre", "transcript");
@@ -633,8 +853,8 @@ data.threads.forEach(function (thread) {
   threadBody.appendChild(row);
 });
 
-const tabs = [document.getElementById("tab-sample"), document.getElementById("tab-live")];
-const panels = [document.getElementById("panel-sample"), document.getElementById("panel-live")];
+const tabs = [document.getElementById("tab-live"), document.getElementById("tab-sample")];
+const panels = [document.getElementById("panel-live"), document.getElementById("panel-sample")];
 function activate(index) {
   tabs.forEach(function (tab, i) {
     const on = i === index;
@@ -653,18 +873,49 @@ tabs.forEach(function (tab, index) {
     tabs[next].focus();
   });
 });
+document.getElementById("try-live").addEventListener("click", function () {
+  activate(0);
+});
 
-const liveBody = document.getElementById("live-body");
-const liveThreads = document.getElementById("live-threads");
+const pick = document.getElementById("call-pick");
+data.calls.forEach(function (call) {
+  const opt = document.createElement("option");
+  opt.value = call.call_id;
+  opt.textContent = call.call_id + " · " + call.company + " · " + call.stage;
+  if (call.call_id === "call-01") opt.selected = true;
+  pick.appendChild(opt);
+});
+function currentCall() {
+  return data.calls.find(function (call) { return call.call_id === pick.value; }) || data.calls[0];
+}
+function threadFor(callId) {
+  return data.threads.find(function (thread) {
+    return thread.calls.some(function (call) { return call.call_id === callId; });
+  });
+}
+function syncThreadButton() {
+  const button = document.getElementById("run-thread");
+  const thread = threadFor(currentCall().call_id);
+  if (!thread) { button.hidden = true; return; }
+  button.hidden = false;
+  button.textContent = "Run " + thread.company + " thread";
+  button.dataset.thread = thread.thread;
+}
+pick.addEventListener("change", syncThreadButton);
+syncThreadButton();
+
+const liveForm = document.getElementById("live-form");
 const liveDetail = document.getElementById("live-detail");
+const runStatus = document.getElementById("run-status");
 function friendlyError(status, body) {
-  if (status === 401) {
+  const detailText = body && typeof body.detail === "string" ? body.detail : "";
+  const safe = detailText && detailText.indexOf("Traceback") === -1 && detailText.indexOf("sk-ant") === -1;
+  if (status === 401 && (!safe || detailText === "invalid access key")) {
     document.getElementById("keycard").classList.add("attention");
     return "That access key was not accepted. Enter it in the access key field in Run live and press Save.";
   }
-  const detail = body && body.detail;
-  if (typeof detail === "string" && detail && detail.indexOf("Traceback") === -1) return detail;
-  if (status === 429) return "This demo is rate limited right now. Sample results stay available with no key.";
+  if (safe) return detailText;
+  if (status === 429) return "This demo is rate limited right now. Sample results stay available.";
   return "That run didn't finish. Nothing was written. Sample results stay available.";
 }
 function skeleton() {
@@ -677,122 +928,145 @@ function skeleton() {
   box.appendChild(document.createElement("i"));
   return box;
 }
-async function runLive(call, button) {
+async function postRun(path, body, button, idleLabel, pendingLabel) {
+  const creds = credentials();
+  if (!creds) return;
+  const payload = Object.assign({}, body, creds.extra);
   liveDetail.hidden = false;
   clear(liveDetail);
-  liveDetail.appendChild(el("p", "note", "Running " + call.company + "…"));
+  runStatus.textContent = pendingLabel;
   liveDetail.appendChild(skeleton());
   button.disabled = true;
+  button.textContent = "Running…";
+  liveForm.setAttribute("aria-busy", "true");
   try {
-    const res = await fetch("/process", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-Webhook-Secret": demoKey() },
-      body: JSON.stringify({ call_id: call.call_id })
-    });
-    let body = {};
-    try { body = await res.json(); } catch (err) { body = {}; }
+    const res = await fetch(path, { method: "POST", headers: creds.headers, body: JSON.stringify(payload) });
+    let parsed = {};
+    try { parsed = await res.json(); } catch (err) { parsed = {}; }
     clear(liveDetail);
+    runStatus.textContent = "";
     if (!res.ok) {
-      liveDetail.appendChild(el("p", "err", friendlyError(res.status, body)));
+      liveDetail.appendChild(el("p", "err", friendlyError(res.status, parsed)));
       return;
     }
-    const note = body.wrote
-      ? "Wrote deal " + (body.deal_id || "") + " and posted the Slack digest."
-      : (body.would_write || "Would write: nothing recorded.");
-    renderDetail(liveDetail, body.extraction, note);
-    if (!body.wrote && body.would_write) {
-      const box = el("div", "writebox");
-      box.appendChild(el("strong", null, "Would write"));
-      box.appendChild(el("p", "note", body.would_write));
-      liveDetail.appendChild(box);
-    }
+    liveDetail.appendChild(el("p", "ok", "Extraction finished."));
+    return parsed;
   } catch (err) {
     clear(liveDetail);
+    runStatus.textContent = "";
     liveDetail.appendChild(el("p", "err", "The request didn't complete. Nothing was written."));
+    return null;
   } finally {
     button.disabled = false;
+    button.textContent = idleLabel;
+    liveForm.removeAttribute("aria-busy");
   }
 }
-data.calls.forEach(function (call) {
-  const row = document.createElement("tr");
-  row.appendChild(el("td", "mono", call.call_id));
-  row.appendChild(el("td", null, call.company));
-  const stage = document.createElement("td");
-  stage.appendChild(pill(call.stage, false));
-  row.appendChild(stage);
-  row.appendChild(el("td", "num", call.confirmed + "/8"));
-  const action = document.createElement("td");
-  const button = el("button", "btn small", "Run extraction");
-  button.type = "button";
-  button.addEventListener("click", function () { runLive(call, button); });
-  action.appendChild(button);
-  row.appendChild(action);
-  liveBody.appendChild(row);
+liveForm.addEventListener("submit", async function (e) {
+  e.preventDefault();
+  const call = currentCall();
+  const button = document.getElementById("run-submit");
+  const parsed = await postRun("/process", { call_id: call.call_id }, button, "Run extraction", "Running " + call.company + "…");
+  if (!parsed || !parsed.extraction) return;
+  const note = parsed.wrote
+    ? "Wrote deal " + (parsed.deal_id || "") + " and posted the Slack digest."
+    : (parsed.would_write || "Would write: nothing recorded.");
+  const block = el("div", "detail");
+  renderDetail(block, parsed.extraction, note);
+  liveDetail.appendChild(block);
+  if (!parsed.wrote && parsed.would_write) {
+    const box = el("div", "writebox");
+    box.appendChild(el("strong", null, "Would write"));
+    box.appendChild(el("p", "note", parsed.would_write));
+    liveDetail.appendChild(box);
+  }
+  liveDetail.scrollIntoView({behavior: "smooth", block: "nearest"});
 });
-data.threads.forEach(function (thread) {
-  const row = document.createElement("tr");
-  row.appendChild(el("td", "mono", thread.thread));
-  row.appendChild(el("td", null, thread.company));
-  const stage = document.createElement("td");
-  stage.appendChild(pill(thread.calls.length + " calls", false));
-  row.appendChild(stage);
-  const action = document.createElement("td");
-  const button = el("button", "btn ghost small", "Run thread");
-  button.type = "button";
-  button.addEventListener("click", async function () {
-    liveDetail.hidden = false;
-    clear(liveDetail);
-    liveDetail.appendChild(el("p", "note", "Running the " + thread.company + " thread…"));
-    liveDetail.appendChild(skeleton());
-    button.disabled = true;
-    try {
-      const res = await fetch("/process-thread", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "X-Webhook-Secret": demoKey() },
-        body: JSON.stringify({ thread: thread.thread })
-      });
-      let body = {};
-      try { body = await res.json(); } catch (err) { body = {}; }
-      clear(liveDetail);
-      if (!res.ok) {
-        liveDetail.appendChild(el("p", "err", friendlyError(res.status, body)));
-        return;
-      }
-      const list = el("div", null);
-      (body.calls || []).forEach(function (item, index) {
-        const block = el("div", "field");
-        block.style.marginTop = "12px";
-        const extraction = item.extraction;
-        block.appendChild(el("div", "name", "Call " + (index + 1) + " · " + extraction.call_stage));
-        block.appendChild(el("p", "note", extraction.summary));
-        if (item.delta_headline) block.appendChild(el("p", null, item.delta_headline));
-        if (!item.wrote && item.would_write) block.appendChild(el("p", "note", item.would_write));
-        list.appendChild(block);
-      });
-      liveDetail.appendChild(el("h3", null, body.company + " thread"));
-      liveDetail.appendChild(el("p", "note", body.wrote ? "Wrote each call in the thread." : "Writes are off. Each call lists what it would write."));
-      liveDetail.appendChild(list);
-    } catch (err) {
-      clear(liveDetail);
-      liveDetail.appendChild(el("p", "err", "The request didn't complete. Nothing was written."));
-    } finally {
-      button.disabled = false;
+document.getElementById("run-thread").addEventListener("click", async function () {
+  const button = document.getElementById("run-thread");
+  const idle = button.textContent;
+  const thread = threadFor(currentCall().call_id);
+  if (!thread) return;
+  const parsed = await postRun("/process-thread", { thread: thread.thread }, button, idle, "Running the " + thread.company + " thread…");
+  if (!parsed) return;
+  const list = el("div", "stack");
+  (parsed.calls || []).forEach(function (item, index) {
+    const block = el("div", "field");
+    const extraction = item.extraction;
+    block.appendChild(el("div", "name", "Call " + (index + 1) + " · " + extraction.call_stage));
+    block.appendChild(el("p", "note", extraction.summary));
+    if (item.delta_headline) block.appendChild(el("p", null, item.delta_headline));
+    if (!item.wrote && item.would_write) block.appendChild(el("p", "note", item.would_write));
+    list.appendChild(block);
+  });
+  liveDetail.appendChild(el("h3", null, (parsed.company || thread.company) + " thread"));
+  liveDetail.appendChild(el("p", "note", parsed.wrote ? "Wrote each call in the thread." : "Writes are off. Each call lists what it would write."));
+  liveDetail.appendChild(list);
+  liveDetail.scrollIntoView({behavior: "smooth", block: "nearest"});
+});
+
+function closePopovers(except) {
+  document.querySelectorAll(".info").forEach(function (btn) {
+    const panel = document.getElementById(btn.getAttribute("aria-controls"));
+    if (!panel || panel === except) return;
+    panel.hidden = true;
+    btn.setAttribute("aria-expanded", "false");
+  });
+}
+document.querySelectorAll(".info").forEach(function (btn) {
+  const panel = document.getElementById(btn.getAttribute("aria-controls"));
+  btn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    const open = btn.getAttribute("aria-expanded") === "true";
+    closePopovers(null);
+    if (!open) {
+      panel.hidden = false;
+      btn.setAttribute("aria-expanded", "true");
+      const close = panel.querySelector(".pop-close");
+      if (close) close.focus();
     }
   });
-  action.appendChild(button);
-  row.appendChild(action);
-  liveThreads.appendChild(row);
+  panel.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      panel.hidden = true;
+      btn.setAttribute("aria-expanded", "false");
+      btn.focus();
+    }
+  });
+  const close = panel.querySelector(".pop-close");
+  if (close) close.addEventListener("click", function () {
+    panel.hidden = true;
+    btn.setAttribute("aria-expanded", "false");
+    btn.focus();
+  });
+});
+document.addEventListener("click", function (e) {
+  if (e.target.closest && (e.target.closest(".info") || e.target.closest(".popover"))) return;
+  closePopovers(null);
+});
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") closePopovers(null);
 });
 
 fetch("/health").then(function (res) { return res.json(); }).then(function (health) {
-  const state = document.getElementById("write-state");
-  if (health.writes) {
-    state.textContent = "ENABLE_WRITES is on for this server. A live run can update HubSpot and post to Slack.";
-  }
   if (health.rate_per_hour) document.getElementById("rate-hour").textContent = String(health.rate_per_hour);
   if (health.daily_cap) document.getElementById("daily-cap").textContent = String(health.daily_cap);
+  if (health.byok_rate_per_hour) document.getElementById("byok-hour").textContent = String(health.byok_rate_per_hour);
+  if (health.writes) {
+    document.getElementById("write-state").textContent = "HubSpot and Slack writes are on for this server.";
+  }
 }).catch(function () {});
 
+document.getElementById("watch-walk").addEventListener("click", function () {
+  const section = document.getElementById("walkthrough");
+  if (!section.hidden) return;
+  section.hidden = false;
+  const video = document.getElementById("walkvideo");
+  if (!video.getAttribute("src")) {
+    document.getElementById("walk-missing").hidden = false;
+    document.getElementById("walk-frame").hidden = true;
+  }
+});
 (function () {
   const section = document.getElementById("walkthrough");
   const video = document.getElementById("walkvideo");
@@ -802,6 +1076,8 @@ fetch("/health").then(function (res) { return res.json(); }).then(function (heal
       if (poster.ok) video.poster = "/walkthrough.jpg";
     }).catch(function () {});
     video.src = "/walkthrough.mp4";
+    document.getElementById("walk-missing").hidden = true;
+    document.getElementById("walk-frame").hidden = false;
     video.addEventListener("error", function () { section.hidden = true; });
     section.hidden = false;
   }).catch(function () { section.hidden = true; });

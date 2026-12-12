@@ -55,19 +55,57 @@ class InputTooLarge(ValueError):
     """The transcript is over the demo size cap. Nothing was sent to the model."""
 
 
+class ProviderRejected(RuntimeError):
+    """The provider refused the key. The message must not contain the key."""
+
+
+def _redact(text: str, *secrets: str | None) -> str:
+    for secret in secrets:
+        if secret and text:
+            text = text.replace(secret, "[redacted]")
+    owner = config.ANTHROPIC_API_KEY
+    if owner and text:
+        text = text.replace(owner, "[redacted]")
+    return text
+
+
 class RealModel:
+    """Calls Anthropic. The key is an instance attribute and is never logged."""
+
+    def __init__(self, api_key: str | None = None):
+        self.api_key = (api_key if api_key is not None else config.ANTHROPIC_API_KEY).strip()
+
+    def __repr__(self) -> str:
+        return "RealModel(api_key='[redacted]')"
+
     def complete(self, prompt: str) -> str:
-        resp = httpx.post(
-            "https://api.anthropic.com/v1/messages",
-            headers={"x-api-key": config.ANTHROPIC_API_KEY,
-                     "anthropic-version": "2023-06-01",
-                     "content-type": "application/json"},
-            json={"model": config.MODEL, "max_tokens": config.MAX_OUTPUT_TOKENS,
-                  "messages": [{"role": "user", "content": prompt}]},
-            timeout=config.HTTP_TIMEOUT,
-        )
-        resp.raise_for_status()
-        return resp.json()["content"][0]["text"]
+        if not self.api_key:
+            raise ProviderRejected(
+                "This server has no extraction key. Use your own Anthropic key to run live."
+            )
+        try:
+            resp = httpx.post(
+                "https://api.anthropic.com/v1/messages",
+                headers={"x-api-key": self.api_key,
+                         "anthropic-version": "2023-06-01",
+                         "content-type": "application/json"},
+                json={"model": config.MODEL, "max_tokens": config.MAX_OUTPUT_TOKENS,
+                      "messages": [{"role": "user", "content": prompt}]},
+                timeout=config.HTTP_TIMEOUT,
+            )
+            resp.raise_for_status()
+        except httpx.HTTPStatusError as exc:
+            if exc.response.status_code in (401, 403):
+                raise ProviderRejected(
+                    "Anthropic rejected that API key. Nothing was written."
+                ) from None
+            raise RuntimeError("The model request failed. Nothing was written.") from None
+        except httpx.HTTPError:
+            raise RuntimeError("The model request failed. Nothing was written.") from None
+        try:
+            return resp.json()["content"][0]["text"]
+        except Exception:
+            raise RuntimeError("The model request failed. Nothing was written.") from None
 
 
 
@@ -91,16 +129,18 @@ def _parse(raw: str) -> CallExtraction:
     return CallExtraction.model_validate(json.loads(plain_punctuation(text)))
 
 
-def extract(call_id: str, transcript: str, model=None) -> CallExtraction:
+def extract(call_id: str, transcript: str, model=None, api_key: str | None = None) -> CallExtraction:
     if len(transcript) > config.MAX_TRANSCRIPT_CHARS:
         raise InputTooLarge(
             f"transcript is {len(transcript)} characters; "
             f"this demo accepts up to {config.MAX_TRANSCRIPT_CHARS}")
-    if config.MOCK:
+    if config.MOCK and model is None:
         fixture = config.EXTRACTIONS_DIR / f"{call_id}.json"
         return CallExtraction.model_validate_json(fixture.read_text(encoding="utf-8"))
 
-    model = model or RealModel()
+    # A visitor key replaces the owner's key for this call only. It is not logged.
+    model = model or RealModel(api_key=api_key)
+    secret = getattr(model, "api_key", None) or api_key
     prompt = PROMPT.format(
         schema=json.dumps(CallExtraction.model_json_schema(), indent=0),
         call_date=datetime.now(timezone.utc).strftime("%Y-%m-%d"),
@@ -114,7 +154,7 @@ def extract(call_id: str, transcript: str, model=None) -> CallExtraction:
         try:
             return _parse(raw)
         except (json.JSONDecodeError, ValidationError) as exc:
-            last_error = str(exc)[:800]
+            last_error = _redact(str(exc)[:800], secret)
             log.warning("extraction attempt %d invalid for %s: %s",
                         attempt + 1, call_id, last_error[:120])
     raise RuntimeError(f"extraction failed schema validation 3x for {call_id}")

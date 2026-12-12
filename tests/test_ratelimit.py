@@ -121,6 +121,57 @@ def test_upstash_daily_cap_returns_429_scope(monkeypatch):
     assert exc.value.scope == "daily"
 
 
+def test_byok_hour_is_separate_from_the_owner_cap(monkeypatch):
+    monkeypatch.setenv("DEMO_RATE_PER_HOUR", "1")
+    monkeypatch.setenv("BYOK_RATE_PER_HOUR", "3")
+    check("1.2.3.4", tier="owner")
+    with pytest.raises(RateLimited) as owner_limited:
+        check("1.2.3.4", tier="owner")
+    assert owner_limited.value.tier == "owner"
+    for _ in range(3):
+        check("1.2.3.4", tier="byok")
+    with pytest.raises(RateLimited) as byok_limited:
+        check("1.2.3.4", tier="byok")
+    assert byok_limited.value.tier == "byok"
+    assert byok_limited.value.scope == "hour"
+    assert "3" in str(byok_limited.value)
+
+
+def test_byok_does_not_spend_the_shared_daily_cap(monkeypatch):
+    monkeypatch.setenv("DEMO_DAILY_CAP", "2")
+    monkeypatch.setenv("DEMO_RATE_PER_HOUR", "10")
+    monkeypatch.setenv("BYOK_RATE_PER_HOUR", "20")
+    for _ in range(5):
+        check("1.1.1.1", tier="byok")
+    check("9.9.9.9", tier="owner")
+    check("8.8.8.8", tier="owner")
+    with pytest.raises(RateLimited) as exc:
+        check("7.7.7.7", tier="owner")
+    assert exc.value.scope == "daily"
+
+
+def test_byok_upstash_skips_the_daily_counter(monkeypatch):
+    monkeypatch.setenv("UPSTASH_REDIS_REST_URL", "https://example.upstash.io")
+    monkeypatch.setenv("UPSTASH_REDIS_REST_TOKEN", "token")
+    seen = {}
+
+    class Resp:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return [{"result": 0}, {"result": 1}, {"result": 1}, {"result": 1}]
+
+    def fake_post(url, headers=None, json=None, timeout=None):
+        seen["commands"] = json
+        return Resp()
+
+    monkeypatch.setattr(ratelimit.httpx, "post", fake_post)
+    check("203.0.113.9", tier="byok")
+    assert seen["commands"][1][1].startswith("call-intel:byok:hour:")
+    assert all(command[0] != "INCR" for command in seen["commands"])
+
+
 def test_upstash_failure_falls_back_to_memory(monkeypatch):
     monkeypatch.setenv("UPSTASH_REDIS_REST_URL", "https://example.upstash.io")
     monkeypatch.setenv("UPSTASH_REDIS_REST_TOKEN", "token")

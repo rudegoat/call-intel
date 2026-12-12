@@ -26,3 +26,11 @@ The paid model was not re-run. Corrections below are edits to the saved fixtures
 | 9 calls, 6 accounts, 3 multi-call threads | `fixtures/manifest.json` | True | Hero cards are computed from the fixtures, not typed in. |
 
 Outreach, Shopify, Klaviyo, Google Analytics, Snowflake, and Okta still appear as tools inside the fictional dialogue. The audit did not find a funding, headcount, or outage claim about those companies in the saved output.
+
+## 12 December 2026
+
+No new facts about real companies were added. The calls stay synthetic: a private sales transcript is not a public source, so the page does not present these names as researched accounts. The one honesty line on the demo card says that. Coverage numbers are still computed from the fixtures (Lumenfield 5/8 → 8/8). The paid model was not re-run, and the fixture files were not edited.
+
+Checked the live page for a website or domain field. There is none, and there is no `<input type="url">`. The live form submits a fixture call id. It is prefilled with `call-01` (Lumenfield discovery), which is a fictional script, not a company domain. Pasting a bare domain into the key field is rejected as an invalid Anthropic key and does not fall through to the owner's key.
+
+The Anthropic "i" steps were checked against the Claude Console docs the same day: the keys page is `platform.claude.com/keys/api-keys`, billing is `platform.claude.com/settings/billing`, a Developer key is not an Admin key, and calls spend prepaid credits. Promotional credit is not guaranteed. The "$0.01 on Haiku" line is the project's existing cost note, not a new measurement.

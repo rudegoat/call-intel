@@ -14,27 +14,28 @@ from app.thread import build_threads, diff
 log = logging.getLogger(__name__)
 
 
-def _cached_extract(call_id: str, transcript: str, cache: dict | None):
+def _cached_extract(call_id: str, transcript: str, cache: dict | None,
+                    api_key: str | None = None):
     if cache is not None and call_id in cache:
         return cache[call_id]
-    extraction = extract(call_id, transcript)
+    extraction = extract(call_id, transcript, api_key=api_key)
     if cache is not None:
         cache[call_id] = extraction
     return extraction
 
 
 def process_call(call_id: str, loader=None, deals=None, writeback: bool = False,
-                 cache: dict | None = None) -> dict:
+                 cache: dict | None = None, api_key: str | None = None) -> dict:
     loader = loader or FileLoader()
     call = loader.get(call_id)
-    extraction = _cached_extract(call.call_id, call.transcript, cache)
+    extraction = _cached_extract(call.call_id, call.transcript, cache, api_key=api_key)
 
     # if this call continues a thread, diff it against the previous one so the
     # digest reports movement rather than restating the whole deal
     delta = None
     if call.prior:
         prior_call = loader.get(call.prior)
-        prior = _cached_extract(prior_call.call_id, prior_call.transcript, cache)
+        prior = _cached_extract(prior_call.call_id, prior_call.transcript, cache, api_key=api_key)
         delta = diff(prior, extraction)
 
     headline = delta.headline() if delta else ""
@@ -60,7 +61,8 @@ def process_call(call_id: str, loader=None, deals=None, writeback: bool = False,
             "delta_headline": headline}
 
 
-def process_thread(thread_id: str, loader=None, deals=None, writeback: bool = False) -> dict:
+def process_thread(thread_id: str, loader=None, deals=None, writeback: bool = False,
+                   api_key: str | None = None) -> dict:
     """Process every call in a thread in order and return the deal timeline."""
     loader = loader or FileLoader()
     threads = build_threads(loader.list_calls())
@@ -69,7 +71,7 @@ def process_thread(thread_id: str, loader=None, deals=None, writeback: bool = Fa
     deals = deals or (get_deals_client() if writeback else None)
     cache: dict = {}
     timeline = [process_call(c["call_id"], loader=loader, deals=deals,
-                             writeback=writeback, cache=cache)
+                             writeback=writeback, cache=cache, api_key=api_key)
                 for c in threads[thread_id]]
     return {"thread": thread_id,
             "company": timeline[0]["extraction"]["company"] if timeline else "",

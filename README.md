@@ -55,7 +55,7 @@ Design decisions that matter:
 | Deal progression measured across a thread | Lumenfield 5/8 → 8/8 confirmed, economic buyer newly named |
 | Schema-invalid model output | retried with the validation error fed back, max 3 attempts |
 | Extraction cost | ~$0.01 per call on Haiku |
-| Rate limiting | 5 live runs per IP per hour and 40 per day across everyone, 429 with Retry-After |
+| Rate limiting | Demo key: 5 live runs per IP per hour and 40 per day. Your own Anthropic key: 20 per IP per hour. 429 with Retry-After |
 | External writes | off unless `ENABLE_WRITES=true` |
 
 ## Quickstart (mock mode — zero keys)
@@ -76,10 +76,10 @@ Live API keys, still the synthetic transcripts — not a customer deployment.
 cp .env.example .env       # Anthropic + HubSpot keys
 python -m app.runner       # extract only; HubSpot and Slack stay off
 ENABLE_WRITES=true python -m app.runner   # also write the deal and post the digest
-python -m app.main         # web demo (live runs gated by WEBHOOK_SECRET)
+python -m app.main         # web demo: a visitor Anthropic key, or WEBHOOK_SECRET for the owner's key
 ```
 
-Live runs are rate limited. Without `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`, the counters are in memory on each serverless instance, so the real ceiling is the limit times the number of warm instances. With those variables set, instances share one counter. See [app/ratelimit.py](app/ratelimit.py).
+On the web demo, Run live accepts either key. A visitor's Anthropic key is used for that request only: it is not stored and not logged, and those runs allow 20 per IP per hour. The owner's key is used only with the demo access key, at 5 per IP per hour and 40 per day. Without `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`, the counters are in memory on each serverless instance, so the real ceiling is the limit times the number of warm instances. With those variables set, instances share one counter. See [app/ratelimit.py](app/ratelimit.py).
 
 Extraction cost: ~$0.01/call on Haiku.
 
