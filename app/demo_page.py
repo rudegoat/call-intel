@@ -232,8 +232,25 @@ h3 { margin: 0; font-size: 16px; line-height: 26px; font-weight: 600; }
 }
 .metric, .card { box-shadow: var(--shadow); }
 .metric { padding: 24px; min-width: 0; }
-.metric .k, .hint, .note, .field .name, .small {
+.metric .k, .hint, .note, .field .name, .small:not(.btn) {
   color: var(--muted); font-size: 13px; line-height: 20px; font-weight: 500;
+}
+a.btn:not(.ghost),
+button.btn:not(.ghost) {
+  background: #4F46E5;
+  color: #fff;
+}
+a.btn:not(.ghost):hover,
+button.btn:not(.ghost):hover {
+  background: #4338CA;
+  color: #fff;
+}
+a.btn:not(.ghost):focus-visible,
+button.btn:not(.ghost):focus-visible {
+  background: #4F46E5;
+  color: #fff;
+  outline: 2px solid #0A0A0A;
+  outline-offset: 3px;
 }
 .metric .v {
   margin-top: 8px; font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: -0.03em;
