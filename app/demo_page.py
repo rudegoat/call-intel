@@ -563,7 +563,7 @@ footer a { color: var(--muted); }
       <div class="card">
         <p id="walk-missing" class="honesty" hidden>The walkthrough video is not on this server yet.</p>
         <div class="video-frame" id="walk-frame">
-          <video id="walkvideo" controls preload="metadata" playsinline></video>
+          <video id="walkvideo" controls preload="metadata" playsinline poster="/walkthrough.jpg"></video>
         </div>
       </div>
     </div>
