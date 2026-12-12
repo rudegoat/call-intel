@@ -164,11 +164,20 @@ def test_samples_need_no_key_and_match_the_fixtures(client):
     assert "Lumenfield" in html
 
 
-def test_walkthrough_video_is_absent_until_added(client):
-    missing = client.head("/walkthrough.mp4")
-    assert missing.status_code == 404
+def test_walkthrough_video_and_poster_are_served(client):
+    video = client.get("/walkthrough.mp4")
+    assert video.status_code == 200
+    assert video.headers["content-type"].startswith("video/mp4")
+    assert len(video.content) > 1000
+    poster = client.get("/walkthrough.jpg")
+    assert poster.status_code == 200
+    assert poster.headers["content-type"].startswith("image/jpeg")
+    assert poster.content[:3] == b"\xff\xd8\xff"
     page = client.get("/", headers={"Accept": "text/html"})
-    assert 'id="walkthrough" hidden' in page.text
+    assert 'poster="/walkthrough.jpg"' in page.text
+    assert 'preload="metadata"' in page.text
+    assert "playsinline" in page.text
+    assert "controls" in page.text
 
 
 def test_live_run_does_not_write_and_rate_limits(monkeypatch):
