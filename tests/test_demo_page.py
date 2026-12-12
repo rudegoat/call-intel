@@ -73,6 +73,10 @@ def test_page_states_the_demo_outcome_and_drops_the_browser_prompt(client):
     assert 'id="live-form"' in html
     assert 'id="run-submit"' in html
     assert 'addEventListener("submit"' in html
+    assert ".small:not(.btn)" in html
+    assert "a.btn:not(.ghost)" in html
+    assert "background: #4F46E5" in html
+    assert "outline: 2px solid #0A0A0A" in html
 
 
 def test_unknown_browser_route_is_html_and_api_clients_stay_json(client):
